@@ -2162,7 +2162,7 @@
         font-size: 13px;
         transition: opacity 0.18s, transform 0.18s;
         position: fixed;
-        bottom: 27px;
+        bottom: 112px;
         left: 50%;
         transform: translate(-50%, 12px);
         box-shadow: 0 8px 30px #00000040;
@@ -2975,6 +2975,173 @@
           0 14px 32px -18px #0a33262e;
       }
 
+      /* ---------------- Mobile Smoothness, Touch & Scroll Performance ---------------- */
+      a,
+      button,
+      summary,
+      input,
+      select,
+      textarea {
+        touch-action: manipulation;
+      }
+
+      .test-catalog,
+      .clinic-membership,
+      .clinic-reviews,
+      .clinic-visit,
+      .clinic-faq,
+      .site-footer {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 620px;
+      }
+
+      @media (hover: none) and (pointer: coarse) {
+        .tilt-surface,
+        .lab-intro,
+        .lab-sample {
+          will-change: auto;
+          transform-style: flat;
+        }
+        .tilt-surface::after {
+          display: none;
+        }
+      }
+
+      @media (width <= 767px), (pointer: coarse) and (height <= 480px) {
+        .hero-story {
+          --mobile-stage-height: max(500px, 76svh);
+        }
+
+        .hero-topbar {
+          top: max(12px, env(safe-area-inset-top));
+          left: max(var(--lab-gutter), env(safe-area-inset-left));
+          right: max(var(--lab-gutter), env(safe-area-inset-right));
+        }
+
+        .hero-eyebrow,
+        .hero-credentials,
+        .sample-status {
+          -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+        }
+
+        .sample-status {
+          font-size: 10.5px;
+          padding: 6px 11px;
+        }
+
+        .lab-nav {
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+          gap: 1px;
+          justify-content: space-between;
+        }
+
+        .lab-nav::-webkit-scrollbar {
+          display: none;
+        }
+
+        .lab-nav a {
+          min-height: 40px;
+          flex: 1 1 auto;
+          padding-inline: clamp(6px, 2vw, 11px);
+          font-size: clamp(10.5px, 2.9vw, 12px);
+          text-align: center;
+        }
+
+        .lab-intro {
+          top: calc(var(--mobile-stage-height) * 0.56);
+        }
+
+        .hero-credentials {
+          font-size: 11px;
+          padding: 6px 13px;
+          border-radius: 14px;
+          max-width: 94%;
+        }
+
+        .test-filters,
+        .highlight-tags {
+          flex-wrap: nowrap;
+          justify-content: flex-start;
+          overflow-x: auto;
+          scroll-snap-type: x proximity;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+          padding-bottom: 4px;
+          padding-inline: 2px;
+        }
+
+        .test-filters::-webkit-scrollbar,
+        .highlight-tags::-webkit-scrollbar {
+          display: none;
+        }
+
+        .filter-pill,
+        .highlight-tag {
+          flex: 0 0 auto;
+          scroll-snap-align: start;
+          min-height: 42px;
+          padding-inline: 16px;
+          font-size: 12.5px;
+        }
+
+        .test-expand,
+        .membership-link,
+        .visit-btn,
+        .form-submit,
+        .form-secondary {
+          min-height: 46px;
+        }
+
+        .visit-links,
+        .footer-actions-buttons {
+          width: 100%;
+        }
+
+        .visit-links a,
+        .footer-actions-buttons a {
+          flex: 1 1 calc(50% - 5px);
+          justify-content: center;
+          white-space: nowrap;
+        }
+
+        .visit-links a.visit-btn-accent,
+        .footer-actions-buttons a.visit-btn-accent {
+          flex: 1 1 100%;
+        }
+
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+          font-size: 16px;
+          min-height: 46px;
+        }
+
+        .form-actions > button {
+          flex: 1 1 100%;
+          justify-content: center;
+        }
+
+        .faq-item summary {
+          min-height: 52px;
+          display: flex;
+          align-items: center;
+        }
+
+        .site-footer {
+          padding-bottom: max(32px, env(safe-area-inset-bottom));
+        }
+
+        .site-footer nav a {
+          min-height: 44px;
+        }
+
+        .clinic-benefits {
+          overflow: hidden;
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         .tilt-surface,
         .lab-intro,
@@ -2984,6 +3151,1557 @@
           transition: none !important;
         }
         .tilt-surface::after {
+          display: none;
+        }
+      }
+
+      /* ---------------- Natural Healing Audio Pill & Popover ---------------- */
+      .audio-dock {
+        position: fixed;
+        right: max(18px, env(safe-area-inset-right));
+        bottom: max(18px, env(safe-area-inset-bottom));
+        z-index: 22;
+        display: flex;
+        align-items: center;
+        border-radius: 999px;
+        background: #08241cd9;
+        border: 1px solid #c9f7e54a;
+        color: #f3fbf8;
+        box-shadow: 0 12px 32px -6px #03151066, inset 0 1px 0 #e6fff538;
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
+      }
+
+      .audio-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 42px;
+        padding: 0 14px 0 13px;
+        border: 0;
+        border-radius: 999px 0 0 999px;
+        background: transparent;
+        color: inherit;
+        font-size: 12px;
+        font-weight: 650;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        transition: background 0.18s;
+      }
+
+      .audio-toggle:hover {
+        background: #ffffff12;
+      }
+
+      .audio-settings-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        min-height: 42px;
+        padding: 0 4px 0 0;
+        border: 0;
+        border-left: 1px solid #d4f7e924;
+        border-radius: 0 999px 999px 0;
+        background: transparent;
+        color: #ccebe0;
+        transition: background 0.18s, color 0.18s;
+      }
+
+      .audio-settings-btn:hover {
+        background: #ffffff12;
+        color: #fff;
+      }
+
+      .audio-settings-btn svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .audio-bars {
+        display: inline-flex;
+        align-items: center;
+        gap: 2.5px;
+        height: 14px;
+        width: 15px;
+        justify-content: center;
+      }
+
+      .audio-bars i {
+        display: block;
+        width: 2px;
+        height: 4px;
+        border-radius: 2px;
+        background: #8ff0cf;
+        transition: height 0.25s ease, opacity 0.25s ease;
+        opacity: 0.55;
+      }
+
+      .audio-dock.is-playing .audio-bars i {
+        opacity: 1;
+        animation: audio-wave 1.15s ease-in-out infinite;
+      }
+
+      .audio-dock.is-playing .audio-bars i:nth-child(2) {
+        animation-delay: -0.35s;
+      }
+
+      .audio-dock.is-playing .audio-bars i:nth-child(3) {
+        animation-delay: -0.7s;
+      }
+
+      @keyframes audio-wave {
+        0%,
+        100% {
+          height: 4px;
+        }
+        50% {
+          height: 14px;
+        }
+      }
+
+      .audio-dock:not(.is-playing) .audio-bars i:nth-child(2) {
+        height: 9px;
+      }
+
+      .audio-popover {
+        position: absolute;
+        right: 0;
+        bottom: calc(100% + 10px);
+        width: 236px;
+        padding: 14px;
+        border-radius: 16px;
+        background: #08241cf2;
+        border: 1px solid #c9f7e542;
+        box-shadow: 0 20px 48px -10px #020f0b8c, inset 0 1px 0 #e6fff52e;
+        -webkit-backdrop-filter: blur(22px);
+        backdrop-filter: blur(22px);
+        color: #f3fbf8;
+      }
+
+      .audio-popover-title {
+        margin: 0 0 10px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #9be8cc;
+      }
+
+      .audio-modes {
+        display: grid;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+
+      .audio-mode-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 36px;
+        padding: 0 11px;
+        border-radius: 9px;
+        border: 1px solid #d7f8ec21;
+        background: #ffffff0a;
+        color: #e6f6f0;
+        font-size: 12px;
+        font-weight: 600;
+        text-align: left;
+        transition: background 0.16s, border-color 0.16s;
+      }
+
+      .audio-mode-btn:hover {
+        background: #ffffff17;
+      }
+
+      .audio-mode-btn[aria-pressed="true"] {
+        background: var(--clinic-accent);
+        border-color: #6ce0b766;
+        color: #fff;
+      }
+
+      .audio-vol-row {
+        display: grid;
+        gap: 6px;
+      }
+
+      .audio-vol-head {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        color: #ccebe0;
+      }
+
+      .audio-vol-slider {
+        width: 100%;
+        height: 4px;
+        appearance: none;
+        border-radius: 4px;
+        background: #275849;
+        cursor: pointer;
+        accent-color: #7bf0c2;
+      }
+
+      .audio-vol-slider::-webkit-slider-thumb {
+        appearance: none;
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background: #dffaf0;
+        border: 2px solid #0f6b4f;
+      }
+
+      @media (width <= 767px) {
+        .audio-dock {
+          right: max(12px, env(safe-area-inset-right));
+          bottom: max(12px, env(safe-area-inset-bottom));
+          -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+          background: #08241cf0;
+        }
+        .audio-toggle {
+          min-height: 44px;
+          padding: 0 11px 0 12px;
+          font-size: 11.5px;
+        }
+        .audio-settings-btn {
+          width: 40px;
+          min-height: 44px;
+        }
+        .audio-popover {
+          -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+          background: #08241cfa;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .audio-dock.is-playing .audio-bars i {
+          animation: none;
+          height: 10px;
+        }
+      }
+
+      /* ---------------- Merged Doctor Profile Section (#doctor) ---------------- */
+      .doc-page {
+        --doc-bg: #ffffff;
+        --doc-surface-muted: #eef3f1;
+        --doc-primary: #0f6b4f;
+        --doc-primary-bright: #198f6b;
+        --doc-primary-dark: #094a36;
+        --doc-primary-soft: #e6f4ef;
+        --doc-ink: #13201b;
+        --doc-ink-muted: #65746e;
+        --doc-line: #e2ebe7;
+        --doc-max: 1180px;
+        position: relative;
+        background: var(--doc-bg);
+        color: var(--doc-ink);
+        color-scheme: light;
+        overflow-x: clip;
+        border-bottom: 1px solid var(--doc-line);
+      }
+
+      .doc-page:focus {
+        outline: none;
+      }
+
+      .doc-container {
+        width: min(92vw, var(--doc-max));
+        margin-inline: auto;
+      }
+
+      .doc-hero-shell {
+        position: relative;
+        background: #fff;
+        overflow-x: clip;
+        padding: clamp(52px, 6.5vw, 88px) 0 88px;
+      }
+
+      .doc-hero-bg-pill {
+        position: absolute;
+        pointer-events: none;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #e7f0ed, #f2f6f5);
+        transform: rotate(-42deg);
+        z-index: 0;
+      }
+
+      .doc-hero-bg-pill-1 {
+        width: 220px;
+        height: 22px;
+        bottom: 132px;
+        left: -40px;
+      }
+
+      .doc-hero-bg-pill-2 {
+        width: 190px;
+        height: 20px;
+        bottom: 92px;
+        right: 36px;
+        opacity: 0.7;
+      }
+
+      .doc-hero-backdrop-art {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: min(44vw, 600px);
+        height: 100%;
+        max-height: 600px;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .doc-hero-grid {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+        align-items: center;
+        gap: clamp(24px, 4vw, 56px);
+      }
+
+      .doc-hero-eyebrow {
+        margin: 0 0 10px;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--doc-ink);
+      }
+
+      .doc-hero-eyebrow span {
+        color: var(--doc-primary-bright);
+      }
+
+      .doc-hero-title {
+        margin: 0;
+        font-size: clamp(44px, 5.4vw, 72px);
+        line-height: 0.96;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        color: var(--doc-primary);
+        text-transform: uppercase;
+      }
+
+      .doc-hero-title .dot {
+        color: var(--doc-ink);
+      }
+
+      .doc-hero-title .surname {
+        color: var(--doc-primary-bright);
+      }
+
+      .doc-hero-subtitle {
+        margin: 10px 0 16px;
+        font: 400 clamp(22px, 2vw, 28px)/1.15 "Instrument Serif", Georgia, serif;
+        color: var(--doc-ink);
+      }
+
+      .doc-hero-subtitle .hindi {
+        font-size: 0.72em;
+        color: var(--doc-ink-muted);
+        margin-left: 6px;
+      }
+
+      .doc-hero-lead {
+        margin: 0 0 22px;
+        max-width: 44ch;
+        font-size: 14.5px;
+        line-height: 1.65;
+        color: var(--doc-ink-muted);
+      }
+
+      .doc-hero-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+
+      .doc-hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 14px;
+        border-radius: 10px;
+        background: #fff;
+        border: 1px solid var(--doc-line);
+        box-shadow: 0 8px 20px -14px #0e332630;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--doc-ink);
+      }
+
+      .doc-hero-badge svg {
+        width: 15px;
+        height: 15px;
+        color: var(--doc-primary);
+      }
+
+      .doc-hero-cta-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+
+      .doc-hero-circle-btn {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: 0;
+        background: linear-gradient(135deg, var(--doc-primary-bright), var(--doc-primary));
+        color: #fff;
+        display: grid;
+        place-items: center;
+        text-decoration: none;
+        box-shadow: 0 14px 28px -10px #0f6b4f85, inset 0 1px 0 #b8ffe559;
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s;
+      }
+
+      .doc-hero-circle-btn:hover {
+        transform: translateY(-2px) scale(1.04);
+        box-shadow: 0 18px 34px -10px #0f6b4fa6;
+      }
+
+      .doc-hero-circle-btn svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .doc-hero-cta-copy strong {
+        display: block;
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--doc-ink);
+      }
+
+      .doc-hero-cta-copy span {
+        display: block;
+        font-size: 12.5px;
+        color: var(--doc-ink-muted);
+        margin-top: 2px;
+      }
+
+      .doc-hero-schedule {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--doc-ink);
+        margin: 0;
+      }
+
+      .doc-hero-schedule svg {
+        width: 15px;
+        height: 15px;
+        color: var(--doc-primary);
+      }
+
+      .doc-hero-portrait-wrap {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        padding-top: 8px;
+      }
+
+      .doc-portrait-frame {
+        position: relative;
+        width: min(100%, 430px);
+        aspect-ratio: 4 / 4.25;
+        border-radius: 36px 36px 28px 28px;
+        overflow: hidden;
+        background: linear-gradient(160deg, #dce8e4 0%, #c6dad3 100%);
+        border: 3px solid #ffffff;
+        box-shadow:
+          0 32px 68px -20px #062b1f55,
+          inset 0 1px 0 #ffffff;
+      }
+
+      .doc-portrait-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 14%;
+        display: block;
+      }
+
+      .doc-portrait-caption {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: #0d241cd1;
+        color: #f3fbf8;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+      }
+
+      .doc-portrait-fallback {
+        width: 100%;
+        height: 100%;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        text-align: center;
+        background: linear-gradient(145deg, #0f6b4f, #063d2d);
+        color: #fff;
+      }
+
+      .doc-portrait-fallback strong {
+        font: 400 32px/1.1 "Instrument Serif", Georgia, serif;
+        display: block;
+      }
+
+      .doc-booking-bar-wrap {
+        position: relative;
+        z-index: 5;
+        margin-top: -54px;
+      }
+
+      .doc-booking-bar {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr 1.15fr auto;
+        align-items: center;
+        gap: 16px;
+        padding: 18px 22px;
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid #e6eeeb;
+        box-shadow: 0 26px 60px -22px #092c2033, 0 4px 12px -4px #092c2012;
+      }
+
+      .doc-booking-field {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        padding-right: 14px;
+        border-right: 1px dashed var(--doc-line);
+      }
+
+      .doc-booking-field:nth-child(3) {
+        border-right: 0;
+        padding-right: 0;
+      }
+
+      .doc-booking-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: var(--doc-primary-soft);
+        color: var(--doc-primary);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+
+      .doc-booking-icon svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .doc-booking-meta {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .doc-booking-meta label,
+      .doc-booking-meta .doc-b-label {
+        display: block;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--doc-ink-muted);
+        margin-bottom: 2px;
+      }
+
+      .doc-booking-meta select {
+        display: block;
+        width: 100%;
+        height: 26px;
+        line-height: 26px;
+        border: 0;
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230f6b4f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") right 2px center / 12px no-repeat;
+        padding: 0 20px 0 0;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--doc-ink);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        cursor: pointer;
+      }
+
+      .doc-booking-meta select option {
+        background: #fff;
+        color: #13201b;
+      }
+
+      .doc-booking-meta select::-ms-expand {
+        display: none;
+      }
+
+      .doc-booking-meta select::picker-icon {
+        display: none;
+      }
+
+      .doc-booking-meta strong {
+        display: block;
+        width: 100%;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--doc-ink);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .doc-booking-submit {
+        min-height: 46px;
+        padding: 0 28px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--doc-primary-bright);
+        color: #fff;
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 10px 22px -10px #0f6b4f85;
+        transition: background 0.18s, transform 0.18s;
+        white-space: nowrap;
+      }
+
+      .doc-booking-submit:hover {
+        background: var(--doc-primary);
+        transform: translateY(-1px);
+      }
+
+      .doc-profile-section {
+        padding: clamp(52px, 6.5vw, 88px) 0;
+      }
+
+      .doc-profile-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+        align-items: start;
+        gap: clamp(32px, 5vw, 72px);
+      }
+
+      .doc-section-h2 {
+        margin: 0 0 14px;
+        font-size: clamp(28px, 2.5vw, 36px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--doc-ink);
+      }
+
+      .doc-profile-bio {
+        margin: 0 0 14px;
+        font-size: 14.5px;
+        line-height: 1.72;
+        color: var(--doc-ink-muted);
+      }
+
+      .doc-bio-more-btn {
+        border: 0;
+        background: none;
+        padding: 0;
+        color: var(--doc-primary-bright);
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .doc-bio-more-btn:hover {
+        text-decoration: underline;
+      }
+
+      .doc-cred-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 18px 0 34px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .doc-cred-list li {
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--doc-primary-soft);
+        color: var(--doc-primary-dark);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .doc-ratio-title {
+        margin: 0 0 20px;
+        font-size: 21px;
+        font-weight: 800;
+        color: var(--doc-ink);
+      }
+
+      .doc-donut-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .doc-donut-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .doc-donut-svg-wrap {
+        position: relative;
+        width: 112px;
+        height: 112px;
+        display: grid;
+        place-items: center;
+      }
+
+      .doc-donut-svg-wrap svg {
+        width: 112px;
+        height: 112px;
+        transform: rotate(-90deg);
+      }
+
+      .doc-donut-track {
+        fill: none;
+        stroke: #e4ebe8;
+        stroke-width: 9;
+      }
+
+      .doc-donut-fill {
+        fill: none;
+        stroke: var(--doc-primary-bright);
+        stroke-width: 9;
+        stroke-linecap: round;
+        stroke-dasharray: 282.74;
+        stroke-dashoffset: var(--dash-target, 282.74);
+        transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .doc-donut-val {
+        position: absolute;
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--doc-ink);
+      }
+
+      .doc-donut-label {
+        margin: 12px 0 0;
+        font-size: 12px;
+        line-height: 1.45;
+        color: var(--doc-ink-muted);
+        max-width: 15ch;
+      }
+
+      .doc-exp-column {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        align-items: center;
+      }
+
+      .doc-exp-card {
+        width: 100%;
+        padding: clamp(44px, 5vw, 68px) 28px;
+        border-radius: 12px;
+        background: linear-gradient(155deg, var(--doc-primary-bright), var(--doc-primary));
+        color: #fff;
+        text-align: center;
+        box-shadow:
+          0 28px 54px -18px #0a4a365e,
+          inset 0 1px 0 #c8ffee47;
+      }
+
+      .doc-exp-card strong {
+        display: block;
+        font-size: clamp(70px, 6vw, 96px);
+        line-height: 0.95;
+        font-weight: 300;
+        letter-spacing: -0.04em;
+        margin-bottom: 18px;
+      }
+
+      .doc-exp-card span {
+        display: block;
+        font-size: 16px;
+        line-height: 1.5;
+        font-weight: 500;
+        color: #eefbf5;
+      }
+
+      .doc-consult-btn {
+        width: 100%;
+        min-height: 50px;
+        border-radius: 8px;
+        background: #101916;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 12px 24px -12px #00000066;
+        transition: background 0.18s, transform 0.18s;
+      }
+
+      .doc-consult-btn:hover {
+        background: var(--doc-primary-dark);
+        transform: translateY(-2px);
+      }
+
+      .doc-gallery-section {
+        padding: clamp(44px, 5vw, 68px) 0;
+        background: #fafcfb;
+        border-top: 1px solid var(--doc-line);
+        border-bottom: 1px solid var(--doc-line);
+      }
+
+      .doc-gallery-header {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+
+      .doc-gallery-header p {
+        margin: 8px auto 0;
+        max-width: 52ch;
+        font-size: 14px;
+        color: var(--doc-ink-muted);
+      }
+
+      .doc-specialty-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .doc-spec-tile {
+        position: relative;
+        aspect-ratio: 1.15;
+        border-radius: 14px;
+        overflow: hidden;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        color: #fff;
+        text-decoration: none;
+        background-size: cover;
+        background-position: center;
+        box-shadow: 0 14px 28px -18px #07291e4f;
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s;
+      }
+
+      .doc-spec-tile::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: linear-gradient(180deg, #051c1522 0%, #051c1559 46%, #041711eb 100%);
+      }
+
+      .doc-spec-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 25%;
+        z-index: 0;
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .doc-spec-tile:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 22px 38px -16px #07291e6e;
+      }
+
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .doc-spec-tile:hover .doc-spec-photo {
+          transform: scale(1.07);
+        }
+      }
+
+      .doc-spec-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 2;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: #0d1915d9;
+        color: #fff;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+      }
+
+      .doc-spec-tile h3 {
+        position: relative;
+        z-index: 2;
+        margin: 0;
+        font-size: 16px;
+        font-weight: 800;
+        color: #fff;
+        text-shadow: 0 2px 10px #00000080;
+      }
+
+      .doc-spec-tile p {
+        position: relative;
+        z-index: 2;
+        margin: 3px 0 0;
+        font-size: 11.5px;
+        color: #eef9f4f2;
+        text-shadow: 0 1px 6px #00000066;
+      }
+
+      .doc-insights-section {
+        padding: clamp(44px, 5vw, 72px) 0;
+        text-align: center;
+        background: #fff;
+      }
+
+      .doc-insights-sub {
+        margin: 0 auto 10px;
+        max-width: 50ch;
+        font-size: 14px;
+        color: var(--doc-ink-muted);
+      }
+
+      .doc-insights-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+        text-align: left;
+        margin-top: 28px;
+      }
+
+      .doc-insight-card {
+        border-radius: 14px;
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid var(--doc-line);
+        box-shadow: 0 12px 28px -20px #0a2e2233;
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
+      }
+
+      .doc-insight-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 22px 42px -18px #0a2e224f;
+      }
+
+      .doc-insight-thumb {
+        height: 138px;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at 50% 42%, #1d8a68, #061813 84%);
+        color: #b7f6df;
+      }
+
+      .doc-insight-thumb svg {
+        width: 52px;
+        height: 52px;
+        opacity: 0.92;
+      }
+
+      .doc-insight-body {
+        padding: 16px;
+      }
+
+      .doc-insight-body h3 {
+        margin: 0 0 6px;
+        font-size: 14.5px;
+        font-weight: 800;
+        color: var(--doc-ink);
+      }
+
+      .doc-insight-body p {
+        margin: 0;
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: var(--doc-ink-muted);
+      }
+
+      @media (width <= 980px) {
+        .doc-booking-bar {
+          grid-template-columns: 1fr 1fr;
+        }
+        .doc-booking-field:nth-child(2) {
+          border-right: 0;
+          padding-right: 0;
+        }
+        .doc-specialty-grid,
+        .doc-insights-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .doc-profile-split {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (width <= 767px) {
+        .doc-hero-shell {
+          padding: 36px 0 72px;
+        }
+        .doc-hero-backdrop-art {
+          width: 100%;
+          height: 290px;
+          opacity: 0.2;
+        }
+        .doc-hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .doc-hero-portrait-wrap {
+          order: -1;
+          padding-top: 0;
+        }
+        .doc-portrait-frame {
+          max-width: 320px;
+        }
+        .doc-booking-bar-wrap {
+          margin-top: -36px;
+        }
+        .doc-booking-bar {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .doc-booking-field {
+          border-right: 0;
+          padding-right: 0;
+          padding-bottom: 10px;
+          border-bottom: 1px dashed var(--doc-line);
+        }
+        .doc-booking-meta select {
+          font-size: 16px;
+        }
+        .doc-booking-submit {
+          width: 100%;
+        }
+        .doc-donut-row {
+          gap: 12px;
+        }
+        .doc-donut-svg-wrap,
+        .doc-donut-svg-wrap svg {
+          width: 92px;
+          height: 92px;
+        }
+        .doc-donut-val {
+          font-size: 20px;
+        }
+        .doc-specialty-grid,
+        .doc-insights-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .doc-donut-fill {
+          transition: none;
+        }
+      }
+
+      /* ---------------- Dynamic Middle & Last-Page Motion System ---------------- */
+      #scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        z-index: 60;
+        pointer-events: none;
+        transform-origin: 0 50%;
+        transform: scaleX(0);
+        background: linear-gradient(90deg, #0f6b4f 0%, #38b88a 58%, #e4b97c 100%);
+        box-shadow: 0 0 12px #38b88a99;
+      }
+
+      #back-to-top {
+        position: fixed;
+        left: max(18px, env(safe-area-inset-left));
+        bottom: max(18px, env(safe-area-inset-bottom));
+        z-index: 22;
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        border: 1px solid #c9f7e54a;
+        border-radius: 50%;
+        background: #08241ce3;
+        color: #f3fbf8;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 12px 30px -6px #03151073, inset 0 1px 0 #e6fff538;
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        opacity: 0;
+        pointer-events: none;
+        translate: 0 14px;
+        scale: 0.88;
+        transition: opacity 0.28s ease, translate 0.34s cubic-bezier(0.22, 1, 0.36, 1), scale 0.34s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease;
+      }
+
+      #back-to-top.is-visible {
+        opacity: 1;
+        pointer-events: auto;
+        translate: 0 0;
+        scale: 1;
+      }
+
+      #back-to-top:hover {
+        background: #0f6b4f;
+        translate: 0 -2px;
+      }
+
+      #back-to-top svg.btt-ring {
+        position: absolute;
+        inset: -1px;
+        width: calc(100% + 2px);
+        height: calc(100% + 2px);
+        transform: rotate(-90deg);
+        pointer-events: none;
+      }
+
+      #back-to-top svg.btt-ring circle {
+        fill: none;
+        stroke: #7bf0c2;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-dasharray: 131.95;
+        stroke-dashoffset: var(--btt-offset, 131.95);
+      }
+
+      #back-to-top svg.btt-arrow {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* Scroll-reveal animations using independent CSS translate/scale (no conflict with 3D tilt transform) */
+      html.has-motion [data-reveal] {
+        opacity: 0;
+        translate: 0 28px;
+        scale: 0.985;
+        transition:
+          opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--rev-delay, 0ms),
+          translate 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--rev-delay, 0ms),
+          scale 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--rev-delay, 0ms);
+      }
+
+      html.has-motion [data-reveal="left"] {
+        translate: -30px 0;
+        scale: 1;
+      }
+
+      html.has-motion [data-reveal="right"] {
+        translate: 30px 0;
+        scale: 1;
+      }
+
+      html.has-motion [data-reveal="pop"] {
+        translate: 0 18px;
+        scale: 0.92;
+      }
+
+      html.has-motion [data-reveal].is-revealed {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+      }
+
+      /* Staggered checklist reveal inside #care cards */
+      html.has-motion .membership-card .membership-includes li {
+        opacity: 0;
+        translate: -10px 0;
+        transition:
+          opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--li-delay, 0ms),
+          translate 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--li-delay, 0ms);
+      }
+
+      html.has-motion .membership-card.is-revealed .membership-includes li {
+        opacity: 1;
+        translate: 0 0;
+      }
+
+      /* Staggered detail list reveal inside #visit */
+      html.has-motion .visit-detail-list > div {
+        opacity: 0;
+        translate: -14px 0;
+        transition:
+          opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--li-delay, 0ms),
+          translate 0.58s cubic-bezier(0.22, 1, 0.36, 1) var(--li-delay, 0ms);
+      }
+
+      html.has-motion .visit-info.is-revealed .visit-detail-list > div {
+        opacity: 1;
+        translate: 0 0;
+      }
+
+      /* Living ambient accents on middle sections */
+      .doc-hero-circle-btn {
+        position: relative;
+      }
+
+      .doc-hero-circle-btn::after {
+        content: "";
+        position: absolute;
+        inset: -5px;
+        border-radius: 50%;
+        border: 2px solid #198f6b;
+        opacity: 0;
+        pointer-events: none;
+        animation: doc-cta-sonar 2.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      }
+
+      @keyframes doc-cta-sonar {
+        0% {
+          scale: 0.92;
+          opacity: 0.72;
+        }
+        100% {
+          scale: 1.52;
+          opacity: 0;
+        }
+      }
+
+      .doc-portrait-caption {
+        animation: doc-badge-float 4.4s ease-in-out infinite;
+      }
+
+      @keyframes doc-badge-float {
+        0%, 100% {
+          translate: 0 0;
+        }
+        50% {
+          translate: 0 -4px;
+        }
+      }
+
+      .doc-exp-card {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .doc-exp-card::before {
+        content: "";
+        position: absolute;
+        inset: -40% -60%;
+        background: linear-gradient(115deg, transparent 42%, #ffffff2e 50%, transparent 58%);
+        translate: -75% 0;
+        pointer-events: none;
+        animation: doc-sheen-sweep 6.8s ease-in-out infinite;
+      }
+
+      @keyframes doc-sheen-sweep {
+        0%, 62% {
+          translate: -75% 0;
+        }
+        100% {
+          translate: 75% 0;
+        }
+      }
+
+      .doc-insight-thumb svg {
+        transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+      }
+
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .doc-insight-card:hover .doc-insight-thumb svg {
+          transform: scale(1.16) rotate(-4deg);
+          filter: drop-shadow(0 0 14px #7bf0c2aa);
+        }
+      }
+
+      /* Subtle CTA sheen sweep on hover */
+      .doc-booking-submit,
+      .visit-btn-accent,
+      .form-submit {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .doc-booking-submit::after,
+      .visit-btn-accent::after,
+      .form-submit::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(110deg, transparent 30%, #ffffff42 50%, transparent 70%);
+        translate: -120% 0;
+        pointer-events: none;
+        transition: translate 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @media (hover: hover) {
+        .doc-booking-submit:hover::after,
+        .visit-btn-accent:hover::after,
+        .form-submit:hover::after {
+          translate: 120% 0;
+        }
+      }
+
+      /* Gold shimmer across 5-star review badge */
+      .reviews-stars {
+        background: linear-gradient(90deg, #b8823c 0%, #f4d399 38%, #c99757 62%, #b8823c 100%);
+        background-size: 220% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: stars-shimmer 4.6s linear infinite;
+      }
+
+      @keyframes stars-shimmer {
+        from { background-position: 180% 0; }
+        to { background-position: -40% 0; }
+      }
+
+      /* Pop animation when filtering conditions or emphasizing reviews */
+      .is-filter-pop {
+        animation: card-pop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      @keyframes card-pop {
+        0% {
+          opacity: 0.35;
+          scale: 0.94;
+        }
+        100% {
+          opacity: 1;
+          scale: 1;
+        }
+      }
+
+      /* Dynamic emerald trust marquee between Reviews and Visit */
+      .clinic-marquee {
+        position: relative;
+        overflow: hidden;
+        padding: 18px 0;
+        background: linear-gradient(135deg, #06281e 0%, #0d523d 52%, #06281e 100%);
+        border-top: 1px solid #38b88a38;
+        border-bottom: 1px solid #38b88a38;
+        color: #ecfaf4;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      }
+
+      .marquee-track {
+        display: flex;
+        align-items: center;
+        gap: 34px;
+        width: max-content;
+        animation: marquee-scroll 34s linear infinite;
+        will-change: transform;
+      }
+
+      .clinic-marquee:hover .marquee-track {
+        animation-play-state: paused;
+      }
+
+      .marquee-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: #eefaf5;
+      }
+
+      .marquee-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #e4b97c;
+        box-shadow: 0 0 10px #e4b97cb8;
+        flex-shrink: 0;
+      }
+
+      @keyframes marquee-scroll {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+      }
+
+      /* Ambient aurora halo behind #visit last page */
+      .clinic-visit {
+        position: relative;
+        overflow-x: clip;
+      }
+
+      .visit-aurora {
+        position: absolute;
+        width: min(58vw, 680px);
+        height: min(58vw, 680px);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 0;
+        filter: blur(86px);
+        opacity: 0.28;
+        will-change: transform;
+      }
+
+      .visit-aurora-a {
+        top: -120px;
+        left: -140px;
+        background: radial-gradient(circle, #38b88a 0%, transparent 70%);
+        animation: aurora-drift-a 16s ease-in-out infinite;
+      }
+
+      .visit-aurora-b {
+        bottom: -140px;
+        right: -120px;
+        background: radial-gradient(circle, #e0b271 0%, transparent 70%);
+        animation: aurora-drift-b 18s ease-in-out infinite;
+      }
+
+      .clinic-visit > .visit-shell {
+        position: relative;
+        z-index: 1;
+      }
+
+      @keyframes aurora-drift-a {
+        0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+        50% { transform: translate3d(60px, 42px, 0) scale(1.1); }
+      }
+
+      @keyframes aurora-drift-b {
+        0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+        50% { transform: translate3d(-52px, -36px, 0) scale(1.08); }
+      }
+
+      /* Smooth FAQ open animation & active accent */
+      .faq-item {
+        border-left: 3px solid transparent;
+        transition: border-color 0.26s ease, background-color 0.24s ease, padding-left 0.24s ease;
+      }
+
+      .faq-item:hover,
+      .faq-item[open] {
+        border-left-color: #198f6b;
+        padding-left: 14px;
+        background: linear-gradient(90deg, #e8f6f07a 0%, transparent 65%);
+      }
+
+      .faq-item[open] p {
+        animation: faq-open 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      @keyframes faq-open {
+        from {
+          opacity: 0;
+          translate: 0 -8px;
+        }
+        to {
+          opacity: 1;
+          translate: 0 0;
+        }
+      }
+
+      /* Live pulsing emerald accent on footer quick-contact header */
+      .site-footer {
+        position: relative;
+        overflow-x: clip;
+      }
+
+      .footer-actions {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .footer-actions::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 4px;
+        background: linear-gradient(180deg, #0f6b4f, #38b88a, #e4b97c);
+      }
+
+      .footer-actions-copy strong {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .footer-actions-copy strong::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #198f6b;
+        box-shadow: 0 0 0 0 #198f6b88;
+        animation: footer-dot-pulse 2.4s ease-out infinite;
+        flex-shrink: 0;
+      }
+
+      @keyframes footer-dot-pulse {
+        0% { box-shadow: 0 0 0 0 #198f6b88; }
+        70% { box-shadow: 0 0 0 9px #198f6b00; }
+        100% { box-shadow: 0 0 0 0 #198f6b00; }
+      }
+
+      @media (width <= 767px) {
+        #back-to-top {
+          left: max(12px, env(safe-area-inset-left));
+          bottom: max(12px, env(safe-area-inset-bottom));
+          width: 44px;
+          height: 44px;
+          -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+          background: #08241cf2;
+        }
+        .visit-aurora {
+          display: none;
+        }
+        .clinic-marquee {
+          padding: 14px 0;
+        }
+        .marquee-item {
+          font-size: 11.5px;
+        }
+        .faq-item:hover,
+        .faq-item[open] {
+          padding-left: 10px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .doc-hero-circle-btn::after,
+        .doc-portrait-caption,
+        .doc-exp-card::before,
+        .reviews-stars,
+        .marquee-track,
+        .visit-aurora,
+        .footer-actions-copy strong::before,
+        .faq-item[open] p,
+        .is-filter-pop {
+          animation: none !important;
+        }
+        html.has-motion [data-reveal],
+        html.has-motion .membership-card .membership-includes li,
+        html.has-motion .visit-detail-list > div {
+          opacity: 1 !important;
+          translate: none !important;
+          scale: none !important;
+          transition: none !important;
+        }
+        .visit-aurora {
           display: none;
         }
       }
@@ -3038,6 +4756,7 @@
 
               <nav class="lab-nav" aria-label="Main navigation">
                 <a href="#home" aria-current="location">Home</a>
+                <a href="#doctor">Doctor</a>
                 <a href="#about">About</a>
                 <a href="#treatments">Treatments</a>
                 <a href="#care">Care</a>
@@ -3088,6 +4807,388 @@
               </dl>
               <div class="sample-spectrum" aria-hidden="true"></div>
             </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="doc-page"
+      id="doctor"
+      tabindex="-1"
+      aria-labelledby="doc-hero-heading"
+    >
+      <div class="doc-hero-shell">
+        <span class="doc-hero-bg-pill doc-hero-bg-pill-1" aria-hidden="true"></span>
+        <span class="doc-hero-bg-pill doc-hero-bg-pill-2" aria-hidden="true"></span>
+
+        <svg
+          class="doc-hero-backdrop-art"
+          viewBox="0 0 760 610"
+          fill="none"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M360 0H760V560C670 605 470 590 365 510C220 398 120 345 148 250C170 175 280 96 360 0Z"
+            fill="url(#docHeroGrad)"
+          />
+          <path
+            d="M332 0C256 96 146 184 126 258C101 352 215 415 352 522"
+            stroke="#13201b"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+          <defs>
+            <linearGradient id="docHeroGrad" x1="200" y1="0" x2="760" y2="560" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#198f6b" />
+              <stop offset="100%" stop-color="#0b5740" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <div class="doc-container">
+          <div class="doc-hero-grid">
+            <div>
+              <p class="doc-hero-eyebrow">
+                <span>14 Years</span> in Healthcare · Est. 2012
+              </p>
+              <h2 class="doc-hero-title" id="doc-hero-heading">
+                DR<span class="dot">.</span> <span class="surname">DWIVEDI</span>
+              </h2>
+              <p class="doc-hero-subtitle">
+                Dr. Shashikant Dwivedi
+                <span class="hindi">डॉ. शशीकांत द्विवेदी</span>
+              </p>
+              <p class="doc-hero-lead">
+                BHMS, PGDHM (KEM Hospital Pune). Offering attentive, personalised
+                homeopathic care and supportive physiotherapy at Vinayak
+                Homeopathic Clinic near SECL Korba.
+              </p>
+
+              <div class="doc-hero-badges">
+                <span class="doc-hero-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                  Sterilised &amp; Hygienic
+                </span>
+                <span class="doc-hero-badge">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+                  </svg>
+                  5.0 · 354 Justdial Ratings
+                </span>
+              </div>
+
+              <div class="doc-hero-cta-row">
+                <a
+                  class="doc-hero-circle-btn"
+                  href="#doc-booking"
+                  aria-label="Schedule consultation with Dr. Shashikant Dwivedi"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.77.62 2.61a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.47-1.19a2 2 0 0 1 2.11-.45c.84.29 1.71.5 2.61.62A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </a>
+                <div class="doc-hero-cta-copy">
+                  <strong>Consult Now</strong>
+                  <span>Vinayak Homeopathic Clinic · Korba</span>
+                </div>
+              </div>
+
+              <p class="doc-hero-schedule">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                Mon–Sat: 10 AM–1 PM &amp; 5–8 PM · Sun Closed
+              </p>
+            </div>
+
+            <div class="doc-hero-portrait-wrap">
+              <div class="doc-portrait-frame">
+                <span class="doc-portrait-caption">BHMS · PGDHM</span>
+                <img
+                  id="doctor-photo"
+                  src="https://images.jdmagicbox.com/comp/korba/i1/9999p7759.7759.171103210005.y3i1/catalogue/vinayak-homeopathic-clinic-korba-collierry-korba-clinics-33aw72f9je.jpg"
+                  alt="Dr. Shashikant Dwivedi sitting at Vinayak Homeopathic Clinic in Korba with a stethoscope"
+                  referrerpolicy="no-referrer"
+                  loading="eager"
+                />
+                <div class="doc-portrait-fallback" id="photo-fallback" hidden>
+                  <div>
+                    <strong>Dr. Shashikant Dwivedi</strong>
+                    <span>Vinayak Homeopathic Clinic · Korba</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-container doc-booking-bar-wrap" id="doc-booking">
+        <form class="doc-booking-bar" id="doctor-booking-form">
+          <div class="doc-booking-field">
+            <span class="doc-booking-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </span>
+            <div class="doc-booking-meta">
+              <span class="doc-b-label">Clinic Location</span>
+              <strong>Opp. Kali Mandir, SECL Korba</strong>
+            </div>
+          </div>
+
+          <div class="doc-booking-field">
+            <span class="doc-booking-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </span>
+            <div class="doc-booking-meta">
+              <label for="doc-shift-select">Preferred Shift</label>
+              <select id="doc-shift-select" name="shift">
+                <option>Morning (10 AM – 1 PM)</option>
+                <option>Evening (5 PM – 8 PM)</option>
+                <option>Either shift</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="doc-booking-field">
+            <span class="doc-booking-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
+            </span>
+            <div class="doc-booking-meta">
+              <label for="doc-concern-select">Concern / Service</label>
+              <select id="doc-concern-select" name="concern">
+                <option value="General Homeopathic Consultation">General Consultation</option>
+                <option value="Physiotherapy Session">Physiotherapy Session</option>
+                <option value="Chronic Cough / Asthma">Cough &amp; Asthma</option>
+                <option value="Joint Pain / Back Pain / Sciatica">Joint &amp; Back Pain</option>
+                <option value="Skin Care (Psoriasis / Eczema / Acne)">Skin &amp; Acne Care</option>
+                <option value="Hair Fall / Baldness">Hair Fall &amp; Baldness</option>
+                <option value="Kidney Disease / Stones">Kidney &amp; Stones</option>
+                <option value="Migraine / Allergies">Migraine &amp; Allergies</option>
+                <option value="Piles / Acidity / Constipation">Piles &amp; Acidity</option>
+                <option value="Child Care / Bedwetting">Child Care / Bedwetting</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="doc-booking-submit">Submit</button>
+        </form>
+      </div>
+
+      <div class="doc-profile-section" id="doc-info">
+        <div class="doc-container doc-profile-split">
+          <div>
+            <h2 class="doc-section-h2">Doctor Info</h2>
+            <p class="doc-profile-bio">
+              Dr. Shashikant Dwivedi leads Vinayak Homeopathic Clinic in Mudapar,
+              Korba Colliery, established in 2012 with the mission of
+              <em>“Restoring Health Naturally.”</em> Patients consistently praise
+              his calm, easy-to-understand explanations, personalised approach,
+              and attentive follow-up across chronic and everyday concerns.
+              <span id="bio-extra" hidden>
+                Holding BHMS and PGDHM (KEM Hospital Pune) credentials as shown on
+                the clinic's Justdial gallery cards, Dr. Dwivedi oversees
+                homeopathic consultations alongside supportive physiotherapy
+                sessions in a clean, meticulously sterilised setting. Review
+                highlights on Justdial also note subsidies available for eligible
+                treatments, helping make quality care accessible across Korba and
+                nearby towns.
+              </span>
+              <button type="button" class="doc-bio-more-btn" id="bio-more-btn" aria-expanded="false">
+                ...more
+              </button>
+            </p>
+
+            <ul class="doc-cred-list">
+              <li>BHMS</li>
+              <li>PGDHM (KEM Hospital Pune)</li>
+              <li>Homeopathy &amp; Physiotherapy</li>
+              <li>Est. 2012 · SECL Korba</li>
+            </ul>
+
+            <h3 class="doc-ratio-title">Patient Highlights</h3>
+            <div class="doc-donut-row" id="donut-row">
+              <div class="doc-donut-item">
+                <div class="doc-donut-svg-wrap">
+                  <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <circle class="doc-donut-track" cx="50" cy="50" r="45" />
+                    <circle class="doc-donut-fill" data-pct="100" cx="50" cy="50" r="45" />
+                  </svg>
+                  <span class="doc-donut-val">5.0</span>
+                </div>
+                <p class="doc-donut-label">Justdial Rating (354 reviews)</p>
+              </div>
+              <div class="doc-donut-item">
+                <div class="doc-donut-svg-wrap">
+                  <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <circle class="doc-donut-track" cx="50" cy="50" r="45" />
+                    <circle class="doc-donut-fill" data-pct="88" cx="50" cy="50" r="45" />
+                  </svg>
+                  <span class="doc-donut-val">14+</span>
+                </div>
+                <p class="doc-donut-label">Years in Healthcare</p>
+              </div>
+              <div class="doc-donut-item">
+                <div class="doc-donut-svg-wrap">
+                  <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <circle class="doc-donut-track" cx="50" cy="50" r="45" />
+                    <circle class="doc-donut-fill" data-pct="82" cx="50" cy="50" r="45" />
+                  </svg>
+                  <span class="doc-donut-val">21</span>
+                </div>
+                <p class="doc-donut-label">Conditions Treated (+ Physio)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc-exp-column">
+            <div class="doc-exp-card">
+              <strong>14.</strong>
+              <span>
+                Years of<br />
+                Homeopathic<br />
+                Experience
+              </span>
+            </div>
+            <a class="doc-consult-btn" href="tel:+919907936696">
+              Consult Now
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-gallery-section" id="doc-conditions">
+        <div class="doc-container">
+          <div class="doc-gallery-header">
+            <h2 class="doc-section-h2" style="margin-bottom: 4px">Areas of Care</h2>
+            <p>Key chronic and everyday conditions listed at Vinayak Homeopathic Clinic.</p>
+          </div>
+
+          <div class="doc-specialty-grid">
+            <a class="doc-spec-tile" href="#treatments" style="background-image: radial-gradient(circle at 75% 22%, #59d5ad, #0e634a 70%);">
+              <img class="doc-spec-photo" src="https://images.unsplash.com/photo-1775133262755-254aeaa47843?fm=jpg&amp;q=75&amp;w=800&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" />
+              <span class="doc-spec-badge">Respiratory</span>
+              <h3>Cough &amp; Asthma</h3>
+              <p class="hindi">पुरानी खांसी · दमा · एलर्जी</p>
+            </a>
+            <a class="doc-spec-tile" href="#treatments" style="background-image: radial-gradient(circle at 72% 24%, #d9ab6f, #4c3b27 72%);">
+              <img class="doc-spec-photo" src="https://images.unsplash.com/photo-1706353399656-210cca727a33?fm=jpg&amp;q=75&amp;w=800&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" />
+              <span class="doc-spec-badge">Pain &amp; Spine</span>
+              <h3>Joint &amp; Back Pain</h3>
+              <p class="hindi">जोड़ों का दर्द · गठिया · सायटिका</p>
+            </a>
+            <a class="doc-spec-tile" href="#treatments" style="background-image: radial-gradient(circle at 72% 24%, #4fbca0, #164f47 72%);">
+              <img class="doc-spec-photo" src="https://images.unsplash.com/photo-1763503834047-ac85c4105c0b?fm=jpg&amp;q=75&amp;w=800&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" />
+              <span class="doc-spec-badge">Skin Care</span>
+              <h3>Psoriasis &amp; Eczema</h3>
+              <p class="hindi">सोरायसिस · एग्जिमा · मुंहासे · सफेद दाग</p>
+            </a>
+            <a class="doc-spec-tile" href="#treatments" style="background-image: radial-gradient(circle at 72% 22%, #80b393, #244533 72%);">
+              <img class="doc-spec-photo" src="https://images.unsplash.com/photo-1747398690600-ffe8ecda9df1?fm=jpg&amp;q=75&amp;w=800&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" />
+              <span class="doc-spec-badge">Hair &amp; Scalp</span>
+              <h3>Hair Fall &amp; Baldness</h3>
+              <p class="hindi">बालों का झड़ना · गंजापन</p>
+            </a>
+            <a class="doc-spec-tile" href="#treatments" style="background-image: radial-gradient(circle at 72% 22%, #c98664, #593326 72%);">
+              <img class="doc-spec-photo" src="https://images.unsplash.com/photo-1514733670139-4d87a1941d55?fm=jpg&amp;q=75&amp;w=800&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" />
+              <span class="doc-spec-badge">Digestive</span>
+              <h3>Piles &amp; Acidity</h3>
+              <p class="hindi">बवासीर · कब्ज · एसिडिटी</p>
+            </a>
+            <a class="doc-spec-tile" href="#treatments" style="background-image: radial-gradient(circle at 72% 22%, #6ab3c2, #184e5c 72%);">
+              <img class="doc-spec-photo" src="https://images.unsplash.com/photo-1624948465027-6f9b51067557?fm=jpg&amp;q=75&amp;w=800&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" />
+              <span class="doc-spec-badge">Renal Care</span>
+              <h3>Kidney &amp; Stones</h3>
+              <p class="hindi">गुर्दे की बीमारी · पथरी</p>
+            </a>
+            <a class="doc-spec-tile" href="#treatments" style="background-image: radial-gradient(circle at 72% 22%, #908bc2, #32315c 72%);">
+              <img class="doc-spec-photo" src="https://images.unsplash.com/photo-1691131122588-52f5eb7d2337?fm=jpg&amp;q=75&amp;w=800&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" />
+              <span class="doc-spec-badge">Neurology</span>
+              <h3>Migraine Relief</h3>
+              <p class="hindi">माइग्रेन · कमजोरी</p>
+            </a>
+            <a class="doc-spec-tile" href="#treatments" style="background-image: radial-gradient(circle at 72% 22%, #6fc4a5, #1b6149 72%);">
+              <img class="doc-spec-photo" src="https://images.unsplash.com/photo-1758691463331-2ac00e6f676f?fm=jpg&amp;q=75&amp;w=800&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" />
+              <span class="doc-spec-badge">Child &amp; General</span>
+              <h3>Gentle Child Care</h3>
+              <p class="hindi">बिस्तर में पेशाव · सुरक्षित दवा</p>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-insights-section" id="doc-insights">
+        <div class="doc-container">
+          <h2 class="doc-section-h2">Clinic Highlights</h2>
+          <p class="doc-insights-sub">
+            What patients can expect when visiting Dr. Shashikant Dwivedi in Korba.
+          </p>
+
+          <div class="doc-insights-grid">
+            <article class="doc-insight-card">
+              <div class="doc-insight-thumb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <div class="doc-insight-body">
+                <h3>Sterilised Clinic Care</h3>
+                <p>Patients highlight meticulously sterilised equipment and a clean, welcoming clinic near SECL Korba.</p>
+              </div>
+            </article>
+
+            <article class="doc-insight-card">
+              <div class="doc-insight-thumb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+              </div>
+              <div class="doc-insight-body">
+                <h3>Homeopathy + Physio</h3>
+                <p>Multiple patient reviews appreciate combining gentle homeopathic care with helpful physiotherapy sessions.</p>
+              </div>
+            </article>
+
+            <article class="doc-insight-card">
+              <div class="doc-insight-thumb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+                  <line x1="9" y1="9" x2="9.01" y2="9" />
+                  <line x1="15" y1="9" x2="15.01" y2="9" />
+                </svg>
+              </div>
+              <div class="doc-insight-body">
+                <h3>Safe for Children</h3>
+                <p>Gentle homeopathic medicines suitable for children when taken under Dr. Dwivedi’s supervision.</p>
+              </div>
+            </article>
+
+            <article class="doc-insight-card">
+              <div class="doc-insight-thumb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+              </div>
+              <div class="doc-insight-body">
+                <h3>Subsidies Available</h3>
+                <p>Reviewers mention treatment subsidies that help make healthcare more accessible for local families.</p>
+              </div>
+            </article>
           </div>
         </div>
       </div>
@@ -3164,6 +5265,7 @@
           <h3>Dr. Shashikant Dwivedi</h3>
           <p>BHMS, PGDHM (KEM Hospital Pune) · <span class="hindi">डॉ. शशीकांत द्विवेदी</span></p>
           <p>Known by patients for simple explanations, attentive supervision, and personalised holistic care.</p>
+          <a class="profile-link" href="#doctor">View doctor profile &amp; photo ↑</a>
         </article>
         <article class="clinic-profile-cell">
           <span class="profile-label">Clinic Hours</span>
@@ -3619,7 +5721,30 @@
       </div>
     </section>
 
+    <div class="clinic-marquee" aria-label="Clinic highlights">
+      <div class="marquee-track">
+        <span class="marquee-item"><i class="marquee-dot" aria-hidden="true"></i>5.0 ★ Justdial Rating</span>
+        <span class="marquee-item"><i class="marquee-dot" aria-hidden="true"></i>354 Verified Reviews</span>
+        <span class="marquee-item"><i class="marquee-dot" aria-hidden="true"></i>14 Years in Healthcare</span>
+        <span class="marquee-item"><i class="marquee-dot" aria-hidden="true"></i>Sterilised Equipment</span>
+        <span class="marquee-item"><i class="marquee-dot" aria-hidden="true"></i>Gentle Child Care</span>
+        <span class="marquee-item"><i class="marquee-dot" aria-hidden="true"></i>Supportive Physiotherapy</span>
+        <span class="marquee-item"><i class="marquee-dot" aria-hidden="true"></i>Opp. Kali Mandir, SECL Korba</span>
+        <span class="marquee-item"><i class="marquee-dot" aria-hidden="true"></i>Restoring Health Naturally</span>
+        <span class="marquee-item" aria-hidden="true"><i class="marquee-dot"></i>5.0 ★ Justdial Rating</span>
+        <span class="marquee-item" aria-hidden="true"><i class="marquee-dot"></i>354 Verified Reviews</span>
+        <span class="marquee-item" aria-hidden="true"><i class="marquee-dot"></i>14 Years in Healthcare</span>
+        <span class="marquee-item" aria-hidden="true"><i class="marquee-dot"></i>Sterilised Equipment</span>
+        <span class="marquee-item" aria-hidden="true"><i class="marquee-dot"></i>Gentle Child Care</span>
+        <span class="marquee-item" aria-hidden="true"><i class="marquee-dot"></i>Supportive Physiotherapy</span>
+        <span class="marquee-item" aria-hidden="true"><i class="marquee-dot"></i>Opp. Kali Mandir, SECL Korba</span>
+        <span class="marquee-item" aria-hidden="true"><i class="marquee-dot"></i>Restoring Health Naturally</span>
+      </div>
+    </div>
+
     <section class="clinic-visit" id="visit" aria-labelledby="visit-title">
+      <span class="visit-aurora visit-aurora-a" aria-hidden="true"></span>
+      <span class="visit-aurora visit-aurora-b" aria-hidden="true"></span>
       <div class="visit-shell">
         <div class="visit-info">
           <p class="clinic-kicker">Visit &amp; Contact</p>
@@ -3933,6 +6058,7 @@
         <span>Vinayak Homeopathic Clinic</span>
       </a>
       <nav aria-label="Footer navigation">
+        <a href="#doctor">Doctor</a>
         <a href="#about">About</a>
         <a href="#treatments">Treatments</a>
         <a href="#care">Care</a>
@@ -3956,7 +6082,94 @@
       </div>
     </footer>
 
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <button
+      type="button"
+      id="back-to-top"
+      aria-label="Scroll back to top"
+      title="Back to top"
+    >
+      <svg class="btt-ring" viewBox="0 0 46 46" aria-hidden="true">
+        <circle cx="23" cy="23" r="21" />
+      </svg>
+      <svg class="btt-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15" />
+      </svg>
+    </button>
+
     <div id="notice" role="status" aria-live="polite"></div>
+
+    <div class="audio-dock" id="audio-dock" role="region" aria-label="Healing background audio">
+      <audio
+        id="bg-audio"
+        src="healing-audio.mp3"
+        loop
+        preload="metadata"
+        playsinline
+      ></audio>
+      <button
+        type="button"
+        class="audio-toggle"
+        id="audio-toggle"
+        aria-pressed="false"
+        aria-label="Play background healing audio"
+      >
+        <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="audio-label">Healing audio</span>
+      </button>
+      <button
+        type="button"
+        class="audio-settings-btn"
+        id="audio-settings-btn"
+        aria-expanded="false"
+        aria-controls="audio-popover"
+        aria-label="Audio track and soundscape options"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="21" x2="4" y2="14" />
+          <line x1="4" y1="10" x2="4" y2="3" />
+          <line x1="12" y1="21" x2="12" y2="12" />
+          <line x1="12" y1="8" x2="12" y2="3" />
+          <line x1="20" y1="21" x2="20" y2="16" />
+          <line x1="20" y1="12" x2="20" y2="3" />
+          <line x1="1" y1="14" x2="7" y2="14" />
+          <line x1="9" y1="8" x2="15" y2="8" />
+          <line x1="17" y1="16" x2="23" y2="16" />
+        </svg>
+      </button>
+      <div class="audio-popover" id="audio-popover" hidden>
+        <p class="audio-popover-title">Background Healing Audio</p>
+        <div class="audio-modes" role="group" aria-label="Audio track or soundscape">
+          <button type="button" class="audio-mode-btn" data-mode="track" aria-pressed="true">
+            <span>Clinic Theme</span><span>Ambient</span>
+          </button>
+          <button type="button" class="audio-mode-btn" data-mode="garden" aria-pressed="false">
+            <span>Healing Garden</span><span>432 Hz</span>
+          </button>
+          <button type="button" class="audio-mode-btn" data-mode="bowls" aria-pressed="false">
+            <span>Singing Bowls</span><span>Om</span>
+          </button>
+          <button type="button" class="audio-mode-btn" data-mode="stream" aria-pressed="false">
+            <span>Soft Stream</span><span>Nature</span>
+          </button>
+        </div>
+        <div class="audio-vol-row">
+          <div class="audio-vol-head">
+            <label for="audio-volume">Volume</label>
+            <span id="audio-vol-pct">38%</span>
+          </div>
+          <input
+            type="range"
+            id="audio-volume"
+            class="audio-vol-slider"
+            min="0"
+            max="100"
+            value="38"
+            aria-label="Background audio volume"
+          />
+        </div>
+      </div>
+    </div>
 
     <div id="loading">
       <div
@@ -4063,11 +6276,12 @@
           }
         }
 
-        /* 3. Live IST Clinic Status indicator */
+        /* 3. Live IST Clinic Status indicator (concise on narrow phones) */
         function updateClinicStatus() {
           const textEl = document.querySelector("#clinic-status-text");
           const dotEl = document.querySelector(".sample-status-dot");
           if (!textEl || !dotEl) return;
+          const compact = window.innerWidth <= 520;
           try {
             const parts = new Intl.DateTimeFormat("en-US", {
               timeZone: "Asia/Kolkata",
@@ -4086,31 +6300,32 @@
 
             if (inMorning) {
               dotEl.classList.remove("is-closed");
-              textEl.textContent = "Open now · Morning shift until 1:00 PM IST";
+              textEl.textContent = compact ? "Open · until 1 PM" : "Open now · Morning shift until 1:00 PM IST";
             } else if (inEvening) {
               dotEl.classList.remove("is-closed");
-              textEl.textContent = "Open now · Evening shift until 8:00 PM IST";
+              textEl.textContent = compact ? "Open · until 8 PM" : "Open now · Evening shift until 8:00 PM IST";
             } else if (!isSun && mins < 600) {
               dotEl.classList.add("is-closed");
-              textEl.textContent = "Closed now · Opens today at 10:00 AM IST";
+              textEl.textContent = compact ? "Opens 10 AM IST" : "Closed now · Opens today at 10:00 AM IST";
             } else if (!isSun && mins >= 780 && mins < 1020) {
               dotEl.classList.add("is-closed");
-              textEl.textContent = "Break · Evening shift opens at 5:00 PM IST";
+              textEl.textContent = compact ? "Break · Opens 5 PM" : "Break · Evening shift opens at 5:00 PM IST";
             } else if (day === "Sat" && mins >= 1200) {
               dotEl.classList.add("is-closed");
-              textEl.textContent = "Closed · Opens Mon 10:00 AM IST";
+              textEl.textContent = compact ? "Opens Mon 10 AM" : "Closed · Opens Mon 10:00 AM IST";
             } else if (isSun) {
               dotEl.classList.add("is-closed");
-              textEl.textContent = "Closed Sunday · Opens Mon 10:00 AM IST";
+              textEl.textContent = compact ? "Sun Closed · Mon 10 AM" : "Closed Sunday · Opens Mon 10:00 AM IST";
             } else {
               dotEl.classList.add("is-closed");
-              textEl.textContent = "Closed now · Opens tomorrow 10:00 AM IST";
+              textEl.textContent = compact ? "Opens tomorrow 10 AM" : "Closed now · Opens tomorrow 10:00 AM IST";
             }
           } catch {
-            textEl.textContent = "Mon–Sat · 10–1 PM & 5–8 PM IST";
+            textEl.textContent = compact ? "Mon–Sat · 10–1 & 5–8" : "Mon–Sat · 10–1 PM & 5–8 PM IST";
           }
         }
         updateClinicStatus();
+        addEventListener("resize", updateClinicStatus, { passive: true });
         setInterval(updateClinicStatus, 60000);
 
         /* 4. About line reveal & benefit count-up */
@@ -4223,6 +6438,14 @@
               b.setAttribute("aria-pressed", String(b === btn))
             );
             renderConditions();
+            if (!reducedMotion.matches) {
+              testCards.forEach((c) => {
+                if (c.hidden) return;
+                c.classList.remove("is-filter-pop");
+                void c.offsetWidth;
+                c.classList.add("is-filter-pop");
+              });
+            }
           });
         });
         renderConditions();
@@ -4240,6 +6463,11 @@
               const themes = (card.dataset.themes || "").split(",");
               const hit = theme !== "all" && themes.includes(theme);
               card.classList.toggle("is-emphasized", hit);
+              if (hit && !reducedMotion.matches) {
+                card.classList.remove("is-filter-pop");
+                void card.offsetWidth;
+                card.classList.add("is-filter-pop");
+              }
             });
           });
         });
@@ -4321,6 +6549,9 @@
           const tiltTargets = [
             [".clinic-benefit", 5.5],
             [".clinic-profile-cell", 4.5],
+            [".doc-spec-tile", 5.0],
+            [".doc-insight-card", 4.5],
+            [".doc-exp-card", 4.0],
             [".test-card", 6.5],
             [".membership-card", 4.5],
             [".review-card", 5.0],
@@ -4407,6 +6638,728 @@
             updatePearls();
           }
         }
+
+        /* 10. Background Healing Audio Player (Uploaded MP3 Theme + Web Audio Synth Fallbacks) */
+        (function initHealingAudio() {
+          const dock = document.querySelector("#audio-dock");
+          const bgAudio = document.querySelector("#bg-audio");
+          const toggleBtn = document.querySelector("#audio-toggle");
+          const labelEl = document.querySelector("#audio-label");
+          const settingsBtn = document.querySelector("#audio-settings-btn");
+          const popover = document.querySelector("#audio-popover");
+          const modeBtns = [...document.querySelectorAll(".audio-mode-btn")];
+          const volSlider = document.querySelector("#audio-volume");
+          const volPct = document.querySelector("#audio-vol-pct");
+          if (!dock || !toggleBtn) return;
+
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const validModes = ["track", "garden", "bowls", "stream"];
+
+          let ctx = null;
+          let masterGain = null;
+          let natureGain = null;
+          let droneGain = null;
+          let bowlGain = null;
+          let reverb = null;
+          let chimeTimer = null;
+          let isPlaying = false;
+          let fadeRaf = 0;
+          let fadeToken = 0;
+          let trackFailed = false;
+          let gestureArmed = false;
+          let startSeq = 0;
+
+          let mode = "track";
+          let volume = 0.38;
+          try {
+            const savedMode = localStorage.getItem("vhc_audio_mode_v2");
+            const savedVolRaw = localStorage.getItem("vhc_audio_vol");
+            const savedVol = Number(savedVolRaw);
+            if (savedMode && validModes.includes(savedMode)) mode = savedMode;
+            if (savedVolRaw !== null && !Number.isNaN(savedVol) && savedVol >= 0 && savedVol <= 100) {
+              volume = savedVol / 100;
+            }
+          } catch {}
+
+          volSlider.value = String(Math.round(volume * 100));
+          volPct.textContent = `${Math.round(volume * 100)}%`;
+          modeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+
+          function setTrackVolume(v) {
+            if (!bgAudio) return;
+            try {
+              bgAudio.volume = Math.max(0, Math.min(1, v));
+            } catch {}
+          }
+
+          function cancelTrackFade() {
+            fadeToken += 1;
+            if (fadeRaf) {
+              cancelAnimationFrame(fadeRaf);
+              fadeRaf = 0;
+            }
+          }
+
+          function fadeTrackTo(target, durationMs, onDone) {
+            if (!bgAudio) {
+              if (onDone) onDone();
+              return;
+            }
+            cancelTrackFade();
+            const token = fadeToken;
+            let from = 0;
+            try { from = bgAudio.volume; } catch { from = target; }
+            const startTs = performance.now();
+            const step = (ts) => {
+              if (token !== fadeToken) return;
+              const t = Math.min(1, (ts - startTs) / Math.max(1, durationMs));
+              const eased = t * (2 - t);
+              setTrackVolume(from + (target - from) * eased);
+              if (t < 1) {
+                fadeRaf = requestAnimationFrame(step);
+              } else {
+                fadeRaf = 0;
+                if (onDone) onDone();
+              }
+            };
+            fadeRaf = requestAnimationFrame(step);
+          }
+
+          function modeName(m) {
+            if (m === "track") return "Clinic Theme";
+            if (m === "bowls") return "Singing Bowls";
+            if (m === "stream") return "Soft Stream";
+            return "Healing Garden";
+          }
+
+          function modeLevels(m) {
+            if (m === "bowls") return { nature: 0.14, drone: 0.34, bowl: 0.62 };
+            if (m === "stream") return { nature: 0.62, drone: 0.04, bowl: 0.14 };
+            return { nature: 0.36, drone: 0.2, bowl: 0.42 };
+          }
+
+          function createNoiseBuffer(audioCtx) {
+            const len = audioCtx.sampleRate * 8;
+            const buf = audioCtx.createBuffer(2, len, audioCtx.sampleRate);
+            for (let ch = 0; ch < 2; ch++) {
+              const out = buf.getChannelData(ch);
+              let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+              for (let i = 0; i < len; i++) {
+                const white = Math.random() * 2 - 1;
+                b0 = 0.99886 * b0 + white * 0.0555179;
+                b1 = 0.99332 * b1 + white * 0.0750759;
+                b2 = 0.96900 * b2 + white * 0.1538520;
+                b3 = 0.86650 * b3 + white * 0.3104856;
+                b4 = 0.55000 * b4 + white * 0.5329522;
+                b5 = -0.7616 * b5 - white * 0.0168980;
+                out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.032;
+                b6 = white * 0.115926;
+              }
+              const fade = Math.floor(audioCtx.sampleRate * 0.5);
+              for (let i = 0; i < fade; i++) {
+                const k = i / fade;
+                out[i] = out[i] * k + out[len - fade + i] * (1 - k);
+              }
+            }
+            return buf;
+          }
+
+          function createImpulse(audioCtx) {
+            const len = Math.floor(audioCtx.sampleRate * 2.8);
+            const buf = audioCtx.createBuffer(2, len, audioCtx.sampleRate);
+            for (let ch = 0; ch < 2; ch++) {
+              const d = buf.getChannelData(ch);
+              for (let i = 0; i < len; i++) {
+                const env = Math.pow(1 - i / len, 2.4);
+                d[i] = (Math.random() * 2 - 1) * env * 0.45;
+              }
+            }
+            return buf;
+          }
+
+          function buildGraph() {
+            if (ctx || !AudioCtx) return;
+            ctx = new AudioCtx();
+            masterGain = ctx.createGain();
+            masterGain.gain.value = 0.0001;
+            masterGain.connect(ctx.destination);
+
+            reverb = ctx.createConvolver();
+            reverb.buffer = createImpulse(ctx);
+            const revGain = ctx.createGain();
+            revGain.gain.value = 0.52;
+            reverb.connect(revGain);
+            revGain.connect(masterGain);
+
+            natureGain = ctx.createGain();
+            const noiseSrc = ctx.createBufferSource();
+            noiseSrc.buffer = createNoiseBuffer(ctx);
+            noiseSrc.loop = true;
+
+            const lp = ctx.createBiquadFilter();
+            lp.type = "lowpass";
+            lp.frequency.value = 480;
+            lp.Q.value = 0.7;
+
+            const bp = ctx.createBiquadFilter();
+            bp.type = "bandpass";
+            bp.frequency.value = 920;
+            bp.Q.value = 0.55;
+
+            const breezeLfo = ctx.createOscillator();
+            breezeLfo.frequency.value = 0.075;
+            const breezeDepth = ctx.createGain();
+            breezeDepth.gain.value = 185;
+            breezeLfo.connect(breezeDepth);
+            breezeDepth.connect(lp.frequency);
+
+            const streamLfo = ctx.createOscillator();
+            streamLfo.frequency.value = 0.11;
+            const streamDepth = ctx.createGain();
+            streamDepth.gain.value = 260;
+            streamLfo.connect(streamDepth);
+            streamDepth.connect(bp.frequency);
+
+            const bpMix = ctx.createGain();
+            bpMix.gain.value = 0.35;
+
+            noiseSrc.connect(lp);
+            noiseSrc.connect(bp);
+            lp.connect(natureGain);
+            bp.connect(bpMix);
+            bpMix.connect(natureGain);
+            natureGain.connect(masterGain);
+            noiseSrc.start();
+            breezeLfo.start();
+            streamLfo.start();
+
+            droneGain = ctx.createGain();
+            const droneFilter = ctx.createBiquadFilter();
+            droneFilter.type = "lowpass";
+            droneFilter.frequency.value = 440;
+            droneFilter.connect(droneGain);
+            droneGain.connect(masterGain);
+            droneGain.connect(reverb);
+
+            [
+              { f: 136.1, g: 0.16 },
+              { f: 136.48, g: 0.1 },
+              { f: 204.15, g: 0.075 },
+              { f: 272.2, g: 0.055 },
+            ].forEach(({ f, g }) => {
+              const osc = ctx.createOscillator();
+              const og = ctx.createGain();
+              osc.type = "sine";
+              osc.frequency.value = f;
+              og.gain.value = g;
+              osc.connect(og);
+              og.connect(droneFilter);
+              osc.start();
+            });
+
+            bowlGain = ctx.createGain();
+            bowlGain.connect(masterGain);
+            bowlGain.connect(reverb);
+
+            applyLevels(false);
+          }
+
+          function applyLevels(ramp = true) {
+            if (!ctx) return;
+            const lv = modeLevels(mode);
+            const now = ctx.currentTime;
+            if (ramp) {
+              natureGain.gain.setTargetAtTime(lv.nature, now, 0.45);
+              droneGain.gain.setTargetAtTime(lv.drone, now, 0.55);
+              bowlGain.gain.setTargetAtTime(lv.bowl, now, 0.45);
+            } else {
+              natureGain.gain.value = lv.nature;
+              droneGain.gain.value = lv.drone;
+              bowlGain.gain.value = lv.bowl;
+            }
+          }
+
+          const bowlScale = [216.0, 243.0, 272.2, 324.0, 362.8, 432.0];
+          function playBowlNote() {
+            if (!isPlaying || mode === "track" || !ctx || document.hidden) return;
+            const now = ctx.currentTime;
+            const base = bowlScale[Math.floor(Math.random() * bowlScale.length)];
+            const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+            const env = ctx.createGain();
+            env.gain.setValueAtTime(0.0001, now);
+            env.gain.linearRampToValueAtTime(0.11, now + 0.16);
+            env.gain.exponentialRampToValueAtTime(0.0001, now + 5.6);
+
+            if (pan) {
+              pan.pan.value = (Math.random() - 0.5) * 0.85;
+              env.connect(pan);
+              pan.connect(bowlGain);
+            } else {
+              env.connect(bowlGain);
+            }
+
+            [
+              { ratio: 1.0, amp: 1.0 },
+              { ratio: 2.71, amp: 0.16 },
+              { ratio: 3.01, amp: 0.08 },
+            ].forEach(({ ratio, amp }) => {
+              const o = ctx.createOscillator();
+              const g = ctx.createGain();
+              o.type = "sine";
+              o.frequency.value = base * ratio;
+              g.gain.value = amp;
+              o.connect(g);
+              g.connect(env);
+              o.start(now);
+              o.stop(now + 5.8);
+            });
+          }
+
+          function scheduleChimes() {
+            clearTimeout(chimeTimer);
+            if (!isPlaying || mode === "track") return;
+            const delay = mode === "bowls" ? 5500 + Math.random() * 5000 : mode === "stream" ? 13000 + Math.random() * 9000 : 8500 + Math.random() * 6500;
+            chimeTimer = setTimeout(() => {
+              playBowlNote();
+              scheduleChimes();
+            }, delay);
+          }
+
+          function fadeOutSynth() {
+            clearTimeout(chimeTimer);
+            if (ctx && masterGain) {
+              const now = ctx.currentTime;
+              masterGain.gain.cancelScheduledValues(now);
+              masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+              masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.55);
+            }
+          }
+
+          function fadeOutTrack() {
+            if (!bgAudio || bgAudio.paused) return;
+            fadeTrackTo(0, 500, () => {
+              if (!isPlaying || mode !== "track" || document.hidden) {
+                bgAudio.pause();
+              }
+            });
+          }
+
+          function updateUI() {
+            dock.classList.toggle("is-playing", isPlaying);
+            toggleBtn.setAttribute("aria-pressed", String(isPlaying));
+            toggleBtn.setAttribute(
+              "aria-label",
+              isPlaying ? "Pause background healing audio" : "Play background healing audio"
+            );
+            labelEl.textContent = isPlaying ? "Sound on" : "Healing audio";
+          }
+
+          function disarmGestureResume() {
+            if (!gestureArmed) return;
+            gestureArmed = false;
+            removeEventListener("pointerdown", resumeOnce);
+            removeEventListener("keydown", resumeOnce);
+          }
+
+          function resumeOnce(ev) {
+            if (dock.contains(ev.target)) return;
+            disarmGestureResume();
+            startAudio(true);
+          }
+
+          function armGestureResume() {
+            if (gestureArmed) return;
+            gestureArmed = true;
+            addEventListener("pointerdown", resumeOnce, { passive: true });
+            addEventListener("keydown", resumeOnce, { passive: true });
+          }
+
+          function startSynth(silentNotice, seq) {
+            if (!AudioCtx) {
+              showNotice("Audio could not start on this browser.");
+              return;
+            }
+            buildGraph();
+            if (ctx.state === "suspended") ctx.resume().catch(() => {});
+            if (seq !== startSeq) return;
+            fadeOutTrack();
+            isPlaying = true;
+            applyLevels(true);
+            const now = ctx.currentTime;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+            masterGain.gain.linearRampToValueAtTime(Math.max(0.0001, volume), now + 1.5);
+            playBowlNote();
+            scheduleChimes();
+            try { localStorage.setItem("vhc_audio_on", "1"); } catch {}
+            disarmGestureResume();
+            updateUI();
+            if (!silentNotice) showNotice(`Playing ${modeName(mode)} soundscape.`);
+          }
+
+          function startTrack(silentNotice, seq) {
+            if (!bgAudio || trackFailed) {
+              if (AudioCtx) {
+                mode = "garden";
+                modeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+                startSynth(silentNotice, seq);
+              } else {
+                showNotice("Audio track could not be loaded.");
+              }
+              return;
+            }
+            fadeOutSynth();
+            cancelTrackFade();
+            setTrackVolume(0);
+            const p = bgAudio.play();
+            const onStarted = () => {
+              if (seq !== startSeq) return;
+              isPlaying = true;
+              fadeTrackTo(volume, 1300);
+              try { localStorage.setItem("vhc_audio_on", "1"); } catch {}
+              disarmGestureResume();
+              updateUI();
+              if (!silentNotice) showNotice("Playing Clinic Theme ambient audio.");
+            };
+            const onBlocked = () => {
+              if (seq !== startSeq) return;
+              isPlaying = false;
+              updateUI();
+              if (silentNotice) {
+                armGestureResume();
+              } else {
+                showNotice("Tap anywhere or press Healing audio to start.");
+              }
+            };
+            if (p && typeof p.then === "function") {
+              p.then(onStarted).catch(onBlocked);
+            } else {
+              onStarted();
+            }
+          }
+
+          function startAudio(silentNotice = false) {
+            startSeq += 1;
+            const seq = startSeq;
+            try {
+              if (mode === "track") startTrack(silentNotice, seq);
+              else startSynth(silentNotice, seq);
+            } catch {
+              isPlaying = false;
+              updateUI();
+              if (!silentNotice) showNotice("Audio could not start on this browser.");
+            }
+          }
+
+          function stopAudio() {
+            startSeq += 1;
+            isPlaying = false;
+            disarmGestureResume();
+            fadeOutSynth();
+            fadeOutTrack();
+            try { localStorage.setItem("vhc_audio_on", "0"); } catch {}
+            updateUI();
+          }
+
+          bgAudio?.addEventListener("error", () => {
+            trackFailed = true;
+            if (mode === "track" && isPlaying && AudioCtx) {
+              mode = "garden";
+              modeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+              startSynth(true, startSeq);
+            }
+          });
+
+          toggleBtn.addEventListener("click", () => {
+            if (isPlaying) stopAudio();
+            else startAudio(false);
+          });
+
+          settingsBtn?.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const open = popover.hidden;
+            popover.hidden = !open;
+            settingsBtn.setAttribute("aria-expanded", String(open));
+          });
+
+          document.addEventListener("click", (e) => {
+            if (!popover.hidden && !dock.contains(e.target)) {
+              popover.hidden = true;
+              settingsBtn.setAttribute("aria-expanded", "false");
+            }
+          });
+
+          modeBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const nextMode = btn.dataset.mode || "track";
+              mode = validModes.includes(nextMode) ? nextMode : "track";
+              modeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+              try { localStorage.setItem("vhc_audio_mode_v2", mode); } catch {}
+              startAudio(false);
+            });
+          });
+
+          volSlider?.addEventListener("input", () => {
+            volume = Number(volSlider.value) / 100;
+            volPct.textContent = `${volSlider.value}%`;
+            try { localStorage.setItem("vhc_audio_vol", volSlider.value); } catch {}
+            if (isPlaying) {
+              if (mode === "track") {
+                cancelTrackFade();
+                setTrackVolume(volume);
+              } else if (ctx && masterGain) {
+                masterGain.gain.setTargetAtTime(Math.max(0.0001, volume), ctx.currentTime, 0.08);
+              }
+            }
+          });
+
+          document.addEventListener("visibilitychange", () => {
+            if (!isPlaying) return;
+            if (mode === "track") {
+              if (document.hidden) {
+                fadeOutTrack();
+              } else if (bgAudio) {
+                const p = bgAudio.play();
+                const resume = () => fadeTrackTo(volume, 700);
+                if (p && typeof p.then === "function") p.then(resume).catch(() => {});
+                else resume();
+              }
+            } else if (ctx && masterGain) {
+              const now = ctx.currentTime;
+              masterGain.gain.setTargetAtTime(document.hidden ? 0.0001 : Math.max(0.0001, volume), now, 0.35);
+            }
+          });
+
+          /* Start gently on load unless the visitor explicitly muted it; fall back to first gesture if autoplay is blocked */
+          let savedOn = null;
+          try { savedOn = localStorage.getItem("vhc_audio_on"); } catch {}
+          if (savedOn !== "0") {
+            startAudio(true);
+          }
+        })();
+
+        /* 11. Merged Doctor Profile Interactions */
+        (function initDoctorSection() {
+          const photo = document.querySelector("#doctor-photo");
+          const fallback = document.querySelector("#photo-fallback");
+          photo?.addEventListener("error", () => {
+            photo.hidden = true;
+            if (fallback) fallback.hidden = false;
+          });
+
+          const moreBtn = document.querySelector("#bio-more-btn");
+          const extra = document.querySelector("#bio-extra");
+          moreBtn?.addEventListener("click", () => {
+            const open = extra.hidden;
+            extra.hidden = !open;
+            moreBtn.textContent = open ? "show less" : "...more";
+            moreBtn.setAttribute("aria-expanded", String(open));
+          });
+
+          const rings = [...document.querySelectorAll("#doctor .doc-donut-fill")];
+          const circumference = 2 * Math.PI * 45;
+          const animateRings = () => {
+            rings.forEach((circle) => {
+              const pct = Number(circle.dataset.pct || 0);
+              const target = circumference * (1 - pct / 100);
+              circle.style.setProperty("--dash-target", target.toFixed(2));
+            });
+          };
+          const donutRow = document.querySelector("#donut-row");
+          if (reducedMotion.matches || !("IntersectionObserver" in window) || !donutRow) {
+            animateRings();
+          } else {
+            const obs = new IntersectionObserver(
+              (entries) => {
+                if (entries.some((e) => e.isIntersecting)) {
+                  animateRings();
+                  obs.disconnect();
+                }
+              },
+              { threshold: 0.05 }
+            );
+            obs.observe(donutRow);
+          }
+
+          document.querySelector("#doctor-booking-form")?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const shift = document.querySelector("#doc-shift-select").value;
+            const concern = document.querySelector("#doc-concern-select").value;
+            const msg = `Hello Dr. Shashikant Dwivedi (Vinayak Homeopathic Clinic),\nI would like to request an appointment.\nPreferred Shift: ${shift}\nConcern: ${concern}`;
+            window.open(
+              `https://wa.me/919907936696?text=${encodeURIComponent(msg)}`,
+              "_blank",
+              "noopener,noreferrer"
+            );
+          });
+        })();
+
+        /* 12. Dynamic Scroll Choreography, Counters, Scroll Ring & Back-to-Top */
+        (function initDynamicMotion() {
+          const progressBar = document.querySelector("#scroll-progress");
+          const bttBtn = document.querySelector("#back-to-top");
+          const ringCirc = 2 * Math.PI * 21;
+
+          let scrollRaf = 0;
+          function updateScrollChrome() {
+            scrollRaf = 0;
+            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            const p = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+            if (progressBar) {
+              progressBar.style.transform = `scaleX(${p.toFixed(4)})`;
+            }
+            if (bttBtn) {
+              bttBtn.classList.toggle("is-visible", window.scrollY > 520);
+              bttBtn.style.setProperty("--btt-offset", (ringCirc * (1 - p)).toFixed(2));
+            }
+          }
+          addEventListener(
+            "scroll",
+            () => {
+              if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollChrome);
+            },
+            { passive: true }
+          );
+          addEventListener("resize", updateScrollChrome, { passive: true });
+          updateScrollChrome();
+
+          bttBtn?.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "instant" : "smooth" });
+          });
+
+          if (reducedMotion.matches) return;
+
+          document.documentElement.classList.add("has-motion");
+
+          function tagReveal(selector, variant = "up", stepMs = 70, maxDelayMs = 420) {
+            document.querySelectorAll(selector).forEach((el, idx) => {
+              el.setAttribute("data-reveal", variant);
+              el.style.setProperty("--rev-delay", `${Math.min(idx * stepMs, maxDelayMs)}ms`);
+            });
+          }
+
+          /* Middle & Doctor sections */
+          tagReveal(".doc-hero-grid > div:first-child", "left", 0, 0);
+          tagReveal(".doc-portrait-frame", "pop", 120, 120);
+          tagReveal(".doc-booking-bar", "up", 90, 90);
+          tagReveal(".doc-profile-split > div:first-child", "left", 0, 0);
+          tagReveal(".doc-exp-column", "right", 90, 90);
+          tagReveal(".doc-gallery-header", "up", 0, 0);
+          tagReveal(".doc-spec-tile", "pop", 65, 420);
+          tagReveal(".doc-insights-section .doc-section-h2, .doc-insights-sub", "up", 60, 120);
+          tagReveal(".doc-insight-card", "up", 75, 300);
+
+          tagReveal(".clinic-benefit", "up", 95, 285);
+          tagReveal(".clinic-profile-cell", "up", 85, 255);
+          tagReveal(".test-catalog-intro", "up", 0, 0);
+          tagReveal(".membership-intro", "up", 0, 0);
+
+          const mCards = [...document.querySelectorAll(".membership-card")];
+          mCards.forEach((card, i) => {
+            card.setAttribute("data-reveal", i === 0 ? "left" : "right");
+            card.style.setProperty("--rev-delay", `${i * 120}ms`);
+            card.querySelectorAll(".membership-includes li").forEach((li, liIdx) => {
+              li.style.setProperty("--li-delay", `${160 + liIdx * 55}ms`);
+            });
+          });
+
+          tagReveal(".reviews-header", "up", 0, 0);
+          tagReveal(".highlight-tags", "up", 60, 60);
+          tagReveal(".review-card", "pop", 70, 350);
+
+          /* Last page (#visit, #faq, footer) */
+          tagReveal(".visit-info", "left", 0, 0);
+          tagReveal(".visit-form-wrap", "right", 100, 100);
+          document.querySelectorAll(".visit-detail-list > div").forEach((row, idx) => {
+            row.style.setProperty("--li-delay", `${140 + idx * 75}ms`);
+          });
+          tagReveal(".faq-intro", "up", 0, 0);
+          tagReveal(".faq-item", "up", 60, 360);
+          tagReveal(".footer-actions", "pop", 0, 0);
+          tagReveal(".site-footer-brand, .site-footer nav, .site-footer-meta", "up", 80, 240);
+
+          const targets = [...document.querySelectorAll("[data-reveal]")];
+
+          function revealNow(el) {
+            if (el.classList.contains("is-revealed")) return;
+            el.classList.add("is-revealed");
+          }
+
+          if ("IntersectionObserver" in window) {
+            const revObs = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    revealNow(entry.target);
+                    revObs.unobserve(entry.target);
+                  }
+                });
+              },
+              { threshold: 0.06, rootMargin: "0px 0px -3% 0px" }
+            );
+            targets.forEach((el) => revObs.observe(el));
+
+            /* Immediately reveal anything already visible or scrolled past */
+            const sweepVisible = () => {
+              const vh = window.innerHeight;
+              targets.forEach((el) => {
+                if (el.classList.contains("is-revealed")) return;
+                const r = el.getBoundingClientRect();
+                if (r.top < vh * 1.02) {
+                  revealNow(el);
+                  revObs.unobserve(el);
+                }
+              });
+            };
+            requestAnimationFrame(sweepVisible);
+            addEventListener("scroll", sweepVisible, { passive: true });
+          } else {
+            targets.forEach(revealNow);
+          }
+
+          /* Crisp animated counters for 14. experience card & 5.0 review badge */
+          function countUp(el, end, duration, fmtFn) {
+            const start = performance.now();
+            const tick = (ts) => {
+              const t = Math.min(1, (ts - start) / duration);
+              const eased = 1 - Math.pow(1 - t, 3);
+              el.textContent = fmtFn(end * eased);
+              if (t < 1) requestAnimationFrame(tick);
+              else el.textContent = fmtFn(end);
+            };
+            requestAnimationFrame(tick);
+          }
+
+          if ("IntersectionObserver" in window) {
+            const expNum = document.querySelector(".doc-exp-card strong");
+            if (expNum) {
+              const expObs = new IntersectionObserver(
+                (entries) => {
+                  if (entries.some((e) => e.isIntersecting)) {
+                    countUp(expNum, 14, 1100, (v) => `${Math.round(v)}.`);
+                    expObs.disconnect();
+                  }
+                },
+                { threshold: 0.3 }
+              );
+              expObs.observe(expNum);
+            }
+
+            const scoreNum = document.querySelector(".reviews-score strong");
+            if (scoreNum) {
+              const scObs = new IntersectionObserver(
+                (entries) => {
+                  if (entries.some((e) => e.isIntersecting)) {
+                    countUp(scoreNum, 5, 1000, (v) => v.toFixed(1));
+                    scObs.disconnect();
+                  }
+                },
+                { threshold: 0.3 }
+              );
+              scObs.observe(scoreNum);
+            }
+          }
+        })();
       })();
     </script>
 
@@ -4551,46 +7504,48 @@
 
         const { Euler, MathUtils, Quaternion, Vector3 } = THREE;
 
+        const isMobilePerf = matchMedia("(max-width: 767px), (hover: none) and (pointer: coarse)").matches;
+
         const settings = {
           cell: {
-            color: "#0e7556",
+            color: "#0f6e52",
             radius: 1.38,
-            thickness: 1.32,
-            dent: 0,
-            rim: 0,
-            asymmetry: 0,
-            roughness: 0.1,
-            texture: 0.008,
-            textureScale: 3.4,
-            clearcoat: 1.0,
-            sheen: 0.25,
-            scatter: 0.55,
-            variation: 0.22,
+            thickness: 1.28,
+            dent: 0.06,
+            rim: 0.35,
+            asymmetry: 0.02,
+            roughness: 0.24,
+            texture: 0.012,
+            textureScale: 3.8,
+            clearcoat: 0.48,
+            sheen: 0.35,
+            scatter: 0.62,
+            variation: 0.2,
           },
           flow: {
-            count: 52,
+            count: isMobilePerf ? 24 : 52,
             speed: 0.52,
             direction: -140,
             swirl: 0.42,
             rotation: 0.45,
-            spread: 1.85,
-            turbulence: 1.35,
+            spread: isMobilePerf ? 1.55 : 1.85,
+            turbulence: isMobilePerf ? 0.9 : 1.35,
             edgeCoverage: 0.62,
             chaos: 0.85,
             sizeVariation: 0.48,
-            heroScale: 1.24,
+            heroScale: isMobilePerf ? 1.12 : 1.24,
             heroTiltX: -14,
             heroTiltY: 22,
             heroTiltZ: 18,
           },
           particles: {
-            count: 950,
-            size: 0.036,
+            count: isMobilePerf ? 280 : 950,
+            size: isMobilePerf ? 0.05 : 0.036,
             speed: 0.65,
             turbulence: 0.55,
             opacity: 0.56,
             color: "#a8f0d8",
-            smallCount: 95,
+            smallCount: isMobilePerf ? 40 : 95,
             smallSize: 0.11,
             smallSpeed: 0.85,
             smallRotation: 0.42,
@@ -4648,19 +7603,19 @@
           },
           camera: {
             fov: 37,
-            focus: 14.2,
-            aperture: 0.0014,
-            blur: 0.0095,
+            focus: 13.6,
+            aperture: 0.0021,
+            blur: 0.012,
             dof: true,
-            parallax: 24,
-            parallaxSmoothing: 1.2,
+            parallax: 18,
+            parallaxSmoothing: 1.4,
             zoom: 1.04,
           },
           effects: {
             background: "#071612",
             fogColor: "#112922",
             fog: 0.022,
-            bloom: 0.18,
+            bloom: 0.22,
             exposure: 1.06,
             vignette: 0.34,
             grain: 0.02,
@@ -4680,13 +7635,66 @@
           };
         }
 
-        function createGlobuleGeometry(cfg, segs = 72, rings = 48) {
-          const geo = new THREE.SphereGeometry(cfg.radius, segs, rings);
-          const count = geo.attributes.position.count;
-          const colors = new Float32Array(count * 3);
-          colors.fill(1);
-          geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+        function createGlobuleGeometry(cfg, segs = 72, rings = 42) {
+          const pos = [];
+          const col = [];
+          const uv = [];
+          const idx = [];
+          for (let r = 0; r <= rings; r++) {
+            const theta = (r / rings) * Math.PI;
+            const st = Math.sin(theta);
+            const st2 = st * st;
+            const profile =
+              1 -
+              cfg.dent +
+              cfg.dent *
+                ((2.2 + cfg.rim * 0.9) * st2 - (0.8 + cfg.rim * 0.5) * st2 * st2);
+            const zBase = cfg.thickness * Math.cos(theta) * profile;
+            for (let s = 0; s <= segs; s++) {
+              const phi = (s / segs) * Math.PI * 2;
+              const wobble =
+                cfg.asymmetry *
+                (0.46 * Math.sin(phi * 3 + 0.4) +
+                  0.26 * Math.cos(phi * 5 - theta * 2) +
+                  0.18 * Math.sin(phi * 9 + theta * 3));
+              const rad = cfg.radius * st * (1 + wobble * st);
+              const z =
+                zBase * (1 + wobble * 0.5) +
+                cfg.asymmetry * 0.14 * st2 * Math.sin(phi * 4 + theta * 2);
+              pos.push(rad * Math.cos(phi), rad * Math.sin(phi), z);
+              uv.push(s / segs, r / rings);
+              const shade =
+                1 - cfg.dent * (0.45 - 0.45 * MathUtils.smoothstep(st, 0.12, 0.88));
+              col.push(shade, shade, shade);
+              if (r < rings && s < segs) {
+                const a = r * (segs + 1) + s;
+                const b = a + segs + 1;
+                idx.push(a, b, a + 1, b, b + 1, a + 1);
+              }
+            }
+          }
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+          geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+          geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+          geo.setIndex(idx);
           geo.computeVertexNormals();
+          const norm = geo.attributes.normal;
+          const tmp = new Vector3();
+          for (let r = 1; r < rings; r++) {
+            const a = r * (segs + 1);
+            const b = a + segs;
+            tmp
+              .fromBufferAttribute(norm, a)
+              .add(new Vector3().fromBufferAttribute(norm, b))
+              .normalize();
+            norm.setXYZ(a, tmp.x, tmp.y, tmp.z);
+            norm.setXYZ(b, tmp.x, tmp.y, tmp.z);
+          }
+          for (let s = 0; s <= segs; s++) {
+            norm.setXYZ(s, 0, 0, 1);
+            norm.setXYZ(rings * (segs + 1) + s, 0, 0, -1);
+          }
           geo.computeBoundingSphere();
           return geo;
         }
@@ -4852,7 +7860,7 @@
           };
         }
 
-        const STEP = 1 / 90;
+        const STEP = isMobilePerf ? 1 / 60 : 1 / 90;
         const appearanceFactor = (z, dist = 22) => MathUtils.smoothstep(z, -56, -56 + dist);
         const makeState = () => ({ position: new Vector3(), rotation: new Quaternion() });
         function copyBody(rec, dst) {
@@ -4887,8 +7895,8 @@
             this.rnd = seededRandom(1938);
             this.world = new RAPIER.World({ x: 0, y: 0, z: 0 });
             this.world.timestep = STEP;
-            this.world.numSolverIterations = 6;
-            this.world.maxCcdSubsteps = 4;
+            this.world.numSolverIterations = isMobilePerf ? 3 : 6;
+            this.world.maxCcdSubsteps = isMobilePerf ? 1 : 4;
             this.events = new RAPIER.EventQueue(true);
             this.colliderMap = new Map();
             this.acc = 0;
@@ -5540,21 +8548,12 @@
           }
           buildEnvironment() {
             const env = new THREE.Scene();
-            env.background = new THREE.Color("#06110e");
+            env.background = new THREE.Color("#091713");
             const plane = new THREE.PlaneGeometry(1, 1);
             for (const s of [
-              /* Crisp overhead studio strip softbox */
-              { color: "#f2fff9", power: 4.4, pos: [0, 11, 2], size: [18, 2.6] },
-              /* High key specular window */
-              { color: "#dcfff2", power: 3.8, pos: [8, 7, 5], size: [8, 4.5] },
-              /* Secondary soft mint side card */
-              { color: "#68e6bc", power: 2.5, pos: [-9, 2, -2], size: [6, 10] },
-              /* Warm champagne-amber reflector fill */
-              { color: "#f6c98e", power: 2.9, pos: [-6, -5, 4], size: [9, 6] },
-              /* Sharp back rim strip */
-              { color: "#aef8e0", power: 4.8, pos: [5, 5, -9], size: [12, 3.2] },
-              /* Deep subtle floor bounce */
-              { color: "#0f6e52", power: 1.3, pos: [0, -10, 0], size: [18, 18] },
+              { color: "#dcfff2", power: 3.1, pos: [7, 9, 4], size: [9, 5] },
+              { color: "#19a175", power: 2.3, pos: [-7, -3, 3], size: [7, 8] },
+              { color: "#f0c892", power: 1.9, pos: [5, 4, -8], size: [5, 9] },
             ]) {
               const m = new THREE.Mesh(
                 plane,
@@ -5566,139 +8565,32 @@
               env.add(m);
             }
             const pmrem = new THREE.PMREMGenerator(this.renderer);
-            this.envTarget = pmrem.fromScene(env, 0.025);
+            this.envTarget = pmrem.fromScene(env, 0.035);
             this.scene.environment = this.envTarget.texture;
             plane.dispose();
             pmrem.dispose();
           }
           buildLights() {
             const { light } = settings;
-            const k = new THREE.DirectionalLight(light.keyColor, light.key + 0.6);
+            const k = new THREE.DirectionalLight(light.keyColor, light.key);
             k.position.set(light.keyX, light.keyY, light.keyZ);
-            const f = new THREE.DirectionalLight(light.fillColor, light.fill + 0.5);
+            const f = new THREE.DirectionalLight(light.fillColor, light.fill);
             f.position.set(light.fillX, light.fillY, light.fillZ);
-            const r = new THREE.DirectionalLight(light.rimColor, light.rim + 0.8);
+            const r = new THREE.DirectionalLight(light.rimColor, light.rim);
             r.position.set(light.rimX, light.rimY, light.rimZ);
-            const a = new THREE.HemisphereLight("#c9f2e6", "#051d15", light.ambient);
-            this.heroGlow = new THREE.PointLight("#f3cca0", 3.8, 12, 2);
-            this.heroGlow.position.set(-2.2, -1.2, 4.4);
-            this.scene.add(k, f, r, a, this.heroGlow);
+            const a = new THREE.HemisphereLight("#b8e7da", "#041c15", light.ambient);
+            this.scene.add(k, f, r, a);
           }
           buildGlobules() {
             const rnd = seededRandom(821);
             this.tex = createOrganicTexture();
             this.mat = createGlobuleMaterial(settings, this.tex);
-            this.mat.envMapIntensity = 1.45;
-            this.mat.iridescence = 0.28;
-            this.mat.iridescenceIOR = 1.32;
-            this.mat.clearcoatRoughness = 0.06;
+            this.heroGeo = createGlobuleGeometry(settings.cell, isMobilePerf ? 56 : 112, isMobilePerf ? 34 : 64);
+            this.cellGeo = createGlobuleGeometry(settings.cell, isMobilePerf ? 22 : 40, isMobilePerf ? 14 : 26);
+            this.smallGeo = createGlobuleGeometry(settings.cell, isMobilePerf ? 14 : 20, isMobilePerf ? 10 : 12);
 
-            this.heroGeo = createGlobuleGeometry(settings.cell, 96, 64);
-            this.cellGeo = createGlobuleGeometry(settings.cell, 40, 26);
-            this.smallGeo = createGlobuleGeometry(settings.cell, 24, 16);
-
-            /* Outer optical botanical glass hero sphere (real refraction + iridescence) */
-            this.heroGlassMat = new THREE.MeshPhysicalMaterial({
-              color: "#e6fff6",
-              transmission: 0.76,
-              transparent: false,
-              ior: 1.46,
-              thickness: 2.3,
-              attenuationColor: new THREE.Color("#0e8d67"),
-              attenuationDistance: 2.7,
-              roughness: 0.05,
-              metalness: 0,
-              clearcoat: 1.0,
-              clearcoatRoughness: 0.04,
-              iridescence: 0.45,
-              iridescenceIOR: 1.32,
-              iridescenceThicknessRange: [180, 480],
-              envMapIntensity: 1.65,
-            });
-            this.hero = new THREE.Mesh(this.heroGeo, this.heroGlassMat);
-            this.hero.renderOrder = 2;
+            this.hero = new THREE.Mesh(this.heroGeo, this.mat);
             this.scene.add(this.hero);
-
-            /* Sculpted inner pearl-emerald essence core visible & refracted inside hero glass */
-            this.heroCoreGroup = new THREE.Group();
-            this.heroCore = new THREE.Mesh(
-              new THREE.SphereGeometry(0.66, 64, 48),
-              new THREE.MeshPhysicalMaterial({
-                color: "#0e8a64",
-                emissive: new THREE.Color("#1f7d5e"),
-                emissiveIntensity: 0.45,
-                roughness: 0.14,
-                metalness: 0.1,
-                clearcoat: 1.0,
-                clearcoatRoughness: 0.06,
-                bumpMap: this.tex,
-                bumpScale: 0.025,
-                envMapIntensity: 1.5,
-              })
-            );
-            this.heroCoreGroup.add(this.heroCore);
-
-            /* Floating champagne-gold micro-pearls suspended inside the hero glass sphere */
-            const innerBeadGeo = new THREE.SphereGeometry(0.085, 24, 18);
-            const innerBeadMat = new THREE.MeshPhysicalMaterial({
-              color: "#f2d29b",
-              emissive: new THREE.Color("#8f622a"),
-              emissiveIntensity: 0.35,
-              metalness: 0.88,
-              roughness: 0.16,
-              clearcoat: 1.0,
-              envMapIntensity: 1.7,
-            });
-            this.innerBeads = Array.from({ length: 6 }, (_, i) => {
-              const bead = new THREE.Mesh(innerBeadGeo, innerBeadMat);
-              const angle = (i / 6) * Math.PI * 2;
-              bead.userData = { angle, rad: 0.86 + (i % 2) * 0.12, yOff: (i % 3 - 1) * 0.28, spd: 0.45 + i * 0.07 };
-              bead.position.set(Math.cos(angle) * 0.9, bead.userData.yOff, Math.sin(angle) * 0.9);
-              this.heroCoreGroup.add(bead);
-              return bead;
-            });
-            this.scene.add(this.heroCoreGroup);
-
-            /* Precision brushed champagne-gold & frosted mint orbital astrolabe rings */
-            this.heroRings = new THREE.Group();
-            const goldRing = new THREE.Mesh(
-              new THREE.TorusGeometry(2.02, 0.013, 24, 160),
-              new THREE.MeshPhysicalMaterial({
-                color: "#efd29d",
-                metalness: 0.95,
-                roughness: 0.16,
-                clearcoat: 0.6,
-                envMapIntensity: 1.75,
-              })
-            );
-            goldRing.rotation.set(1.18, 0.32, 0.15);
-            const goldNode = new THREE.Mesh(
-              new THREE.SphereGeometry(0.048, 20, 16),
-              innerBeadMat
-            );
-            goldNode.position.set(2.02, 0, 0);
-            goldRing.add(goldNode);
-            const goldNode2 = goldNode.clone();
-            goldNode2.position.set(-2.02, 0, 0);
-            goldNode2.scale.setScalar(0.75);
-            goldRing.add(goldNode2);
-
-            const mintRing = new THREE.Mesh(
-              new THREE.TorusGeometry(1.78, 0.008, 18, 140),
-              new THREE.MeshPhysicalMaterial({
-                color: "#a7f4d8",
-                metalness: 0.9,
-                roughness: 0.22,
-                emissive: new THREE.Color("#298a6b"),
-                emissiveIntensity: 0.22,
-                envMapIntensity: 1.6,
-              })
-            );
-            mintRing.rotation.set(-0.92, 0.64, 0.42);
-            this.ringGold = goldRing;
-            this.ringMint = mintRing;
-            this.heroRings.add(goldRing, mintRing);
-            this.scene.add(this.heroRings);
 
             this.cells = new THREE.InstancedMesh(this.cellGeo, this.mat, settings.flow.count);
             this.cells.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -5724,15 +8616,13 @@
             }
             if (this.cells.instanceColor) this.cells.instanceColor.needsUpdate = true;
 
-            /* Mixed porcelain-pearl sugar globules, amber essence droplets, and mint beads */
             this.smallMat = new THREE.MeshPhysicalMaterial({
-              color: "#ffffff",
-              roughness: 0.09,
-              metalness: 0.05,
-              clearcoat: 1.0,
-              clearcoatRoughness: 0.05,
-              iridescence: 0.32,
-              envMapIntensity: 1.55,
+              color: settings.particles.smallColor,
+              roughness: 0.22,
+              metalness: 0,
+              clearcoat: 0.6,
+              clearcoatRoughness: 0.18,
+              envMapIntensity: settings.light.reflection,
             });
             this.smallCells = new THREE.InstancedMesh(this.smallGeo, this.smallMat, settings.particles.smallCount);
             this.smallCells.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -5747,12 +8637,6 @@
               phase: rnd() * Math.PI * 2,
               pace: 0.7 + rnd() * 0.8,
             }));
-            for (let i = 0; i < settings.particles.smallCount; i++) {
-              const pick = i % 10;
-              const hex = pick < 5 ? "#eef7f3" : pick < 8 ? "#dca058" : "#40c597";
-              this.smallCells.setColorAt(i, this.colDummy.set(hex));
-            }
-            if (this.smallCells.instanceColor) this.smallCells.instanceColor.needsUpdate = true;
           }
           buildParticles() {
             const rnd = seededRandom(221);
@@ -5868,7 +8752,7 @@
             const w = this.container.clientWidth || innerWidth;
             const h = this.container.clientHeight || innerHeight;
             this.physics.setAspect(w / h);
-            const pr = Math.min(devicePixelRatio, settings.effects.quality, this.mobileLayout.matches ? 1.35 : Infinity);
+            const pr = Math.min(devicePixelRatio, settings.effects.quality, isMobilePerf ? 1.2 : Infinity);
             this.renderer.setPixelRatio(pr);
             this.renderer.setSize(w, h);
             this.composer.setPixelRatio(pr);
@@ -5902,35 +8786,6 @@
             this.hero.position.copy(this.physics.hero.rendered.position);
             this.hero.quaternion.copy(this.physics.hero.rendered.rotation);
             this.hero.scale.setScalar(settings.flow.heroScale);
-
-            if (this.heroCoreGroup) {
-              this.heroCoreGroup.position.copy(this.hero.position);
-              this.heroCoreGroup.quaternion.copy(this.hero.quaternion);
-              this.heroCoreGroup.scale.setScalar(settings.flow.heroScale * (1 + Math.sin(this.time * 1.1) * 0.025));
-              this.innerBeads?.forEach((b) => {
-                const a = b.userData.angle + this.time * b.userData.spd;
-                b.position.set(
-                  Math.cos(a) * b.userData.rad,
-                  b.userData.yOff + Math.sin(a * 1.7) * 0.18,
-                  Math.sin(a) * b.userData.rad
-                );
-              });
-            }
-            if (this.heroRings) {
-              this.heroRings.position.copy(this.hero.position);
-              this.heroRings.scale.setScalar(settings.flow.heroScale);
-              this.ringGold.rotation.z = 0.15 + this.time * 0.18;
-              this.ringGold.rotation.y = 0.32 + Math.sin(this.time * 0.25) * 0.18 + this.pointerSmooth.x * 0.14;
-              this.ringMint.rotation.z = 0.42 - this.time * 0.24;
-              this.ringMint.rotation.x = -0.92 + Math.cos(this.time * 0.22) * 0.16 - this.pointerSmooth.y * 0.14;
-            }
-            if (this.heroGlow) {
-              this.heroGlow.position.set(
-                -2.2 + Math.sin(this.time * 0.6) * 0.8 + this.pointerSmooth.x * 1.2,
-                -1.0 + Math.cos(this.time * 0.45) * 0.6 - this.pointerSmooth.y * 0.9,
-                4.4
-              );
-            }
 
             const d = this.dummy;
             for (let i = 0; i < this.cells.count; i++) {
@@ -5983,6 +8838,14 @@
             this.bokeh.uniforms.focus.value = settings.camera.focus + this.presentation.retreat;
             this.dustMat.uniforms.uFocus.value = settings.camera.focus + this.presentation.retreat;
             this.grade.uniforms.uTime.value = this.time;
+
+            if (isMobilePerf) {
+              /* Single-pass crisp render on phones for buttery 60fps & cool battery */
+              this.renderer.render(this.scene, this.camera);
+              this.vision.update(this.hero, this.camera, this.time, this.physics.impactPulse);
+              this.vision.render(this.renderer, this.camera);
+              return;
+            }
 
             this.composer.render(dt);
             this.vision.update(this.hero, this.camera, this.time, this.physics.impactPulse);
