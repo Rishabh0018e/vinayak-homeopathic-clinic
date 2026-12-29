@@ -6104,7 +6104,8 @@
         id="bg-audio"
         src="healing-audio.mp3"
         loop
-        preload="metadata"
+        autoplay
+        preload="auto"
         playsinline
       ></audio>
       <button
@@ -6663,6 +6664,8 @@
           let reverb = null;
           let chimeTimer = null;
           let isPlaying = false;
+          let wantPlaying = true;
+          let waitingForGesture = false;
           let fadeRaf = 0;
           let fadeToken = 0;
           let trackFailed = false;
@@ -6951,27 +6954,35 @@
               "aria-label",
               isPlaying ? "Pause background healing audio" : "Play background healing audio"
             );
-            labelEl.textContent = isPlaying ? "Sound on" : "Healing audio";
+            labelEl.textContent = isPlaying
+              ? "Sound on"
+              : waitingForGesture
+                ? "Tap for audio"
+                : "Healing audio";
           }
 
           function disarmGestureResume() {
             if (!gestureArmed) return;
             gestureArmed = false;
-            removeEventListener("pointerdown", resumeOnce);
-            removeEventListener("keydown", resumeOnce);
+            removeEventListener("pointerdown", resumeOnce, true);
+            removeEventListener("touchend", resumeOnce, true);
+            removeEventListener("click", resumeOnce, true);
+            removeEventListener("keydown", resumeOnce, true);
           }
 
           function resumeOnce(ev) {
-            if (dock.contains(ev.target)) return;
-            disarmGestureResume();
+            if (!wantPlaying || isPlaying || dock.contains(ev.target)) return;
             startAudio(true);
           }
 
           function armGestureResume() {
+            waitingForGesture = true;
             if (gestureArmed) return;
             gestureArmed = true;
-            addEventListener("pointerdown", resumeOnce, { passive: true });
-            addEventListener("keydown", resumeOnce, { passive: true });
+            addEventListener("pointerdown", resumeOnce, { passive: true, capture: true });
+            addEventListener("touchend", resumeOnce, { passive: true, capture: true });
+            addEventListener("click", resumeOnce, { passive: true, capture: true });
+            addEventListener("keydown", resumeOnce, { passive: true, capture: true });
           }
 
           function startSynth(silentNotice, seq) {
@@ -6983,6 +6994,8 @@
             if (ctx.state === "suspended") ctx.resume().catch(() => {});
             if (seq !== startSeq) return;
             fadeOutTrack();
+            wantPlaying = true;
+            waitingForGesture = false;
             isPlaying = true;
             applyLevels(true);
             const now = ctx.currentTime;
@@ -6991,7 +7004,6 @@
             masterGain.gain.linearRampToValueAtTime(Math.max(0.0001, volume), now + 1.5);
             playBowlNote();
             scheduleChimes();
-            try { localStorage.setItem("vhc_audio_on", "1"); } catch {}
             disarmGestureResume();
             updateUI();
             if (!silentNotice) showNotice(`Playing ${modeName(mode)} soundscape.`);
@@ -7010,13 +7022,13 @@
             }
             fadeOutSynth();
             cancelTrackFade();
-            setTrackVolume(0);
+            if (bgAudio.paused) setTrackVolume(0);
             const p = bgAudio.play();
             const onStarted = () => {
               if (seq !== startSeq) return;
               isPlaying = true;
+              waitingForGesture = false;
               fadeTrackTo(volume, 1300);
-              try { localStorage.setItem("vhc_audio_on", "1"); } catch {}
               disarmGestureResume();
               updateUI();
               if (!silentNotice) showNotice("Playing Clinic Theme ambient audio.");
@@ -7024,10 +7036,9 @@
             const onBlocked = () => {
               if (seq !== startSeq) return;
               isPlaying = false;
+              if (wantPlaying) armGestureResume();
               updateUI();
-              if (silentNotice) {
-                armGestureResume();
-              } else {
+              if (!silentNotice) {
                 showNotice("Tap anywhere or press Healing audio to start.");
               }
             };
@@ -7039,6 +7050,7 @@
           }
 
           function startAudio(silentNotice = false) {
+            wantPlaying = true;
             startSeq += 1;
             const seq = startSeq;
             try {
@@ -7052,14 +7064,27 @@
           }
 
           function stopAudio() {
+            wantPlaying = false;
+            waitingForGesture = false;
             startSeq += 1;
             isPlaying = false;
             disarmGestureResume();
             fadeOutSynth();
             fadeOutTrack();
-            try { localStorage.setItem("vhc_audio_on", "0"); } catch {}
             updateUI();
           }
+
+          bgAudio?.addEventListener("ended", () => {
+            if (!wantPlaying || mode !== "track") return;
+            try { bgAudio.currentTime = 0; } catch {}
+            bgAudio.play().catch(() => armGestureResume());
+          });
+
+          bgAudio?.addEventListener("canplay", () => {
+            if (wantPlaying && !isPlaying && mode === "track" && !waitingForGesture) {
+              startAudio(true);
+            }
+          });
 
           bgAudio?.addEventListener("error", () => {
             trackFailed = true;
@@ -7113,29 +7138,20 @@
             }
           });
 
+          /* Keep background music continuously running across tab switches whenever turned on */
           document.addEventListener("visibilitychange", () => {
-            if (!isPlaying) return;
-            if (mode === "track") {
-              if (document.hidden) {
-                fadeOutTrack();
-              } else if (bgAudio) {
-                const p = bgAudio.play();
-                const resume = () => fadeTrackTo(volume, 700);
-                if (p && typeof p.then === "function") p.then(resume).catch(() => {});
-                else resume();
-              }
-            } else if (ctx && masterGain) {
-              const now = ctx.currentTime;
-              masterGain.gain.setTargetAtTime(document.hidden ? 0.0001 : Math.max(0.0001, volume), now, 0.35);
+            if (!wantPlaying || document.hidden) return;
+            if (mode === "track" && bgAudio && bgAudio.paused) {
+              startAudio(true);
+            } else if (mode !== "track" && ctx && ctx.state === "suspended") {
+              ctx.resume().catch(() => {});
             }
           });
 
-          /* Start gently on load unless the visitor explicitly muted it; fall back to first gesture if autoplay is blocked */
-          let savedOn = null;
-          try { savedOn = localStorage.getItem("vhc_audio_on"); } catch {}
-          if (savedOn !== "0") {
-            startAudio(true);
-          }
+          /* Always start ON on every page load (ignoring any prior saved mute flag);
+             if a browser blocks unmuted autoplay before interaction, start on the very first gesture. */
+          try { localStorage.removeItem("vhc_audio_on"); } catch {}
+          startAudio(true);
         })();
 
         /* 11. Merged Doctor Profile Interactions */
