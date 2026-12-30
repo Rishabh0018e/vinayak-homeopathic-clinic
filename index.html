@@ -7303,7 +7303,7 @@
       <header class="appt3d-header">
         <p class="clinic-kicker">Book Appointment · Visit &amp; Contact</p>
         <h2 id="visit-title">Plan your clinic visit.</h2>
-        <p>Pick your preferred day and shift in 3D, then send your confirmed summary directly to Dr. Shashikant Dwivedi on WhatsApp.</p>
+        <p>Pick your preferred day and shift in 3D. Every confirmed appointment is stored directly in the clinic database for Dr. Shashikant Dwivedi and ready to share on WhatsApp.</p>
       </header>
 
       <div class="appt3d-stage" id="appt3d-stage">
@@ -7465,6 +7465,7 @@
                           name="name"
                           type="text"
                           autocomplete="name"
+                          maxlength="120"
                           placeholder="Your full name"
                           required
                         />
@@ -7476,6 +7477,7 @@
                           name="phone"
                           type="tel"
                           autocomplete="tel"
+                          maxlength="32"
                           placeholder="+91 98XXX XXXXX"
                           required
                         />
@@ -7486,6 +7488,7 @@
                       <textarea
                         id="patient-note"
                         name="note"
+                        maxlength="1500"
                         placeholder="Brief symptoms or questions for Dr. Shashikant Dwivedi"
                       ></textarea>
                     </div>
@@ -7527,13 +7530,18 @@
                       <span id="sum-note"></span>
                     </div>
                   </div>
-                  <div id="appt-save-status" hidden style="margin-top: 12px; padding: 11px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; background: #e6f7ef; border: 1px solid #8adbb8; color: #0b523b;"></div>
+                  <div id="appt-save-status" style="margin-top: 12px; padding: 11px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; background: #fff8e6; border: 1px solid #f0d394; color: #6e4b00;">
+                    Almost done — click <strong>Confirm &amp; Book Appointment</strong> below to save your record to the clinic database.
+                  </div>
                   <div class="form-actions" style="margin-top: 14px">
                     <button class="appt3d-btn appt3d-btn-next" type="submit" id="appt-submit-btn">
-                      Save &amp; Send via WhatsApp →
+                      Confirm &amp; Book Appointment
                     </button>
                     <button class="appt3d-btn appt3d-btn-back" type="button" id="copy-enquiry">
                       Copy summary
+                    </button>
+                    <button class="appt3d-btn appt3d-btn-back" type="button" id="appt-reset-btn" hidden>
+                      Book another
                     </button>
                   </div>
                 </div>
@@ -8419,6 +8427,7 @@
               b.setAttribute("aria-pressed", String(svc === selectedService));
               b.addEventListener("click", () => {
                 selectedService = svc;
+                resetSubmitPrompt();
                 renderServices();
                 updateSummaryBar(true);
               });
@@ -8465,6 +8474,7 @@
               btn.innerHTML = `<span class="d-name"><span class="d-name-full">${nameFull}</span><span class="d-name-short">${nameShort}</span></span><span class="d-num">${d.getDate()}</span>`;
               btn.addEventListener("click", () => {
                 selectedDayIdx = idx;
+                resetSubmitPrompt();
                 renderDays();
                 updateSummaryBar(true);
               });
@@ -8485,6 +8495,8 @@
               b.setAttribute("aria-pressed", String(slot === selectedSlot));
               b.addEventListener("click", () => {
                 selectedSlot = slot;
+                window.__preferredShiftOverride = "";
+                resetSubmitPrompt();
                 renderSlotGroup(morningWrap, morningSlots);
                 renderSlotGroup(eveningWrap, eveningSlots);
                 updateSummaryBar(true);
@@ -8640,8 +8652,28 @@
           const SUPABASE_URL = "https://psrzwhqkieyjqckjhvje.supabase.co";
           const SUPABASE_KEY = "sb_publishable_BPPWfHYhaRjJF9dNv8_28A_oeiHTM8_";
           const submitBtn = document.querySelector("#appt-submit-btn");
+          const resetBtn = document.querySelector("#appt-reset-btn");
           const saveStatus = document.querySelector("#appt-save-status");
           let lastSubmittedKey = "";
+
+          function setStatusPrompt() {
+            if (!saveStatus) return;
+            saveStatus.hidden = false;
+            saveStatus.style.background = "#fff8e6";
+            saveStatus.style.borderColor = "#f0d394";
+            saveStatus.style.color = "#6e4b00";
+            saveStatus.innerHTML =
+              "Almost done — click <strong>Confirm &amp; Book Appointment</strong> below to save your record to the clinic database.";
+          }
+
+          function resetSubmitPrompt() {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = "Confirm & Book Appointment";
+            }
+            if (resetBtn) resetBtn.hidden = true;
+            setStatusPrompt();
+          }
 
           function toLocalIsoDate(d) {
             const y = d.getFullYear();
@@ -8661,18 +8693,19 @@
               body: JSON.stringify(payload),
               signal:
                 typeof AbortSignal !== "undefined" && AbortSignal.timeout
-                  ? AbortSignal.timeout(9000)
+                  ? AbortSignal.timeout(10000)
                   : undefined,
             });
             if (!res.ok) {
-              throw new Error(`HTTP ${res.status}`);
+              const detail = await res.text().catch(() => "");
+              throw new Error(`HTTP ${res.status}${detail ? `: ${detail.slice(0, 180)}` : ""}`);
             }
           }
 
           function buildEnquiry() {
-            const name = form.elements.name.value.trim();
-            const phone = form.elements.phone.value.trim();
-            const note = form.elements.note.value.trim();
+            const name = form.elements.name.value.trim().slice(0, 120);
+            const phone = form.elements.phone.value.trim().slice(0, 32);
+            const note = form.elements.note.value.trim().slice(0, 1500);
             if (!name || !phone) {
               goToStep(4, -1);
               formError.textContent =
@@ -8689,13 +8722,18 @@
             }
             formError.hidden = true;
             const shiftType = Number(selectedSlot.split(":")[0]) < 15 ? "Morning" : "Evening";
+            const shiftLabel =
+              window.__preferredShiftOverride ||
+              (shiftType === "Morning"
+                ? "Morning (10 AM – 1 PM)"
+                : "Evening (5 PM – 8 PM)");
             const d = getVisibleDays()[selectedDayIdx];
             const lines = [
               "Hello Vinayak Homeopathic Clinic,",
               `Name: ${name}`,
               `Phone: ${phone}`,
               `Service: ${selectedService}`,
-              `Preferred Slot: ${getDateTimeLabel()} (${shiftType} Shift)`,
+              `Preferred Slot: ${getDateTimeLabel()} (${shiftLabel})`,
             ];
             if (note) lines.push(`Notes: ${note}`);
             return {
@@ -8706,15 +8744,20 @@
                 service: selectedService,
                 preferred_date: toLocalIsoDate(d),
                 preferred_slot: `${selectedSlot} - ${fmtEnd(selectedSlot)}`,
-                preferred_shift:
-                  shiftType === "Morning"
-                    ? "Morning (10 AM – 1 PM)"
-                    : "Evening (5 PM – 8 PM)",
+                preferred_shift: shiftLabel,
                 notes: note,
                 source: window.__lastBookingSource || "visit_3d_console",
               },
             };
           }
+
+          ["name", "phone", "note"].forEach((field) => {
+            form.elements[field]?.addEventListener("input", () => {
+              if (submitBtn && submitBtn.textContent.includes("Booked")) {
+                resetSubmitPrompt();
+              }
+            });
+          });
 
           form.addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -8725,7 +8768,7 @@
 
             if (submitBtn) {
               submitBtn.disabled = true;
-              submitBtn.textContent = "Saving entry…";
+              submitBtn.textContent = "Saving appointment…";
             }
 
             let savedOk = false;
@@ -8735,13 +8778,9 @@
                 lastSubmittedKey = dedupeKey;
               }
               savedOk = true;
-            } catch {
+            } catch (err) {
+              console.error("Appointment database save failed:", err);
               savedOk = false;
-            } finally {
-              if (submitBtn) {
-                submitBtn.disabled = false;
-                submitBtn.textContent = "Save & Send via WhatsApp →";
-              }
             }
 
             if (saveStatus) {
@@ -8751,30 +8790,51 @@
                 saveStatus.style.background = "#e6f7ef";
                 saveStatus.style.borderColor = "#8adbb8";
                 saveStatus.style.color = "#0b523b";
-                saveStatus.append("Saved to clinic database! ");
+                saveStatus.append("✓ Saved to clinic database! Dr. Shashikant Dwivedi can now view your booking. ");
               } else {
                 saveStatus.style.background = "#fff4df";
                 saveStatus.style.borderColor = "#efc47a";
                 saveStatus.style.color = "#7c4d00";
-                saveStatus.append("Could not reach database right now — ");
+                saveStatus.append("Could not reach the database right now — please tap Confirm again or ");
               }
               const link = document.createElement("a");
               link.href = waUrl;
               link.target = "_blank";
               link.rel = "noopener noreferrer";
-              link.textContent = "Open WhatsApp →";
+              link.textContent = "Send on WhatsApp →";
               link.style.color = "inherit";
               link.style.fontWeight = "800";
               link.style.textDecoration = "underline";
               saveStatus.append(link);
             }
 
-            window.open(waUrl, "_blank", "noopener,noreferrer");
+            if (submitBtn) {
+              if (savedOk) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = "Booked & Saved ✓";
+              } else {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Confirm & Book Appointment";
+              }
+            }
+            if (resetBtn) resetBtn.hidden = !savedOk;
+
             showNotice(
               savedOk
-                ? "Entry saved to clinic database & prepared for WhatsApp."
-                : "Database unavailable — WhatsApp enquiry opened directly."
+                ? "Appointment saved to the clinic database!"
+                : "Could not save right now — please retry or send via WhatsApp."
             );
+          });
+
+          resetBtn?.addEventListener("click", () => {
+            form.elements.name.value = "";
+            form.elements.phone.value = "";
+            form.elements.note.value = "";
+            lastSubmittedKey = "";
+            window.__lastBookingSource = "visit_3d_console";
+            window.__preferredShiftOverride = "";
+            resetSubmitPrompt();
+            goToStep(3, -1);
           });
 
           copyBtn?.addEventListener("click", async () => {
@@ -8784,13 +8844,17 @@
               await navigator.clipboard.writeText(built.msg);
               showNotice("Enquiry summary copied to clipboard.");
             } catch {
-              showNotice("Could not copy automatically — use Save & Send via WhatsApp.");
+              showNotice("Could not copy automatically — please select and copy the summary.");
             }
           });
 
           /* Allow #doc-booking quick bar to jump into Step 4 with service & shift pre-selected */
           window.__prefillAppt3D = (concernText, shiftText) => {
             window.__lastBookingSource = "doctor_quick_bar";
+            const shiftLower = String(shiftText || "").toLowerCase();
+            window.__preferredShiftOverride = shiftLower.includes("either")
+              ? "Either shift"
+              : "";
             const match = services.find((s) =>
               s.toLowerCase().includes(String(concernText || "").split(" ")[0].toLowerCase())
             );
@@ -8798,7 +8862,7 @@
               selectedService = match;
               renderServices();
             }
-            if (String(shiftText || "").toLowerCase().includes("evening")) {
+            if (shiftLower.includes("evening")) {
               selectedSlot = "17:15";
               if (eveningSec.hidden) {
                 eveningSec.hidden = false;
@@ -8812,7 +8876,7 @@
             renderSlotGroup(eveningWrap, eveningSlots);
             updateSummaryBar(true);
             goToStep(4, 1);
-            if (saveStatus) saveStatus.hidden = true;
+            resetSubmitPrompt();
             document.querySelector("#visit")?.scrollIntoView({
               behavior: reducedMotion.matches ? "instant" : "smooth",
             });
