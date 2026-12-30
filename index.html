@@ -7491,7 +7491,7 @@
                     </div>
                     <p class="form-error" id="form-error" hidden></p>
                     <p class="form-disclaimer" style="margin: 0">
-                      No details are stored by this website. Next step reviews your booking before opening WhatsApp.
+                      Your appointment entry is saved securely to the private clinic database for Dr. Shashikant Dwivedi and prepared for WhatsApp.
                     </p>
                   </div>
                 </div>
@@ -7527,9 +7527,10 @@
                       <span id="sum-note"></span>
                     </div>
                   </div>
+                  <div id="appt-save-status" hidden style="margin-top: 12px; padding: 11px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; background: #e6f7ef; border: 1px solid #8adbb8; color: #0b523b;"></div>
                   <div class="form-actions" style="margin-top: 14px">
-                    <button class="appt3d-btn appt3d-btn-next" type="submit">
-                      Send via WhatsApp →
+                    <button class="appt3d-btn appt3d-btn-next" type="submit" id="appt-submit-btn">
+                      Save &amp; Send via WhatsApp →
                     </button>
                     <button class="appt3d-btn appt3d-btn-back" type="button" id="copy-enquiry">
                       Copy summary
@@ -7785,6 +7786,7 @@
         >
           Justdial
         </a>
+        <a href="admin.html">Doctor Portal</a>
       </nav>
       <div class="site-footer-meta">
         <span>
@@ -8635,6 +8637,38 @@
               : "Show more slots";
           });
 
+          const SUPABASE_URL = "https://psrzwhqkieyjqckjhvje.supabase.co";
+          const SUPABASE_KEY = "sb_publishable_BPPWfHYhaRjJF9dNv8_28A_oeiHTM8_";
+          const submitBtn = document.querySelector("#appt-submit-btn");
+          const saveStatus = document.querySelector("#appt-save-status");
+          let lastSubmittedKey = "";
+
+          function toLocalIsoDate(d) {
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, "0");
+            const day = String(d.getDate()).padStart(2, "0");
+            return `${y}-${m}-${day}`;
+          }
+
+          async function saveBookingToDb(payload) {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/patient_appointments`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                apikey: SUPABASE_KEY,
+                Prefer: "return=minimal",
+              },
+              body: JSON.stringify(payload),
+              signal:
+                typeof AbortSignal !== "undefined" && AbortSignal.timeout
+                  ? AbortSignal.timeout(9000)
+                  : undefined,
+            });
+            if (!res.ok) {
+              throw new Error(`HTTP ${res.status}`);
+            }
+          }
+
           function buildEnquiry() {
             const name = form.elements.name.value.trim();
             const phone = form.elements.phone.value.trim();
@@ -8646,8 +8680,16 @@
               formError.hidden = false;
               return null;
             }
+            if (phone.replace(/\D/g, "").length < 6) {
+              goToStep(4, -1);
+              formError.textContent =
+                "Please enter a valid mobile number (at least 6 digits).";
+              formError.hidden = false;
+              return null;
+            }
             formError.hidden = true;
             const shiftType = Number(selectedSlot.split(":")[0]) < 15 ? "Morning" : "Evening";
+            const d = getVisibleDays()[selectedDayIdx];
             const lines = [
               "Hello Vinayak Homeopathic Clinic,",
               `Name: ${name}`,
@@ -8656,30 +8698,127 @@
               `Preferred Slot: ${getDateTimeLabel()} (${shiftType} Shift)`,
             ];
             if (note) lines.push(`Notes: ${note}`);
-            return lines.join("\n");
+            return {
+              msg: lines.join("\n"),
+              payload: {
+                patient_name: name,
+                phone,
+                service: selectedService,
+                preferred_date: toLocalIsoDate(d),
+                preferred_slot: `${selectedSlot} - ${fmtEnd(selectedSlot)}`,
+                preferred_shift:
+                  shiftType === "Morning"
+                    ? "Morning (10 AM – 1 PM)"
+                    : "Evening (5 PM – 8 PM)",
+                notes: note,
+                source: window.__lastBookingSource || "visit_3d_console",
+              },
+            };
           }
 
-          form.addEventListener("submit", (e) => {
+          form.addEventListener("submit", async (e) => {
             e.preventDefault();
-            const msg = buildEnquiry();
-            if (!msg) return;
-            window.open(
-              `https://wa.me/919907936696?text=${encodeURIComponent(msg)}`,
-              "_blank",
-              "noopener,noreferrer"
-            );
-            showNotice("WhatsApp enquiry prepared for +91 99079 36696.");
-          });
-          copyBtn?.addEventListener("click", async () => {
-            const msg = buildEnquiry();
-            if (!msg) return;
+            const built = buildEnquiry();
+            if (!built) return;
+            const waUrl = `https://wa.me/919907936696?text=${encodeURIComponent(built.msg)}`;
+            const dedupeKey = JSON.stringify(built.payload);
+
+            if (submitBtn) {
+              submitBtn.disabled = true;
+              submitBtn.textContent = "Saving entry…";
+            }
+
+            let savedOk = false;
             try {
-              await navigator.clipboard.writeText(msg);
+              if (dedupeKey !== lastSubmittedKey) {
+                await saveBookingToDb(built.payload);
+                lastSubmittedKey = dedupeKey;
+              }
+              savedOk = true;
+            } catch {
+              savedOk = false;
+            } finally {
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Save & Send via WhatsApp →";
+              }
+            }
+
+            if (saveStatus) {
+              saveStatus.hidden = false;
+              saveStatus.textContent = "";
+              if (savedOk) {
+                saveStatus.style.background = "#e6f7ef";
+                saveStatus.style.borderColor = "#8adbb8";
+                saveStatus.style.color = "#0b523b";
+                saveStatus.append("Saved to clinic database! ");
+              } else {
+                saveStatus.style.background = "#fff4df";
+                saveStatus.style.borderColor = "#efc47a";
+                saveStatus.style.color = "#7c4d00";
+                saveStatus.append("Could not reach database right now — ");
+              }
+              const link = document.createElement("a");
+              link.href = waUrl;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              link.textContent = "Open WhatsApp →";
+              link.style.color = "inherit";
+              link.style.fontWeight = "800";
+              link.style.textDecoration = "underline";
+              saveStatus.append(link);
+            }
+
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+            showNotice(
+              savedOk
+                ? "Entry saved to clinic database & prepared for WhatsApp."
+                : "Database unavailable — WhatsApp enquiry opened directly."
+            );
+          });
+
+          copyBtn?.addEventListener("click", async () => {
+            const built = buildEnquiry();
+            if (!built) return;
+            try {
+              await navigator.clipboard.writeText(built.msg);
               showNotice("Enquiry summary copied to clipboard.");
             } catch {
-              showNotice("Could not copy automatically — use Send via WhatsApp.");
+              showNotice("Could not copy automatically — use Save & Send via WhatsApp.");
             }
           });
+
+          /* Allow #doc-booking quick bar to jump into Step 4 with service & shift pre-selected */
+          window.__prefillAppt3D = (concernText, shiftText) => {
+            window.__lastBookingSource = "doctor_quick_bar";
+            const match = services.find((s) =>
+              s.toLowerCase().includes(String(concernText || "").split(" ")[0].toLowerCase())
+            );
+            if (match) {
+              selectedService = match;
+              renderServices();
+            }
+            if (String(shiftText || "").toLowerCase().includes("evening")) {
+              selectedSlot = "17:15";
+              if (eveningSec.hidden) {
+                eveningSec.hidden = false;
+                moreBtn.setAttribute("aria-expanded", "true");
+                moreBtn.querySelector("span").textContent = "Hide evening slots";
+              }
+            } else {
+              selectedSlot = "10:15";
+            }
+            renderSlotGroup(morningWrap, morningSlots);
+            renderSlotGroup(eveningWrap, eveningSlots);
+            updateSummaryBar(true);
+            goToStep(4, 1);
+            if (saveStatus) saveStatus.hidden = true;
+            document.querySelector("#visit")?.scrollIntoView({
+              behavior: reducedMotion.matches ? "instant" : "smooth",
+            });
+            setTimeout(() => form.elements.name?.focus({ preventScroll: true }), 450);
+            showNotice("Enter your name & mobile number to save your booking.");
+          };
 
           /* Pointer-driven multi-plane 3D tilt on desktop */
           if (
@@ -9398,6 +9537,10 @@
             e.preventDefault();
             const shift = document.querySelector("#doc-shift-select").value;
             const concern = document.querySelector("#doc-concern-select").value;
+            if (typeof window.__prefillAppt3D === "function") {
+              window.__prefillAppt3D(concern, shift);
+              return;
+            }
             const msg = `Hello Dr. Shashikant Dwivedi (Vinayak Homeopathic Clinic),\nI would like to request an appointment.\nPreferred Shift: ${shift}\nConcern: ${concern}`;
             window.open(
               `https://wa.me/919907936696?text=${encodeURIComponent(msg)}`,
