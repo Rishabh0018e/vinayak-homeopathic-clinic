@@ -3851,43 +3851,138 @@
         color: var(--doc-ink);
       }
 
+      /* Glassmorphism Platform Stage & Frosted Acrylic Metric Slabs */
       .doc-donut-row {
+        position: relative;
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px;
+        gap: 16px;
+        padding: 22px 20px;
+        border-radius: 22px;
+        background:
+          radial-gradient(circle at 16% 24%, rgba(46, 230, 197, 0.22) 0%, transparent 48%),
+          radial-gradient(circle at 86% 78%, rgba(25, 198, 178, 0.2) 0%, transparent 50%),
+          radial-gradient(circle at 52% 50%, rgba(124, 240, 224, 0.16) 0%, transparent 62%),
+          linear-gradient(145deg, #f3f9f8 0%, #e7f2f0 52%, #edf6f5 100%);
+        border: 1px solid rgba(35, 212, 186, 0.36);
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.72) inset,
+          0 0 28px -10px rgba(20, 208, 184, 0.32),
+          0 20px 44px -24px rgba(10, 48, 42, 0.18);
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      /* Glowing platform light rails & subtle connector line echoing glassmorphism reference */
+      .doc-donut-row::before {
+        content: "";
+        position: absolute;
+        left: 16%;
+        right: 16%;
+        top: 50%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(50, 155, 148, 0.38) 20%, rgba(46, 230, 197, 0.55) 50%, rgba(50, 155, 148, 0.38) 80%, transparent);
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .doc-donut-row::after {
+        content: "";
+        position: absolute;
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        top: -90px;
+        left: 34%;
+        background: radial-gradient(circle, rgba(46, 235, 206, 0.34) 0%, transparent 70%);
+        filter: blur(26px);
+        z-index: 0;
+        pointer-events: none;
+        animation: doc-glass-orb 10s ease-in-out infinite;
+      }
+
+      @keyframes doc-glass-orb {
+        0%, 100% { transform: translate3d(-18%, 0, 0) scale(1); }
+        50% { transform: translate3d(22%, 34%, 0) scale(1.12); }
       }
 
       .doc-donut-item {
+        position: relative;
+        z-index: 1;
         display: flex;
         flex-direction: column;
         align-items: center;
         text-align: center;
+        padding: 20px 14px 18px;
+        border-radius: 16px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.7) 0%,
+          rgba(232, 248, 246, 0.44) 55%,
+          rgba(206, 239, 234, 0.3) 100%
+        );
+        -webkit-backdrop-filter: blur(14px) saturate(142%);
+        backdrop-filter: blur(14px) saturate(142%);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow:
+          0 16px 32px -10px rgba(14, 42, 46, 0.14),
+          0 4px 10px -2px rgba(14, 42, 46, 0.06),
+          inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.94),
+          inset -1px -1px 0 rgba(108, 168, 164, 0.32),
+          inset 0 -3px 14px rgba(24, 216, 192, 0.16);
+        transition:
+          transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.32s ease,
+          border-color 0.25s ease;
+      }
+
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .doc-donut-item:hover {
+          transform: translateY(-5px);
+          border-color: rgba(255, 255, 255, 0.96);
+          box-shadow:
+            0 24px 44px -12px rgba(10, 56, 50, 0.22),
+            0 0 22px -6px rgba(32, 224, 198, 0.34),
+            inset 1.5px 1.5px 0 rgba(255, 255, 255, 1),
+            inset -1px -1px 0 rgba(96, 168, 162, 0.34),
+            inset 0 -4px 16px rgba(24, 216, 192, 0.24);
+        }
+      }
+
+      .doc-donut-kicker {
+        margin: 0 0 12px;
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #2f5550;
       }
 
       .doc-donut-svg-wrap {
         position: relative;
-        width: 112px;
-        height: 112px;
+        width: 108px;
+        height: 108px;
         display: grid;
         place-items: center;
       }
 
       .doc-donut-svg-wrap svg {
-        width: 112px;
-        height: 112px;
+        width: 108px;
+        height: 108px;
         transform: rotate(-90deg);
+        filter: drop-shadow(0 0 8px rgba(36, 218, 192, 0.32));
       }
 
       .doc-donut-track {
         fill: none;
-        stroke: #e4ebe8;
-        stroke-width: 9;
+        stroke: rgba(15, 92, 82, 0.12);
+        stroke-width: 8.5;
       }
 
       .doc-donut-fill {
         fill: none;
-        stroke: var(--doc-primary-bright);
-        stroke-width: 9;
+        stroke: url(#docGlassRingGrad);
+        stroke-width: 8.5;
         stroke-linecap: round;
         stroke-dasharray: 282.74;
         stroke-dashoffset: var(--dash-target, 282.74);
@@ -3896,17 +3991,76 @@
 
       .doc-donut-val {
         position: absolute;
-        font-size: 24px;
+        font-size: 25px;
         font-weight: 800;
-        color: var(--doc-ink);
+        letter-spacing: -0.02em;
+        color: #16302b;
+        font-variant-numeric: tabular-nums;
       }
 
       .doc-donut-label {
         margin: 12px 0 0;
-        font-size: 12px;
-        line-height: 1.45;
-        color: var(--doc-ink-muted);
-        max-width: 15ch;
+        font-size: 11.5px;
+        font-weight: 600;
+        line-height: 1.4;
+        color: #3f5c57;
+        max-width: 16ch;
+      }
+
+      @media (width <= 600px) {
+        .doc-donut-row {
+          grid-template-columns: 1fr;
+          gap: 12px;
+          padding: 16px 14px;
+        }
+        .doc-donut-row::before {
+          display: none;
+        }
+        .doc-donut-row::after {
+          animation: none;
+        }
+        .doc-donut-item {
+          display: grid;
+          grid-template-columns: auto 1fr;
+          grid-template-rows: auto auto;
+          column-gap: 14px;
+          align-items: center;
+          text-align: left;
+          padding: 14px 16px;
+        }
+        .doc-donut-svg-wrap {
+          grid-row: 1 / span 2;
+          grid-column: 1;
+          width: 78px;
+          height: 78px;
+        }
+        .doc-donut-svg-wrap svg {
+          width: 78px;
+          height: 78px;
+        }
+        .doc-donut-val {
+          font-size: 19px;
+        }
+        .doc-donut-kicker {
+          grid-row: 1;
+          grid-column: 2;
+          margin: 0 0 2px;
+          align-self: end;
+        }
+        .doc-donut-label {
+          grid-row: 2;
+          grid-column: 2;
+          margin: 0;
+          max-width: none;
+          align-self: start;
+          font-size: 12.5px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .doc-donut-row::after {
+          animation: none;
+        }
       }
 
       .doc-exp-column {
@@ -4705,6 +4859,1294 @@
           display: none;
         }
       }
+
+      /* ---------------- 3D Interactive Stepped Appointment Console (MicroLab-inspired) ---------------- */
+      .clinic-visit {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: clamp(64px, 7.5vw, 108px) clamp(14px, 4vw, 48px);
+        background: linear-gradient(180deg, #eff5f3 0%, #dfe8e6 55%, #eaf2ef 100%);
+        color-scheme: light;
+      }
+
+      .appt3d-header {
+        text-align: center;
+        max-width: 640px;
+        margin: 0 auto 30px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .appt3d-header h2 {
+        margin: 8px 0 10px;
+        font: 400 clamp(38px, 3.8vw, 56px)/1.02 "Instrument Serif", Georgia, serif;
+        color: #162420;
+      }
+
+      .appt3d-header p {
+        margin: 0;
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: #536661;
+      }
+
+      .appt3d-stage {
+        width: 100%;
+        max-width: 1080px;
+        margin: 0 auto 34px;
+        perspective: 1450px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .appt3d-card {
+        position: relative;
+        display: grid;
+        grid-template-columns: 272px minmax(0, 1fr);
+        border-radius: 20px;
+        background: #f7faf9;
+        border: 1px solid #d7e4e0;
+        box-shadow:
+          0 42px 92px -28px #0a2a2238,
+          0 14px 30px -14px #0a2a221c,
+          inset 0 1px 0 #ffffff;
+        transform-style: preserve-3d;
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+        overflow: hidden;
+        color: #1f2928;
+      }
+
+      .appt3d-card.is-tilting {
+        transition: transform 0.1s ease-out, box-shadow 0.25s ease;
+      }
+
+      /* Left Sidebar */
+      .appt3d-sidebar {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 32px 26px 26px;
+        border-right: 1px solid #e1eae7;
+        background: #f5f9f8;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .appt3d-aurora-bl {
+        position: absolute;
+        left: -68px;
+        bottom: -76px;
+        width: 280px;
+        height: 290px;
+        border-radius: 50%;
+        pointer-events: none;
+        background: radial-gradient(circle at 40% 55%, #5fdcb8d9 0%, #86e6cb7a 42%, transparent 72%);
+        filter: blur(26px);
+        z-index: 0;
+        animation: appt-aurora-breathe 9s ease-in-out infinite;
+      }
+
+      .appt3d-aurora-tr {
+        position: absolute;
+        top: -84px;
+        right: -76px;
+        width: 290px;
+        height: 240px;
+        border-radius: 50%;
+        pointer-events: none;
+        background: radial-gradient(circle at 65% 35%, #66dfc0c4 0%, #98ebd36e 44%, transparent 74%);
+        filter: blur(28px);
+        z-index: 0;
+        animation: appt-aurora-breathe 11s ease-in-out infinite reverse;
+      }
+
+      @keyframes appt-aurora-breathe {
+        0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+        50% { transform: translate3d(16px, -12px, 0) scale(1.08); }
+      }
+
+      .appt3d-brand {
+        position: relative;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #0f5c50;
+        font-weight: 800;
+        font-size: 16.5px;
+        letter-spacing: -0.015em;
+      }
+
+      .appt3d-brand svg {
+        width: 30px;
+        height: 30px;
+        flex-shrink: 0;
+      }
+
+      /* Vertical Stepper */
+      .appt3d-stepper {
+        position: relative;
+        z-index: 1;
+        list-style: none;
+        margin: 28px 0;
+        padding: 0;
+        display: grid;
+        gap: 24px;
+      }
+
+      .appt3d-stepper::before {
+        content: "";
+        position: absolute;
+        left: 15px;
+        top: 16px;
+        bottom: 16px;
+        width: 1.5px;
+        background: #d5e0dd;
+        z-index: 0;
+      }
+
+      .appt3d-stepper-line {
+        position: absolute;
+        left: 15px;
+        top: 16px;
+        width: 1.5px;
+        height: calc(100% - 32px);
+        background: #0f9480;
+        transform-origin: top center;
+        transform: scaleY(var(--step-progress, 0.5));
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 0;
+      }
+
+      .appt3d-step-btn {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 2px 0;
+        border: 0;
+        background: transparent;
+        text-align: left;
+        cursor: pointer;
+        color: #7b8985;
+        font-size: 13.5px;
+        font-weight: 600;
+        transition: color 0.2s ease, transform 0.2s ease;
+      }
+
+      .appt3d-step-btn:hover {
+        color: #0f5c50;
+        transform: translateX(2px);
+      }
+
+      .appt3d-step-node {
+        position: relative;
+        width: 31px;
+        height: 31px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        font-size: 12px;
+        font-weight: 700;
+        background: #f5f9f8;
+        border: 1.5px solid #cbd7d4;
+        color: #7b8985;
+        transition: background 0.28s ease, border-color 0.28s ease, color 0.28s ease, box-shadow 0.28s ease, scale 0.28s ease;
+      }
+
+      .appt3d-step-node svg {
+        width: 13px;
+        height: 13px;
+        stroke-dasharray: 20;
+        stroke-dashoffset: 0;
+      }
+
+      .appt3d-step-btn.is-done {
+        color: #4b5d58;
+      }
+
+      .appt3d-step-btn.is-done .appt3d-step-node {
+        border-color: #0f9480;
+        color: #0f9480;
+        background: #f2fbf8;
+      }
+
+      .appt3d-step-btn.is-active {
+        color: #162420;
+        font-weight: 800;
+      }
+
+      .appt3d-step-btn.is-active .appt3d-step-node {
+        background: #0f9480;
+        border-color: #0f9480;
+        color: #fff;
+        box-shadow: 0 8px 18px -6px #0f94809e;
+        scale: 1.06;
+      }
+
+      .appt3d-step-btn.is-active .appt3d-step-node::after {
+        content: "";
+        position: absolute;
+        inset: -5px;
+        border-radius: 50%;
+        border: 2px solid #0f948080;
+        animation: doc-cta-sonar 2.6s ease-out infinite;
+        pointer-events: none;
+      }
+
+      .appt3d-help {
+        position: relative;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        color: #5b6e69;
+        transition: color 0.18s;
+      }
+
+      .appt3d-help:hover {
+        color: #0f5c50;
+      }
+
+      .appt3d-help-icon {
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        border: 1.4px solid currentColor;
+        display: grid;
+        place-items: center;
+        font-size: 10.5px;
+        font-weight: 700;
+      }
+
+      /* Right Main Panel */
+      .appt3d-main {
+        position: relative;
+        padding: 36px 40px 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+        overflow: hidden;
+        transform-style: preserve-3d;
+        background: linear-gradient(180deg, #fafcfc 0%, #f4f8f7 100%);
+      }
+
+      .appt3d-viewport {
+        position: relative;
+        z-index: 2;
+        transform-style: preserve-3d;
+        min-height: 295px;
+      }
+
+      .appt3d-step-panel {
+        transform-style: preserve-3d;
+      }
+
+      .appt3d-step-panel.is-enter-next {
+        animation: appt-step-next 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .appt3d-step-panel.is-enter-prev {
+        animation: appt-step-prev 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      @keyframes appt-step-next {
+        from {
+          opacity: 0;
+          transform: translate3d(26px, 0, -24px) rotateY(-4deg);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0) rotateY(0deg);
+        }
+      }
+
+      @keyframes appt-step-prev {
+        from {
+          opacity: 0;
+          transform: translate3d(-26px, 0, -24px) rotateY(4deg);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0) rotateY(0deg);
+        }
+      }
+
+      /* Elevated Inner Date & Time Card */
+      .appt3d-picker-card {
+        background: #ffffffeb;
+        border: 1px solid #dce6e3;
+        border-radius: 14px;
+        padding: 24px 26px 20px;
+        box-shadow:
+          0 18px 36px -22px #0f3d3124,
+          inset 0 1px 0 #ffffff;
+        transform: translateZ(18px);
+        transform-style: preserve-3d;
+      }
+
+      .appt3d-picker-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+
+      .appt3d-picker-head h3 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #1c2826;
+      }
+
+      .appt3d-month-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 6px 10px;
+        border-radius: 9px;
+        border: 1px solid #dbe5e2;
+        background: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        color: #1f2d2a;
+        box-shadow: 0 2px 6px -3px #0a2a2214;
+      }
+
+      .appt3d-arrow-btn {
+        width: 26px;
+        height: 26px;
+        border: 0;
+        border-radius: 7px;
+        background: transparent;
+        color: #5b6d68;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        transition: background 0.16s, color 0.16s;
+      }
+
+      .appt3d-arrow-btn:hover:not(:disabled) {
+        background: #e9f6f2;
+        color: #0f6b4f;
+      }
+
+      .appt3d-arrow-btn:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+
+      /* 7-Day Date Strip with Sliding Underline */
+      .appt3d-day-strip-wrap {
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr) 28px;
+        align-items: center;
+        gap: 6px;
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+        border-bottom: 1px solid #e4ecea;
+      }
+
+      .appt3d-days {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 4px;
+      }
+
+      .appt3d-day-btn {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 8px 4px 10px;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        color: #6b7a76;
+        cursor: pointer;
+        transition: color 0.2s, background 0.2s, transform 0.2s;
+      }
+
+      .appt3d-day-btn:hover:not(:disabled) {
+        background: #f1f8f6;
+        color: #0f5c50;
+      }
+
+      .appt3d-day-btn .d-name {
+        font-size: 11.5px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .appt3d-day-btn .d-num {
+        font-size: 15.5px;
+        font-weight: 700;
+      }
+
+      .appt3d-day-btn.is-active {
+        color: #162420;
+      }
+
+      .appt3d-day-btn.is-active .d-name {
+        font-weight: 800;
+      }
+
+      .appt3d-day-btn.is-closed {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .appt3d-day-indicator {
+        position: absolute;
+        bottom: -17px;
+        left: 0;
+        width: calc(100% / 7);
+        height: 2.5px;
+        display: flex;
+        justify-content: center;
+        pointer-events: none;
+        transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .appt3d-day-indicator::after {
+        content: "";
+        width: 58%;
+        height: 100%;
+        border-radius: 999px;
+        background: #1f2e2b;
+      }
+
+      /* 3D Time Slot Chips */
+      .appt3d-slots-grid {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 9px;
+        transform-style: preserve-3d;
+      }
+
+      .appt3d-slot-chip {
+        min-height: 39px;
+        padding: 0 8px;
+        border-radius: 8px;
+        border: 1px solid #e1e9e6;
+        background: #fff;
+        color: #273632;
+        font-size: 12.5px;
+        font-weight: 650;
+        cursor: pointer;
+        box-shadow: 0 3px 8px -5px #0c31271f;
+        transition:
+          transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+          background 0.2s ease,
+          color 0.2s ease,
+          border-color 0.2s ease,
+          box-shadow 0.22s ease;
+      }
+
+      .appt3d-slot-chip:hover {
+        border-color: #6bcbb1;
+        color: #0f6b4f;
+        transform: translate3d(0, -2px, 16px);
+        box-shadow: 0 10px 18px -10px #0f6b4f3d;
+      }
+
+      .appt3d-slot-chip.is-selected {
+        background: #0f9480;
+        border-color: #0f9480;
+        color: #fff;
+        transform: translate3d(0, -2px, 26px);
+        box-shadow: 0 12px 24px -8px #0f948085;
+      }
+
+      .appt3d-evening-wrap {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px dashed #dde7e4;
+      }
+
+      .appt3d-evening-wrap[hidden] {
+        display: none;
+      }
+
+      .appt3d-shift-label {
+        margin: 0 0 8px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #5b726b;
+      }
+
+      .appt3d-more-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 14px;
+        font-size: 12.5px;
+      }
+
+      .appt3d-more-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 0;
+        border: 0;
+        background: transparent;
+        color: #0f8b78;
+        font-weight: 700;
+        font-size: 12.5px;
+        cursor: pointer;
+      }
+
+      .appt3d-more-btn:hover {
+        color: #0a5a4d;
+      }
+
+      .appt3d-more-btn svg {
+        width: 14px;
+        height: 14px;
+        transition: transform 0.25s ease;
+      }
+
+      .appt3d-more-btn[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+      }
+
+      .appt3d-more-meta {
+        color: #6b7c77;
+      }
+
+      /* Service Step Chips */
+      .appt3d-services-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .appt3d-service-chip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        min-height: 46px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid #dce6e3;
+        background: #fff;
+        color: #1f2e2b;
+        font-size: 13px;
+        font-weight: 650;
+        text-align: left;
+        cursor: pointer;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .appt3d-service-chip:hover {
+        border-color: #6bcbb1;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px -12px #0f6b4f3d;
+      }
+
+      .appt3d-service-chip.is-selected {
+        background: #0f9480;
+        border-color: #0f9480;
+        color: #fff;
+        box-shadow: 0 12px 22px -10px #0f948085;
+      }
+
+      /* Location & Confirm Panels */
+      .appt3d-info-box {
+        display: grid;
+        gap: 14px;
+        padding: 18px 20px;
+        border-radius: 12px;
+        background: #f5fbf9;
+        border: 1px solid #d5e8e2;
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: #273834;
+      }
+
+      .appt3d-info-box strong {
+        color: #0f5c50;
+        display: block;
+        font-size: 15px;
+        margin-bottom: 2px;
+      }
+
+      .appt3d-summary-kv {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 18px;
+      }
+
+      .appt3d-summary-kv dt {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #5b726b;
+      }
+
+      .appt3d-summary-kv dd {
+        margin: 2px 0 0;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #162420;
+      }
+
+      /* Diagonal Mint Summary Banner */
+      .appt3d-selected-bar {
+        position: relative;
+        z-index: 2;
+        padding: 16px 20px;
+        border-radius: 12px;
+        border: 1px solid #cde4dd;
+        background: linear-gradient(125deg, #f8fbfa 0%, #f3faf7 46%, #b8efdf9c 78%, #eaf8f3 100%);
+        box-shadow: 0 12px 28px -18px #0f594638, inset 0 1px 0 #ffffff;
+        transform: translateZ(20px);
+        overflow: hidden;
+      }
+
+      .appt3d-selected-label {
+        font-size: 11.5px;
+        font-weight: 650;
+        color: #556a64;
+        margin-bottom: 5px;
+      }
+
+      .appt3d-selected-value {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 750;
+        color: #162420;
+      }
+
+      .appt3d-selected-value.is-tick {
+        animation: appt-val-flip 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      @keyframes appt-val-flip {
+        0% { opacity: 0.3; transform: translateY(5px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+
+      .appt3d-selected-value svg {
+        width: 15px;
+        height: 15px;
+        color: #0f6b4f;
+        flex-shrink: 0;
+      }
+
+      .appt3d-selected-value.is-tick svg {
+        animation: appt-clock-spin 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @keyframes appt-clock-spin {
+        from { transform: rotate(-90deg); }
+        to { transform: rotate(0deg); }
+      }
+
+      /* Bottom-Right Action Row */
+      .appt3d-actions {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 12px;
+        transform: translateZ(24px);
+      }
+
+      .appt3d-btn {
+        min-height: 44px;
+        padding: 0 28px;
+        border-radius: 10px;
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, box-shadow 0.2s ease, border-color 0.18s ease;
+      }
+
+      .appt3d-btn-back {
+        border: 1px solid #cfddd9;
+        background: #fff;
+        color: #243530;
+        box-shadow: 0 4px 10px -6px #0b2d2324;
+      }
+
+      .appt3d-btn-back:hover:not(:disabled) {
+        background: #f0f6f4;
+        transform: translateY(-1px);
+      }
+
+      .appt3d-btn-back:disabled {
+        opacity: 0.42;
+        cursor: not-allowed;
+      }
+
+      .appt3d-btn-next {
+        position: relative;
+        overflow: hidden;
+        border: 0;
+        background: #0f9480;
+        color: #fff;
+        box-shadow: 0 12px 24px -10px #0f94809e;
+      }
+
+      .appt3d-btn-next:hover {
+        background: #0b7a69;
+        transform: translateY(-2px);
+        box-shadow: 0 16px 30px -10px #0f9480b8;
+      }
+
+      .appt3d-btn-next::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(110deg, transparent 30%, #ffffff42 50%, transparent 70%);
+        translate: -120% 0;
+        pointer-events: none;
+        transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @media (hover: hover) {
+        .appt3d-btn-next:hover::after {
+          translate: 120% 0;
+        }
+      }
+
+      .d-name-short {
+        display: none;
+      }
+
+      /* Compact Clinic Details Strip Below 3D Console */
+      .visit-shell-compact {
+        width: 100%;
+        max-width: 1080px;
+        margin: 0 auto;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 28px 34px;
+      }
+
+      .visit-shell-compact .visit-detail-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px 26px;
+        margin-top: 14px;
+      }
+
+      .visit-shell-compact .visit-detail-list > div {
+        padding: 0;
+        border: 0;
+      }
+
+      .visit-shell-compact .visit-note {
+        margin-top: 16px;
+      }
+
+      .visit-shell-compact .visit-links {
+        margin-top: 16px;
+      }
+
+      @media (width <= 960px) {
+        .appt3d-card {
+          grid-template-columns: 1fr;
+        }
+        .appt3d-sidebar {
+          border-right: 0;
+          border-bottom: 1px solid #e1eae7;
+          padding: 22px 22px 18px;
+          gap: 14px;
+        }
+        .appt3d-stepper {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: 6px;
+          margin: 12px 0 8px;
+        }
+        .appt3d-stepper::before,
+        .appt3d-stepper-line {
+          display: none;
+        }
+        .appt3d-step-btn {
+          flex-direction: column;
+          gap: 6px;
+          text-align: center;
+          font-size: 11px;
+        }
+        .appt3d-step-btn:hover {
+          transform: none;
+        }
+        .appt3d-main {
+          padding: 24px 22px 22px;
+        }
+        .visit-shell-compact .visit-detail-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (width <= 767px) {
+        .appt3d-stage {
+          perspective: none;
+        }
+        .appt3d-card,
+        .appt3d-picker-card,
+        .appt3d-selected-bar,
+        .appt3d-actions,
+        .appt3d-slot-chip {
+          transform: none !important;
+        }
+        .appt3d-picker-card {
+          padding: 18px 14px 16px;
+        }
+        .appt3d-day-strip-wrap {
+          grid-template-columns: 22px minmax(0, 1fr) 22px;
+          gap: 2px;
+        }
+        .appt3d-day-btn {
+          padding: 6px 2px 8px;
+        }
+        .appt3d-day-btn .d-name {
+          font-size: 10px;
+        }
+        .d-name-full {
+          display: none;
+        }
+        .d-name-short {
+          display: inline;
+        }
+        .appt3d-step-btn {
+          font-size: 9.5px;
+          letter-spacing: -0.015em;
+        }
+        .appt3d-day-btn .d-num {
+          font-size: 13.5px;
+        }
+        .appt3d-slots-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 8px;
+        }
+        .appt3d-slot-chip {
+          min-height: 44px;
+        }
+        .appt3d-services-grid,
+        .appt3d-summary-kv,
+        .visit-shell-compact .visit-detail-list {
+          grid-template-columns: 1fr;
+        }
+        .appt3d-main .form-field input,
+        .appt3d-main .form-field textarea {
+          font-size: 16px;
+        }
+        .appt3d-actions {
+          justify-content: stretch;
+        }
+        .appt3d-actions .appt3d-btn {
+          flex: 1;
+          min-height: 46px;
+          padding: 0 14px;
+        }
+        .visit-shell-compact {
+          padding: 22px 18px;
+        }
+        .appt3d-aurora-bl,
+        .appt3d-aurora-tr {
+          animation: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .appt3d-aurora-bl,
+        .appt3d-aurora-tr,
+        .appt3d-step-btn.is-active .appt3d-step-node::after,
+        .appt3d-step-panel,
+        .appt3d-selected-value.is-tick,
+        .appt3d-selected-value.is-tick svg {
+          animation: none !important;
+        }
+      }
+
+      /* ---------------- 3D Concentric Orbital Statistics Gauge (#about) ---------------- */
+      .stats3d-wrap {
+        width: min(100%, 490px);
+        margin: clamp(32px, 4.2vw, 52px) auto clamp(26px, 3vw, 40px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .stats3d-stage {
+        position: relative;
+        width: min(88vw, 430px);
+        aspect-ratio: 1;
+        perspective: 1100px;
+        display: grid;
+        place-items: center;
+      }
+
+      .stats3d-radar {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        border-radius: 50%;
+      }
+
+      .stats3d-radar.is-tilting {
+        transition: transform 0.1s ease-out;
+      }
+
+      /* 3 stepped concentric satin-white plateaus */
+      .stats3d-ring {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        border-radius: 50%;
+        transform-style: preserve-3d;
+        pointer-events: none;
+        border: 1px solid #eef1f4;
+        box-shadow:
+          0 6px 24px rgba(15, 35, 30, 0.045),
+          inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      }
+
+      .stats3d-ring-3 {
+        width: 100%;
+        height: 100%;
+        transform: translate(-50%, -50%) translateZ(2px);
+        background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f6f8fa 100%);
+      }
+
+      .stats3d-ring-2 {
+        width: 78%;
+        height: 78%;
+        transform: translate(-50%, -50%) translateZ(10px);
+        background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f9fafb 100%);
+        box-shadow:
+          0 8px 22px rgba(15, 35, 30, 0.05),
+          inset 0 1px 0 #ffffff;
+      }
+
+      .stats3d-ring-1 {
+        width: 58%;
+        height: 58%;
+        transform: translate(-50%, -50%) translateZ(18px);
+        background: #ffffff;
+        box-shadow:
+          0 12px 26px rgba(15, 35, 30, 0.065),
+          inset 0 1px 0 #ffffff;
+      }
+
+      /* Orbit tracks holding upright counter-rotating satellite discs */
+      .stats3d-orbit {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        border-radius: 50%;
+        pointer-events: none;
+        transform-style: preserve-3d;
+      }
+
+      .stats3d-orbit-inner {
+        width: 56%;
+        height: 56%;
+        margin: -28% 0 0 -28%;
+        transform: translateZ(26px);
+        animation: stats-orbit-cw 54s linear infinite;
+      }
+
+      .stats3d-orbit-mid {
+        width: 77%;
+        height: 77%;
+        margin: -38.5% 0 0 -38.5%;
+        transform: translateZ(22px);
+        animation: stats-orbit-ccw 72s linear infinite;
+      }
+
+      .stats3d-orbit-outer {
+        width: 96%;
+        height: 96%;
+        margin: -48% 0 0 -48%;
+        transform: translateZ(18px);
+        animation: stats-orbit-cw 88s linear infinite;
+      }
+
+      .stats3d-radar:hover .stats3d-orbit {
+        animation-play-state: paused;
+      }
+
+      .stats3d-radar:hover .stats3d-sat-inner {
+        animation-play-state: paused;
+      }
+
+      @keyframes stats-orbit-cw {
+        from { rotate: 0deg; }
+        to { rotate: 360deg; }
+      }
+
+      @keyframes stats-orbit-ccw {
+        from { rotate: 0deg; }
+        to { rotate: -360deg; }
+      }
+
+      .stats3d-sat {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: clamp(38px, 10.5%, 46px);
+        height: clamp(38px, 10.5%, 46px);
+        margin: -23px 0 0 -23px;
+        pointer-events: auto;
+        transform: rotate(var(--ang, 0deg)) translateY(calc(-1 * var(--rad, 118px))) rotate(calc(-1 * var(--ang, 0deg)));
+      }
+
+      .stats3d-sat-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: #fff;
+        display: grid;
+        place-items: center;
+        position: relative;
+        box-shadow:
+          3px 6px 14px rgba(10, 32, 26, 0.13),
+          0 1px 3px rgba(10, 32, 26, 0.07);
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+        cursor: default;
+      }
+
+      .stats3d-orbit-inner .stats3d-sat-inner {
+        animation: stats-orbit-ccw 54s linear infinite;
+      }
+
+      .stats3d-orbit-mid .stats3d-sat-inner {
+        animation: stats-orbit-cw 72s linear infinite;
+      }
+
+      .stats3d-orbit-outer .stats3d-sat-inner {
+        animation: stats-orbit-ccw 88s linear infinite;
+      }
+
+      @media (hover: hover) {
+        .stats3d-sat:hover .stats3d-sat-inner {
+          transform: scale(1.18) translateY(-2px);
+          box-shadow:
+            5px 12px 22px rgba(10, 44, 34, 0.2),
+            0 2px 6px rgba(10, 32, 26, 0.08);
+        }
+      }
+
+      .stats3d-sat-ring {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+      }
+
+      .stats3d-sat-ring circle {
+        fill: none;
+        stroke-width: 3.1;
+        stroke-linecap: round;
+      }
+
+      .stats3d-sat-ring .sr-track {
+        stroke: #e8eaee;
+      }
+
+      .stats3d-sat-icon {
+        width: 18px;
+        height: 18px;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Central Elevated Emerald Score Dial */
+      .stats3d-center {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 47%;
+        height: 47%;
+        transform: translate(-50%, -50%) translateZ(30px);
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow:
+          0 14px 34px rgba(15, 42, 34, 0.1),
+          inset 0 2px 8px rgba(0, 0, 0, 0.05);
+        display: grid;
+        place-items: center;
+      }
+
+      .stats3d-center svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+      }
+
+      .stats3d-center .sd-track {
+        fill: none;
+        stroke: #f0f2f4;
+        stroke-width: 11.5;
+      }
+
+      .stats3d-center .sd-ghost {
+        fill: none;
+        stroke: #bce0c9;
+        stroke-width: 11.5;
+        stroke-linecap: round;
+        stroke-dasharray: 263.89;
+        stroke-dashoffset: var(--ghost-offset, 263.89);
+        transition: stroke-dashoffset 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.18s;
+      }
+
+      .stats3d-center .sd-arc {
+        fill: none;
+        stroke: url(#statsRadarGrad);
+        stroke-width: 11.5;
+        stroke-linecap: round;
+        stroke-dasharray: 263.89;
+        stroke-dashoffset: var(--arc-offset, 263.89);
+        transition: stroke-dashoffset 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .stats3d-readout {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 0 12px;
+      }
+
+      .stats3d-num {
+        display: block;
+        font-size: clamp(34px, 5vw, 50px);
+        font-weight: 600;
+        line-height: 0.98;
+        letter-spacing: -0.025em;
+        color: #1f9e53;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .stats3d-sub {
+        display: block;
+        margin-top: 6px;
+        font-size: clamp(10.5px, 1.4vw, 12.5px);
+        font-weight: 500;
+        color: #828b98;
+        white-space: nowrap;
+      }
+
+      /* Interactive Pill Switcher matching the 3 clinic stats */
+      .stats3d-pills {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .stats3d-pill {
+        min-height: 36px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid #d5e2dc;
+        background: #fff;
+        color: #364a44;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 4px 12px -6px rgba(10, 42, 32, 0.14);
+        transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .stats3d-pill:hover {
+        border-color: #28ad5f;
+        color: #0f6b4f;
+        transform: translateY(-1px);
+      }
+
+      .stats3d-pill[aria-pressed="true"] {
+        background: linear-gradient(135deg, #1f9e53, #0f6b4f);
+        border-color: #0f6b4f;
+        color: #fff;
+        box-shadow: 0 10px 22px -10px rgba(15, 107, 79, 0.65);
+      }
+
+      /* Synced subtle spotlight border on the matching .clinic-benefit card */
+      .clinic-benefit {
+        cursor: pointer;
+      }
+
+      .clinic-benefit .clinic-count {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .clinic-benefit.is-radar-active {
+        box-shadow: inset 0 3px 0 #1f9e53, 0 22px 44px -22px #0f6b4f40;
+      }
+
+      @media (width <= 767px) {
+        .stats3d-stage {
+          width: min(86vw, 316px);
+          perspective: none;
+        }
+        .stats3d-sat {
+          width: 36px;
+          height: 36px;
+          margin: -18px 0 0 -18px;
+          transform: rotate(var(--ang, 0deg)) translateY(calc(-1 * var(--rad-m, 88px))) rotate(calc(-1 * var(--ang, 0deg)));
+        }
+        .stats3d-sat-icon {
+          width: 15px;
+          height: 15px;
+        }
+        .stats3d-center .sd-track,
+        .stats3d-center .sd-ghost,
+        .stats3d-center .sd-arc {
+          stroke-width: 10.5;
+        }
+        .stats3d-orbit,
+        .stats3d-sat-inner {
+          animation: none !important;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .stats3d-orbit,
+        .stats3d-sat-inner {
+          animation: none !important;
+        }
+        .stats3d-center .sd-arc,
+        .stats3d-center .sd-ghost {
+          transition: none;
+        }
+      }
     </style>
     <script type="importmap">
       {
@@ -5021,8 +6463,18 @@
             </ul>
 
             <h3 class="doc-ratio-title">Patient Highlights</h3>
+            <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="docGlassRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0e8d74" />
+                  <stop offset="55%" stop-color="#1cc9aa" />
+                  <stop offset="100%" stop-color="#53f0dc" />
+                </linearGradient>
+              </defs>
+            </svg>
             <div class="doc-donut-row" id="donut-row">
               <div class="doc-donut-item">
+                <p class="doc-donut-kicker">Patient Rating</p>
                 <div class="doc-donut-svg-wrap">
                   <svg viewBox="0 0 100 100" aria-hidden="true">
                     <circle class="doc-donut-track" cx="50" cy="50" r="45" />
@@ -5030,9 +6482,10 @@
                   </svg>
                   <span class="doc-donut-val">5.0</span>
                 </div>
-                <p class="doc-donut-label">Justdial Rating (354 reviews)</p>
+                <p class="doc-donut-label">Justdial Rating · 354 reviews</p>
               </div>
               <div class="doc-donut-item">
+                <p class="doc-donut-kicker">Experience</p>
                 <div class="doc-donut-svg-wrap">
                   <svg viewBox="0 0 100 100" aria-hidden="true">
                     <circle class="doc-donut-track" cx="50" cy="50" r="45" />
@@ -5040,9 +6493,10 @@
                   </svg>
                   <span class="doc-donut-val">14+</span>
                 </div>
-                <p class="doc-donut-label">Years in Healthcare</p>
+                <p class="doc-donut-label">Years Experience · Est. 2012</p>
               </div>
               <div class="doc-donut-item">
+                <p class="doc-donut-kicker">Conditions</p>
                 <div class="doc-donut-svg-wrap">
                   <svg viewBox="0 0 100 100" aria-hidden="true">
                     <circle class="doc-donut-track" cx="50" cy="50" r="45" />
@@ -5211,10 +6665,110 @@
         <span class="clinic-line">gentle homeopathic care with clear guidance</span>
         <span class="clinic-line">and attentive patient supervision.</span>
       </h2>
+
+      <!-- 3D Concentric Orbital Statistics Gauge (Empirical-Health-inspired) -->
+      <div class="stats3d-wrap" id="stats3d">
+        <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="statsRadarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1e9e52" />
+              <stop offset="100%" stop-color="#28ad5f" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <div class="stats3d-stage" id="stats3d-stage">
+          <div class="stats3d-radar" id="stats3d-radar" aria-label="Interactive clinic statistics orbital gauge">
+            <span class="stats3d-ring stats3d-ring-3" aria-hidden="true"></span>
+            <span class="stats3d-ring stats3d-ring-2" aria-hidden="true"></span>
+            <span class="stats3d-ring stats3d-ring-1" aria-hidden="true"></span>
+
+            <!-- Inner orbit satellites -->
+            <div class="stats3d-orbit stats3d-orbit-inner" aria-hidden="true">
+              <div class="stats3d-sat" style="--ang: -10deg; --rad: 118px; --rad-m: 98px;" title="Gentle Heart & Family Care">
+                <div class="stats3d-sat-inner">
+                  <svg class="stats3d-sat-ring" viewBox="0 0 40 40"><circle class="sr-track" cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="18" stroke="#24a159" stroke-dasharray="113.1" stroke-dashoffset="14"/></svg>
+                  <svg class="stats3d-sat-icon" viewBox="0 0 24 24" fill="#e5485d"><path d="M12 21s-7-4.6-9.5-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.5 12C19 16.4 12 21 12 21z"/></svg>
+                </div>
+              </div>
+              <div class="stats3d-sat" style="--ang: 132deg; --rad: 118px; --rad-m: 98px;" title="Weakness, Energy & Vitality">
+                <div class="stats3d-sat-inner">
+                  <svg class="stats3d-sat-ring" viewBox="0 0 40 40"><circle class="sr-track" cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="18" stroke="#ef8400" stroke-dasharray="113.1" stroke-dashoffset="30"/></svg>
+                  <svg class="stats3d-sat-icon" viewBox="0 0 24 24" fill="#f58b00"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Middle orbit satellites -->
+            <div class="stats3d-orbit stats3d-orbit-mid" aria-hidden="true">
+              <div class="stats3d-sat" style="--ang: 56deg; --rad: 162px; --rad-m: 126px;" title="Joint, Back & Physiotherapy">
+                <div class="stats3d-sat-inner">
+                  <svg class="stats3d-sat-ring" viewBox="0 0 40 40"><circle class="sr-track" cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="18" stroke="#48b878" stroke-dasharray="113.1" stroke-dashoffset="32"/></svg>
+                  <svg class="stats3d-sat-icon" viewBox="0 0 24 24" fill="none" stroke="#2ba7de" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="5" r="2"/><path d="M6 10l6 1 6-1M12 11v5m0 0l-3 5m3-5l3 5"/></svg>
+                </div>
+              </div>
+              <div class="stats3d-sat" style="--ang: 170deg; --rad: 162px; --rad-m: 126px;" title="Calm Recovery & Child Care">
+                <div class="stats3d-sat-inner">
+                  <svg class="stats3d-sat-ring" viewBox="0 0 40 40"><circle class="sr-track" cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="18" stroke="#c84a58" stroke-dasharray="113.1" stroke-dashoffset="62"/></svg>
+                  <svg class="stats3d-sat-icon" viewBox="0 0 24 24" fill="#9b7ede"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </div>
+              </div>
+              <div class="stats3d-sat" style="--ang: 232deg; --rad: 162px; --rad-m: 126px;" title="Cough, Asthma & Breathing">
+                <div class="stats3d-sat-inner">
+                  <svg class="stats3d-sat-ring" viewBox="0 0 40 40"><circle class="sr-track" cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="18" stroke="#f08a13" stroke-dasharray="113.1" stroke-dashoffset="36"/></svg>
+                  <svg class="stats3d-sat-icon" viewBox="0 0 24 24" fill="none" stroke="#3fa0d8" stroke-width="2.1" stroke-linecap="round"><path d="M3 8h10a2.5 2.5 0 1 0-2.5-2.5M3 13h14a2.5 2.5 0 1 1-2.5 2.5M3 17h7"/></svg>
+                </div>
+              </div>
+              <div class="stats3d-sat" style="--ang: 274deg; --rad: 162px; --rad-m: 126px;" title="Migraine & Neuro Relief">
+                <div class="stats3d-sat-inner">
+                  <svg class="stats3d-sat-ring" viewBox="0 0 40 40"><circle class="sr-track" cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="18" stroke="#21a357" stroke-dasharray="113.1" stroke-dashoffset="20"/></svg>
+                  <svg class="stats3d-sat-icon" viewBox="0 0 24 24" fill="none" stroke="#d6339b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4A3.5 3.5 0 0 0 6 7.5c0 .7.2 1.3.5 1.8A3.5 3.5 0 0 0 5 12.2c0 1.4.8 2.6 2 3.1a3 3 0 0 0 5 2.2V4.8A3 3 0 0 0 9.5 4z"/><path d="M14.5 4A3.5 3.5 0 0 1 18 7.5c0 .7-.2 1.3-.5 1.8a3.5 3.5 0 0 1 1.5 2.9c0 1.4-.8 2.6-2 3.1a3 3 0 0 1-5 2.2V4.8A3 3 0 0 1 14.5 4z"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Outer orbit satellites -->
+            <div class="stats3d-orbit stats3d-orbit-outer" aria-hidden="true">
+              <div class="stats3d-sat" style="--ang: 86deg; --rad: 204px; --rad-m: 150px;" title="Kidney & Renal Hydration">
+                <div class="stats3d-sat-inner">
+                  <svg class="stats3d-sat-ring" viewBox="0 0 40 40"><circle class="sr-track" cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="18" stroke="#c93b3b" stroke-dasharray="113.1" stroke-dashoffset="64"/></svg>
+                  <svg class="stats3d-sat-icon" viewBox="0 0 24 24" fill="#d96b27"><path d="M12 3s6 6.8 6 11.2A6 6 0 1 1 6 14.2C6 9.8 12 3 12 3z"/></svg>
+                </div>
+              </div>
+              <div class="stats3d-sat" style="--ang: 204deg; --rad: 204px; --rad-m: 150px;" title="Natural Homeopathic Remedies">
+                <div class="stats3d-sat-inner">
+                  <svg class="stats3d-sat-ring" viewBox="0 0 40 40"><circle class="sr-track" cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="18" stroke="#4ec07e" stroke-dasharray="113.1" stroke-dashoffset="24"/></svg>
+                  <svg class="stats3d-sat-icon" viewBox="0 0 24 24" fill="#2ca864"><path d="M20 4C11 4 4 9.5 4 19c9.5 0 16-6.5 16-15zM4 19c3.5-4.5 7.5-7.5 12-10"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Elevated Central Score Dial -->
+            <div class="stats3d-center">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="sd-track" cx="50" cy="50" r="42" />
+                <circle class="sd-ghost" id="stats-ghost-arc" cx="50" cy="50" r="42" />
+                <circle class="sd-arc" id="stats-main-arc" cx="50" cy="50" r="42" />
+              </svg>
+              <div class="stats3d-readout" aria-live="polite">
+                <span class="stats3d-num" id="stats-num">14+</span>
+                <span class="stats3d-sub" id="stats-sub">years caring</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats3d-pills" role="group" aria-label="Switch highlighted clinic statistic">
+          <button type="button" class="stats3d-pill" data-stat="0" aria-pressed="true">14+ years</button>
+          <button type="button" class="stats3d-pill" data-stat="1" aria-pressed="false">354 ratings</button>
+          <button type="button" class="stats3d-pill" data-stat="2" aria-pressed="false">21 conditions</button>
+        </div>
+      </div>
+
       <ul class="clinic-benefits" role="list">
-        <li class="clinic-benefit">
-          <h3 aria-label="14 years caring">
-            <span class="clinic-count" aria-hidden="true">14</span>
+        <li class="clinic-benefit is-radar-active" data-stat-card="0">
+          <h3 aria-label="14+ years caring">
+            <span class="clinic-count" data-target="14" data-suffix="+" aria-hidden="true">14+</span>
             <span class="clinic-unit">years caring</span>
           </h3>
           <div class="clinic-scan" aria-hidden="true">
@@ -5227,9 +6781,9 @@
             14 years with a welcoming, hygienic clinic environment.
           </p>
         </li>
-        <li class="clinic-benefit">
+        <li class="clinic-benefit" data-stat-card="1">
           <h3 aria-label="354 patient ratings">
-            <span class="clinic-count" aria-hidden="true">354</span>
+            <span class="clinic-count" data-target="354" data-suffix="" aria-hidden="true">354</span>
             <span class="clinic-unit">patient ratings</span>
           </h3>
           <div class="clinic-scan" aria-hidden="true">
@@ -5242,9 +6796,9 @@
             equipment, effective medicines, and great customer service.
           </p>
         </li>
-        <li class="clinic-benefit">
+        <li class="clinic-benefit" data-stat-card="2">
           <h3 aria-label="21 conditions listed">
-            <span class="clinic-count" aria-hidden="true">21</span>
+            <span class="clinic-count" data-target="21" data-suffix="" aria-hidden="true">21</span>
             <span class="clinic-unit">conditions listed</span>
           </h3>
           <div class="clinic-scan" aria-hidden="true">
@@ -5745,11 +7299,274 @@
     <section class="clinic-visit" id="visit" aria-labelledby="visit-title">
       <span class="visit-aurora visit-aurora-a" aria-hidden="true"></span>
       <span class="visit-aurora visit-aurora-b" aria-hidden="true"></span>
-      <div class="visit-shell">
-        <div class="visit-info">
-          <p class="clinic-kicker">Visit &amp; Contact</p>
-          <h2 id="visit-title">Plan your clinic visit.</h2>
 
+      <header class="appt3d-header">
+        <p class="clinic-kicker">Book Appointment · Visit &amp; Contact</p>
+        <h2 id="visit-title">Plan your clinic visit.</h2>
+        <p>Pick your preferred day and shift in 3D, then send your confirmed summary directly to Dr. Shashikant Dwivedi on WhatsApp.</p>
+      </header>
+
+      <div class="appt3d-stage" id="appt3d-stage">
+        <form class="appt3d-card" id="appointment-form" novalidate>
+          <!-- Left Sidebar: Brand + 5-Step Progress Stepper -->
+          <aside class="appt3d-sidebar" aria-label="Booking progress">
+            <span class="appt3d-aurora-bl" aria-hidden="true"></span>
+            <div class="appt3d-brand">
+              <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <circle cx="14" cy="14" r="6" stroke="#0f6a5c" stroke-width="3.2" />
+                <circle cx="26" cy="14" r="4.5" stroke="#0f6a5c" stroke-width="3" />
+                <circle cx="14" cy="26" r="4.5" stroke="#0f6a5c" stroke-width="3" />
+                <circle cx="26" cy="26" r="6" stroke="#0f6a5c" stroke-width="3.2" />
+              </svg>
+              <span>Vinayak Clinic</span>
+            </div>
+
+            <ol class="appt3d-stepper" id="appt3d-stepper">
+              <span class="appt3d-stepper-line" aria-hidden="true"></span>
+              <li>
+                <button type="button" class="appt3d-step-btn is-done" data-step="1">
+                  <span class="appt3d-step-node" aria-hidden="true">1</span>
+                  <span>Service</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="appt3d-step-btn is-done" data-step="2">
+                  <span class="appt3d-step-node" aria-hidden="true">2</span>
+                  <span>Location</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="appt3d-step-btn is-active" data-step="3" aria-current="step">
+                  <span class="appt3d-step-node" aria-hidden="true">3</span>
+                  <span>Appointment</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="appt3d-step-btn" data-step="4">
+                  <span class="appt3d-step-node" aria-hidden="true">4</span>
+                  <span>Details</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="appt3d-step-btn" data-step="5">
+                  <span class="appt3d-step-node" aria-hidden="true">5</span>
+                  <span>Confirmation</span>
+                </button>
+              </li>
+            </ol>
+
+            <a class="appt3d-help" href="tel:+919907936696">
+              <span class="appt3d-help-icon" aria-hidden="true">?</span>
+              <span>Need help with booking?</span>
+            </a>
+          </aside>
+
+          <!-- Right Main Panel -->
+          <div class="appt3d-main">
+            <span class="appt3d-aurora-tr" aria-hidden="true"></span>
+
+            <div class="appt3d-viewport">
+              <!-- Step 1: Service -->
+              <div class="appt3d-step-panel" data-panel="1" hidden>
+                <div class="appt3d-picker-card">
+                  <div class="appt3d-picker-head">
+                    <h3>Select Consultation Service</h3>
+                  </div>
+                  <div class="appt3d-services-grid" id="appt3d-services"></div>
+                </div>
+              </div>
+
+              <!-- Step 2: Location -->
+              <div class="appt3d-step-panel" data-panel="2" hidden>
+                <div class="appt3d-picker-card">
+                  <div class="appt3d-picker-head">
+                    <h3>Clinic Location &amp; Shifts</h3>
+                  </div>
+                  <div class="appt3d-info-box">
+                    <div>
+                      <strong>Vinayak Homeopathic Clinic · SECL Korba</strong>
+                      Opposite Kali Mandir, Near SECL Korba, Mudapar, Colliery, Korba – 495677, Chhattisgarh
+                    </div>
+                    <div>
+                      <strong>Opening Hours</strong>
+                      Monday – Saturday: 10:00 AM – 1:00 PM &amp; 5:00 PM – 8:00 PM · Sunday: Closed
+                    </div>
+                    <div>
+                      <strong>Payment Mode</strong>
+                      Cash accepted at the clinic desk (confirm other modes when calling).
+                    </div>
+                    <div>
+                      <a class="profile-link" href="https://www.google.com/maps/search/?api=1&amp;query=22.3506921,82.7141348" target="_blank" rel="noopener noreferrer">
+                        Open location in Google Maps ↗
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 3: Appointment Date & Time (Default Showcase Step) -->
+              <div class="appt3d-step-panel" data-panel="3">
+                <div class="appt3d-picker-card">
+                  <div class="appt3d-picker-head">
+                    <h3>Select Date and Time</h3>
+                    <div class="appt3d-month-pill" aria-label="Selected month">
+                      <button type="button" class="appt3d-arrow-btn" id="appt-week-prev" aria-label="Previous week">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+                      </button>
+                      <span id="appt-month-label">December, 2026</span>
+                      <button type="button" class="appt3d-arrow-btn" id="appt-week-next" aria-label="Next week">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="appt3d-day-strip-wrap">
+                    <button type="button" class="appt3d-arrow-btn" id="appt-day-prev" aria-label="Previous day">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+                    </button>
+                    <div class="appt3d-days" id="appt-days" role="group" aria-label="Choose clinic day">
+                      <span class="appt3d-day-indicator" id="appt-day-indicator" aria-hidden="true"></span>
+                    </div>
+                    <button type="button" class="appt3d-arrow-btn" id="appt-day-next" aria-label="Next day">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+                    </button>
+                  </div>
+
+                  <p class="appt3d-shift-label">Morning Shift · 10:00 AM – 1:00 PM</p>
+                  <div class="appt3d-slots-grid" id="appt-slots-morning" role="group" aria-label="Morning appointment slots"></div>
+
+                  <div class="appt3d-evening-wrap" id="appt-evening-wrap" hidden>
+                    <p class="appt3d-shift-label">Evening Shift · 5:00 PM – 8:00 PM</p>
+                    <div class="appt3d-slots-grid" id="appt-slots-evening" role="group" aria-label="Evening appointment slots"></div>
+                  </div>
+
+                  <div class="appt3d-more-row">
+                    <button type="button" class="appt3d-more-btn" id="appt-more-slots" aria-expanded="false" aria-controls="appt-evening-wrap">
+                      <span>Show more slots</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+                    </button>
+                    <span class="appt3d-more-meta">(12 evening slots)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 4: Patient Details -->
+              <div class="appt3d-step-panel" data-panel="4" hidden>
+                <div class="appt3d-picker-card">
+                  <div class="appt3d-picker-head">
+                    <h3>Your Personal Details</h3>
+                  </div>
+                  <div class="appointment-form">
+                    <div class="form-row-2">
+                      <div class="form-field">
+                        <label for="patient-name">Patient Name *</label>
+                        <input
+                          id="patient-name"
+                          name="name"
+                          type="text"
+                          autocomplete="name"
+                          placeholder="Your full name"
+                          required
+                        />
+                      </div>
+                      <div class="form-field">
+                        <label for="patient-phone">Mobile Number *</label>
+                        <input
+                          id="patient-phone"
+                          name="phone"
+                          type="tel"
+                          autocomplete="tel"
+                          placeholder="+91 98XXX XXXXX"
+                          required
+                        />
+                      </div>
+                    </div>
+                    <div class="form-field">
+                      <label for="patient-note">Symptoms or Notes (optional)</label>
+                      <textarea
+                        id="patient-note"
+                        name="note"
+                        placeholder="Brief symptoms or questions for Dr. Shashikant Dwivedi"
+                      ></textarea>
+                    </div>
+                    <p class="form-error" id="form-error" hidden></p>
+                    <p class="form-disclaimer" style="margin: 0">
+                      No details are stored by this website. Next step reviews your booking before opening WhatsApp.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 5: Confirmation -->
+              <div class="appt3d-step-panel" data-panel="5" hidden>
+                <div class="appt3d-picker-card">
+                  <div class="appt3d-picker-head">
+                    <h3>Review &amp; Confirm Enquiry</h3>
+                  </div>
+                  <div class="appt3d-info-box">
+                    <dl class="appt3d-summary-kv" style="margin: 0">
+                      <div>
+                        <dt>Service</dt>
+                        <dd id="sum-service">General Homeopathic Consultation</dd>
+                      </div>
+                      <div>
+                        <dt>Preferred Slot</dt>
+                        <dd id="sum-datetime">—</dd>
+                      </div>
+                      <div>
+                        <dt>Patient</dt>
+                        <dd id="sum-patient">—</dd>
+                      </div>
+                      <div>
+                        <dt>Clinic</dt>
+                        <dd>Opp. Kali Mandir, SECL Korba</dd>
+                      </div>
+                    </dl>
+                    <div id="sum-note-wrap" hidden>
+                      <strong style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #5b726b">Notes</strong>
+                      <span id="sum-note"></span>
+                    </div>
+                  </div>
+                  <div class="form-actions" style="margin-top: 14px">
+                    <button class="appt3d-btn appt3d-btn-next" type="submit">
+                      Send via WhatsApp →
+                    </button>
+                    <button class="appt3d-btn appt3d-btn-back" type="button" id="copy-enquiry">
+                      Copy summary
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Diagonal Mint Summary Banner -->
+            <div class="appt3d-selected-bar" aria-live="polite">
+              <div class="appt3d-selected-label">Currently Selected:</div>
+              <div class="appt3d-selected-value" id="appt-selected-value">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <span id="appt-selected-text">Loading clinic schedule…</span>
+              </div>
+            </div>
+
+            <!-- Bottom Navigation Buttons -->
+            <div class="appt3d-actions">
+              <button type="button" class="appt3d-btn appt3d-btn-back" id="appt-back-btn">
+                Back
+              </button>
+              <button type="button" class="appt3d-btn appt3d-btn-next" id="appt-next-btn">
+                Next
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Complete Clinic Details & Direct Contact Actions -->
+      <div class="visit-shell visit-shell-compact">
+        <div class="visit-info">
           <dl class="visit-detail-list">
             <div>
               <dt>Address</dt>
@@ -5761,7 +7578,7 @@
             <div>
               <dt>Opening Hours</dt>
               <dd>
-                Monday – Saturday: 10:00 AM – 1:00 PM &amp; 5:00 PM – 8:00 PM<br />
+                Mon – Sat: 10:00 AM – 1:00 PM &amp; 5:00 PM – 8:00 PM<br />
                 Sunday: Closed
               </dd>
             </div>
@@ -5769,8 +7586,7 @@
               <dt>Phone &amp; WhatsApp</dt>
               <dd>
                 <a href="tel:+919907936696">+91 99079 36696</a> (Mobile / WhatsApp)<br />
-                <a href="tel:+919755866911">+91 97558 66911</a> (Clinic flyer)<br />
-                <a href="tel:07947118900">07947118900</a> (Justdial listing)
+                <a href="tel:+919755866911">+91 97558 66911</a> (Flyer) · <a href="tel:07947118900">07947118900</a>
               </dd>
             </div>
             <div>
@@ -5829,109 +7645,6 @@
               View on Justdial ↗
             </a>
           </div>
-        </div>
-
-        <div class="visit-form-wrap">
-          <h3>Request an appointment</h3>
-          <p class="visit-form-sub">
-            Prepare your enquiry here and send it straight to the clinic on
-            WhatsApp, or copy the summary before calling.
-          </p>
-          <form class="appointment-form" id="appointment-form" novalidate>
-            <div class="form-row-2">
-              <div class="form-field">
-                <label for="patient-name">Patient Name *</label>
-                <input
-                  id="patient-name"
-                  name="name"
-                  type="text"
-                  autocomplete="name"
-                  placeholder="Your full name"
-                  required
-                />
-              </div>
-              <div class="form-field">
-                <label for="patient-phone">Mobile Number *</label>
-                <input
-                  id="patient-phone"
-                  name="phone"
-                  type="tel"
-                  autocomplete="tel"
-                  placeholder="+91 98XXX XXXXX"
-                  required
-                />
-              </div>
-            </div>
-
-            <div class="form-row-2">
-              <div class="form-field">
-                <label for="preferred-shift">Preferred Shift</label>
-                <select id="preferred-shift" name="shift">
-                  <option value="Morning (10:00 AM – 1:00 PM)">
-                    Morning (10:00 AM – 1:00 PM)
-                  </option>
-                  <option value="Evening (5:00 PM – 8:00 PM)">
-                    Evening (5:00 PM – 8:00 PM)
-                  </option>
-                  <option value="Either shift">Either shift</option>
-                </select>
-              </div>
-              <div class="form-field">
-                <label for="health-concern">Primary Concern</label>
-                <select id="health-concern" name="concern">
-                  <option value="General Homeopathic Consultation">
-                    General Homeopathic Consultation
-                  </option>
-                  <option value="Physiotherapy Session">Physiotherapy Session</option>
-                  <option value="Chronic Cough">Chronic Cough</option>
-                  <option value="Asthma">Asthma</option>
-                  <option value="Joint Pain">Joint Pain</option>
-                  <option value="Back Pain">Back Pain</option>
-                  <option value="Arthritis">Arthritis</option>
-                  <option value="Sciatica">Sciatica</option>
-                  <option value="Allergies">Allergies</option>
-                  <option value="Weakness & Fatigue">Weakness &amp; Fatigue</option>
-                  <option value="Hair Fall">Hair Fall</option>
-                  <option value="Baldness">Baldness</option>
-                  <option value="Piles">Piles</option>
-                  <option value="Bedwetting">Bedwetting</option>
-                  <option value="Migraine">Migraine</option>
-                  <option value="Kidney Disease">Kidney Disease</option>
-                  <option value="Kidney Stones">Kidney Stones</option>
-                  <option value="Acne">Acne</option>
-                  <option value="Psoriasis">Psoriasis</option>
-                  <option value="Eczema">Eczema</option>
-                  <option value="Vitiligo / White Spots">Vitiligo / White Spots</option>
-                  <option value="Constipation">Constipation</option>
-                  <option value="Acidity">Acidity</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-field">
-              <label for="patient-note">Notes (optional)</label>
-              <textarea
-                id="patient-note"
-                name="note"
-                placeholder="Preferred day or brief symptoms you would like to discuss"
-              ></textarea>
-            </div>
-
-            <p class="form-error" id="form-error" hidden></p>
-
-            <div class="form-actions">
-              <button class="form-submit" type="submit">
-                Send via WhatsApp →
-              </button>
-              <button class="form-secondary" type="button" id="copy-enquiry">
-                Copy summary
-              </button>
-            </div>
-            <p class="form-disclaimer">
-              No details are stored by this website. Submitting opens WhatsApp
-              with your pre-filled message addressed to +91 99079 36696.
-            </p>
-          </form>
         </div>
       </div>
     </section>
@@ -6329,14 +8042,157 @@
         addEventListener("resize", updateClinicStatus, { passive: true });
         setInterval(updateClinicStatus, 60000);
 
-        /* 4. About line reveal & benefit count-up */
+        /* 4. About line reveal, benefit count-up & 3D Concentric Orbital Statistics Gauge */
         const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
         const benefitsEl = document.querySelector(".clinic-benefits");
         const titleEl = document.querySelector("#clinic-title");
+        const statCards = [...document.querySelectorAll("[data-stat-card]")];
+        const counters = benefitsEl
+          ? [...benefitsEl.querySelectorAll(".clinic-count")].map((el) => ({
+              el,
+              value: Number(el.dataset.target || el.textContent.replace(/\D/g, "")),
+              suffix: el.dataset.suffix || "",
+            }))
+          : [];
+
+        /* Orbital radar controller */
+        (function initStatsRadar() {
+          const wrap = document.querySelector("#stats3d");
+          const stage = document.querySelector("#stats3d-stage");
+          const radar = document.querySelector("#stats3d-radar");
+          const numEl = document.querySelector("#stats-num");
+          const subEl = document.querySelector("#stats-sub");
+          const arcEl = document.querySelector("#stats-main-arc");
+          const ghostEl = document.querySelector("#stats-ghost-arc");
+          const pills = [...document.querySelectorAll(".stats3d-pill")];
+          if (!wrap || !arcEl || !numEl) return;
+
+          const circ = 2 * Math.PI * 42;
+          const stats = [
+            { value: 14, suffix: "+", label: "years caring", pct: 0.72, ghostPct: 0.86 },
+            { value: 354, suffix: "", label: "patient ratings", pct: 0.88, ghostPct: 0.96 },
+            { value: 21, suffix: "", label: "conditions listed", pct: 0.78, ghostPct: 0.9 },
+          ];
+          let active = 0;
+          let shownVal = 14;
+          let countRaf = 0;
+          let cycleTimer = 0;
+          let inView = false;
+          let pausedByUser = false;
+
+          function animateNum(to, suffix, from = 0, duration = 1150) {
+            cancelAnimationFrame(countRaf);
+            if (reducedMotion.matches) {
+              numEl.textContent = `${to}${suffix}`;
+              shownVal = to;
+              return;
+            }
+            const t0 = performance.now();
+            const tick = (ts) => {
+              const t = Math.min(1, (ts - t0) / duration);
+              const eased = 1 - Math.pow(1 - t, 3);
+              const val = Math.round(from + (to - from) * eased);
+              numEl.textContent = `${val}${suffix}`;
+              shownVal = val;
+              if (t < 1) countRaf = requestAnimationFrame(tick);
+            };
+            countRaf = requestAnimationFrame(tick);
+          }
+
+          function selectStat(idx, fromZero = false) {
+            active = idx;
+            const st = stats[idx];
+            pills.forEach((p, i) => p.setAttribute("aria-pressed", String(i === idx)));
+            statCards.forEach((c, i) => c.classList.toggle("is-radar-active", i === idx));
+            subEl.textContent = st.label;
+            arcEl.style.setProperty("--arc-offset", (circ * (1 - st.pct)).toFixed(2));
+            ghostEl.style.setProperty("--ghost-offset", (circ * (1 - st.ghostPct)).toFixed(2));
+            animateNum(st.value, st.suffix, fromZero ? 0 : shownVal, fromZero ? 1300 : 820);
+          }
+
+          function startCycle() {
+            clearInterval(cycleTimer);
+            if (reducedMotion.matches || pausedByUser || !inView) return;
+            cycleTimer = setInterval(() => {
+              selectStat((active + 1) % stats.length, false);
+            }, 4600);
+          }
+
+          pills.forEach((p, i) => {
+            p.addEventListener("click", () => {
+              pausedByUser = true;
+              clearInterval(cycleTimer);
+              selectStat(i, false);
+            });
+          });
+          statCards.forEach((card, i) => {
+            card.addEventListener("click", () => {
+              pausedByUser = true;
+              clearInterval(cycleTimer);
+              selectStat(i, false);
+            });
+            card.addEventListener("pointerenter", () => {
+              if (matchMedia("(hover: hover)").matches && i !== active) {
+                selectStat(i, false);
+              }
+            });
+          });
+          wrap.addEventListener("pointerenter", () => clearInterval(cycleTimer));
+          wrap.addEventListener("pointerleave", () => {
+            if (!pausedByUser) startCycle();
+          });
+
+          if (!reducedMotion.matches && "IntersectionObserver" in window) {
+            const obs = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((e) => {
+                  if (e.isIntersecting) {
+                    if (!inView) {
+                      inView = true;
+                      selectStat(active, true);
+                    }
+                    startCycle();
+                  } else {
+                    clearInterval(cycleTimer);
+                  }
+                });
+              },
+              { threshold: 0.15 }
+            );
+            obs.observe(wrap);
+          } else {
+            arcEl.style.setProperty("--arc-offset", (circ * (1 - stats[0].pct)).toFixed(2));
+            ghostEl.style.setProperty("--ghost-offset", (circ * (1 - stats[0].ghostPct)).toFixed(2));
+            numEl.textContent = `${stats[0].value}${stats[0].suffix}`;
+          }
+
+          /* Subtle pointer-driven 3D tilt across concentric orbital plateaus */
+          if (
+            !reducedMotion.matches &&
+            matchMedia("(hover: hover) and (pointer: fine)").matches &&
+            stage
+          ) {
+            let raf = 0;
+            let tx = 0, ty = 0;
+            stage.addEventListener("pointermove", (e) => {
+              const r = stage.getBoundingClientRect();
+              tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+              ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+              if (raf) return;
+              raf = requestAnimationFrame(() => {
+                raf = 0;
+                radar.classList.add("is-tilting");
+                radar.style.transform = `rotateX(${(-ty * 6.5).toFixed(2)}deg) rotateY(${(tx * 7.5).toFixed(2)}deg)`;
+              });
+            });
+            stage.addEventListener("pointerleave", () => {
+              radar.classList.remove("is-tilting");
+              radar.style.transform = "";
+            });
+          }
+        })();
+
         if (!reducedMotion.matches && benefitsEl && titleEl) {
-          const counters = [...benefitsEl.querySelectorAll(".clinic-count")].map(
-            (el) => ({ el, value: Number(el.textContent) })
-          );
           let rafId,
             startTime,
             started = false;
@@ -6344,29 +8200,30 @@
             cancelAnimationFrame(rafId);
             startTime = undefined;
             started = false;
-            counters.forEach(({ el }) => (el.textContent = "0"));
+            counters.forEach(({ el, suffix }) => (el.textContent = `0${suffix}`));
           }
           function stepCounters(now) {
             startTime ??= now;
-            const t = Math.min(1, (now - startTime) / 1300);
-            const eased = 1 - (1 - t) ** 2;
-            counters.forEach(
-              ({ el, value }) => (el.textContent = String(Math.floor(value * eased)))
-            );
+            const t = Math.min(1, (now - startTime) / 1350);
+            const eased = 1 - (1 - t) ** 3;
+            counters.forEach(({ el, value, suffix }) => {
+              const v = t >= 1 ? value : Math.floor(value * eased);
+              el.textContent = `${v}${suffix}`;
+            });
             if (t < 1) rafId = requestAnimationFrame(stepCounters);
           }
           const observer = new IntersectionObserver(
             (entries) => {
               for (const entry of entries) {
                 if (entry.target === titleEl) {
-                  if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+                  if (entry.isIntersecting && entry.intersectionRatio >= 0.08) {
                     titleEl.classList.add("is-revealed");
                   }
                 } else if (entry.target === benefitsEl) {
                   if (
                     entry.isIntersecting &&
                     !started &&
-                    entry.intersectionRatio >= 0.2
+                    entry.intersectionRatio >= 0.08
                   ) {
                     started = true;
                     rafId = requestAnimationFrame(stepCounters);
@@ -6374,7 +8231,7 @@
                 }
               }
             },
-            { threshold: [0, 0.2] }
+            { threshold: [0, 0.08] }
           );
           resetCounters();
           titleEl.classList.add("has-line-reveal");
@@ -6386,7 +8243,7 @@
               observer.disconnect();
               cancelAnimationFrame(rafId);
               titleEl.classList.remove("has-line-reveal", "is-revealed");
-              counters.forEach(({ el, value }) => (el.textContent = String(value)));
+              counters.forEach(({ el, value, suffix }) => (el.textContent = `${value}${suffix}`));
             },
             { once: true }
           );
@@ -6473,51 +8330,390 @@
           });
         });
 
-        /* 7. Appointment WhatsApp enquiry form */
-        const form = document.querySelector("#appointment-form");
-        const formError = document.querySelector("#form-error");
-        const copyBtn = document.querySelector("#copy-enquiry");
-        function buildEnquiry() {
-          const name = form.elements.name.value.trim();
-          const phone = form.elements.phone.value.trim();
-          const shift = form.elements.shift.value;
-          const concern = form.elements.concern.value;
-          const note = form.elements.note.value.trim();
-          if (!name || !phone) {
-            formError.textContent =
-              "Please enter both your name and mobile number to prepare your enquiry.";
-            formError.hidden = false;
-            return null;
-          }
-          formError.hidden = true;
-          const lines = [
-            "Hello Vinayak Homeopathic Clinic,",
-            `Name: ${name}`,
-            `Phone: ${phone}`,
-            `Preferred Shift: ${shift}`,
-            `Concern: ${concern}`,
+        /* 7. 3D Interactive Stepped Appointment Booking Console */
+        (function initAppt3D() {
+          const form = document.querySelector("#appointment-form");
+          const stage = document.querySelector("#appt3d-stage");
+          const card = form;
+          const stepperEl = document.querySelector("#appt3d-stepper");
+          const stepBtns = [...document.querySelectorAll(".appt3d-step-btn")];
+          const panels = [...document.querySelectorAll(".appt3d-step-panel")];
+          const backBtn = document.querySelector("#appt-back-btn");
+          const nextBtn = document.querySelector("#appt-next-btn");
+          const servicesWrap = document.querySelector("#appt3d-services");
+          const daysWrap = document.querySelector("#appt-days");
+          const dayIndicator = document.querySelector("#appt-day-indicator");
+          const monthLabel = document.querySelector("#appt-month-label");
+          const weekPrev = document.querySelector("#appt-week-prev");
+          const weekNext = document.querySelector("#appt-week-next");
+          const dayPrev = document.querySelector("#appt-day-prev");
+          const dayNext = document.querySelector("#appt-day-next");
+          const morningWrap = document.querySelector("#appt-slots-morning");
+          const eveningWrap = document.querySelector("#appt-slots-evening");
+          const eveningSec = document.querySelector("#appt-evening-wrap");
+          const moreBtn = document.querySelector("#appt-more-slots");
+          const selValueEl = document.querySelector("#appt-selected-value");
+          const selTextEl = document.querySelector("#appt-selected-text");
+          const formError = document.querySelector("#form-error");
+          const copyBtn = document.querySelector("#copy-enquiry");
+          if (!form || !daysWrap || !morningWrap) return;
+
+          const checkSvg =
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>';
+
+          const services = [
+            "General Homeopathic Consultation",
+            "Physiotherapy Session",
+            "Chronic Cough & Asthma",
+            "Joint, Back Pain & Sciatica",
+            "Skin Care (Psoriasis / Eczema / Acne)",
+            "Hair Fall & Baldness",
+            "Kidney Disease & Stones",
+            "Migraine & Allergies",
+            "Piles, Acidity & Constipation",
+            "Child Care & Bedwetting",
           ];
-          if (note) lines.push(`Notes: ${note}`);
-          return lines.join("\n");
-        }
-        form?.addEventListener("submit", (e) => {
-          e.preventDefault();
-          const msg = buildEnquiry();
-          if (!msg) return;
-          const url = `https://wa.me/919907936696?text=${encodeURIComponent(msg)}`;
-          window.open(url, "_blank", "noopener,noreferrer");
-          showNotice("WhatsApp enquiry prepared for +91 99079 36696.");
-        });
-        copyBtn?.addEventListener("click", async () => {
-          const msg = buildEnquiry();
-          if (!msg) return;
-          try {
-            await navigator.clipboard.writeText(msg);
-            showNotice("Enquiry summary copied to clipboard.");
-          } catch {
-            showNotice("Could not copy automatically — use Send via WhatsApp.");
+
+          const morningSlots = [
+            "10:00", "10:15", "10:30", "10:45", "11:00", "11:15",
+            "11:30", "11:45", "12:00", "12:15", "12:30", "12:45",
+          ];
+          const eveningSlots = [
+            "17:00", "17:15", "17:30", "17:45", "18:00", "18:15",
+            "18:30", "18:45", "19:00", "19:15", "19:30", "19:45",
+          ];
+
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+          const addDays = (base, n) => {
+            const d = new Date(base);
+            d.setDate(d.getDate() + n);
+            return d;
+          };
+          const fmtEnd = (hhmm) => {
+            const [h, m] = hhmm.split(":").map(Number);
+            const tot = h * 60 + m + 15;
+            return `${String(Math.floor(tot / 60)).padStart(2, "0")}:${String(tot % 60).padStart(2, "0")}`;
+          };
+
+          let currentStep = 3;
+          let selectedService = services[0];
+          let weekOffset = 0;
+          let selectedDayIdx = today.getDay() === 0 ? 1 : 0; /* skip Sunday if closed today */
+          let selectedSlot = "10:15";
+
+          function getVisibleDays() {
+            const start = addDays(today, weekOffset * 7);
+            return Array.from({ length: 7 }, (_, i) => addDays(start, i));
           }
-        });
+
+          function renderServices() {
+            servicesWrap.innerHTML = "";
+            services.forEach((svc) => {
+              const b = document.createElement("button");
+              b.type = "button";
+              b.className = "appt3d-service-chip" + (svc === selectedService ? " is-selected" : "");
+              b.textContent = svc;
+              b.setAttribute("aria-pressed", String(svc === selectedService));
+              b.addEventListener("click", () => {
+                selectedService = svc;
+                renderServices();
+                updateSummaryBar(true);
+              });
+              servicesWrap.appendChild(b);
+            });
+          }
+
+          function renderDays() {
+            const days = getVisibleDays();
+            /* Keep Sunday guard valid */
+            if (days[selectedDayIdx].getDay() === 0) {
+              selectedDayIdx = selectedDayIdx < 6 ? selectedDayIdx + 1 : selectedDayIdx - 1;
+            }
+            const mid = days[selectedDayIdx];
+            monthLabel.textContent = mid.toLocaleDateString("en-US", {
+              month: "long",
+              year: "numeric",
+            });
+            weekPrev.disabled = weekOffset === 0;
+            weekNext.disabled = weekOffset >= 8;
+
+            /* Remove previous buttons while keeping indicator element */
+            daysWrap.querySelectorAll(".appt3d-day-btn").forEach((el) => el.remove());
+
+            days.forEach((d, idx) => {
+              const isSun = d.getDay() === 0;
+              const absDiff = Math.round((d - today) / 86400000);
+              const weekdayShort = d.toLocaleDateString("en-US", { weekday: "short" });
+              const nameFull =
+                absDiff === 0 ? "Today" : absDiff === 1 ? "Tomorrow" : weekdayShort;
+              const nameShort = absDiff === 0 ? "Today" : weekdayShort;
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className =
+                "appt3d-day-btn" +
+                (idx === selectedDayIdx ? " is-active" : "") +
+                (isSun ? " is-closed" : "");
+              btn.disabled = isSun;
+              btn.setAttribute("aria-pressed", String(idx === selectedDayIdx));
+              btn.setAttribute(
+                "aria-label",
+                isSun ? `${d.toDateString()} — Closed` : d.toDateString()
+              );
+              btn.innerHTML = `<span class="d-name"><span class="d-name-full">${nameFull}</span><span class="d-name-short">${nameShort}</span></span><span class="d-num">${d.getDate()}</span>`;
+              btn.addEventListener("click", () => {
+                selectedDayIdx = idx;
+                renderDays();
+                updateSummaryBar(true);
+              });
+              daysWrap.insertBefore(btn, dayIndicator);
+            });
+
+            dayIndicator.style.transform = `translateX(${selectedDayIdx * 100}%)`;
+            updateSummaryBar(false);
+          }
+
+          function renderSlotGroup(wrap, list) {
+            wrap.innerHTML = "";
+            list.forEach((slot) => {
+              const b = document.createElement("button");
+              b.type = "button";
+              b.className = "appt3d-slot-chip" + (slot === selectedSlot ? " is-selected" : "");
+              b.textContent = slot;
+              b.setAttribute("aria-pressed", String(slot === selectedSlot));
+              b.addEventListener("click", () => {
+                selectedSlot = slot;
+                renderSlotGroup(morningWrap, morningSlots);
+                renderSlotGroup(eveningWrap, eveningSlots);
+                updateSummaryBar(true);
+              });
+              wrap.appendChild(b);
+            });
+          }
+
+          function getDateTimeLabel() {
+            const d = getVisibleDays()[selectedDayIdx];
+            const dateStr = d.toLocaleDateString("en-US", {
+              weekday: "long",
+              month: "long",
+              day: "numeric",
+            });
+            return `${dateStr} , ${selectedSlot} - ${fmtEnd(selectedSlot)}`;
+          }
+
+          function updateSummaryBar(animate) {
+            selTextEl.textContent = getDateTimeLabel();
+            if (animate && !reducedMotion.matches) {
+              selValueEl.classList.remove("is-tick");
+              void selValueEl.offsetWidth;
+              selValueEl.classList.add("is-tick");
+            }
+          }
+
+          function populateConfirmSummary() {
+            document.querySelector("#sum-service").textContent = selectedService;
+            document.querySelector("#sum-datetime").textContent = getDateTimeLabel();
+            const n = form.elements.name.value.trim();
+            const p = form.elements.phone.value.trim();
+            document.querySelector("#sum-patient").textContent =
+              n && p ? `${n} · ${p}` : n || p || "—";
+            const note = form.elements.note.value.trim();
+            const nw = document.querySelector("#sum-note-wrap");
+            document.querySelector("#sum-note").textContent = note;
+            nw.hidden = !note;
+          }
+
+          function goToStep(step, dir = 1) {
+            if (step < 1 || step > 5) return;
+            /* Validate details before entering Confirmation */
+            if (step === 5) {
+              const name = form.elements.name.value.trim();
+              const phone = form.elements.phone.value.trim();
+              if (!name || !phone) {
+                goToStep(4, currentStep < 4 ? 1 : -1);
+                formError.textContent =
+                  "Please enter both your name and mobile number before confirming.";
+                formError.hidden = false;
+                (!name ? form.elements.name : form.elements.phone).focus();
+                return;
+              }
+              formError.hidden = true;
+              populateConfirmSummary();
+            }
+            const direction = dir >= 0 ? "is-enter-next" : "is-enter-prev";
+            currentStep = step;
+            panels.forEach((panel) => {
+              const active = Number(panel.dataset.panel) === currentStep;
+              panel.hidden = !active;
+              panel.classList.remove("is-enter-next", "is-enter-prev");
+              if (active && !reducedMotion.matches) {
+                void panel.offsetWidth;
+                panel.classList.add(direction);
+              }
+            });
+            stepBtns.forEach((btn) => {
+              const s = Number(btn.dataset.step);
+              const node = btn.querySelector(".appt3d-step-node");
+              const isDone = s < currentStep;
+              const isActive = s === currentStep;
+              btn.classList.toggle("is-done", isDone);
+              btn.classList.toggle("is-active", isActive);
+              if (isActive) btn.setAttribute("aria-current", "step");
+              else btn.removeAttribute("aria-current");
+              node.innerHTML = isDone ? checkSvg : String(s);
+            });
+            stepperEl.style.setProperty("--step-progress", String((currentStep - 1) / 4));
+            backBtn.disabled = currentStep === 1;
+            if (currentStep === 5) {
+              nextBtn.hidden = true;
+            } else {
+              nextBtn.hidden = false;
+              nextBtn.textContent = currentStep === 4 ? "Review & Confirm" : "Next";
+            }
+          }
+
+          stepBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const target = Number(btn.dataset.step);
+              goToStep(target, target >= currentStep ? 1 : -1);
+            });
+          });
+          backBtn.addEventListener("click", () => goToStep(currentStep - 1, -1));
+          nextBtn.addEventListener("click", () => goToStep(currentStep + 1, 1));
+
+          weekPrev.addEventListener("click", () => {
+            if (weekOffset > 0) {
+              weekOffset -= 1;
+              renderDays();
+              updateSummaryBar(true);
+            }
+          });
+          weekNext.addEventListener("click", () => {
+            if (weekOffset < 8) {
+              weekOffset += 1;
+              renderDays();
+              updateSummaryBar(true);
+            }
+          });
+          dayPrev.addEventListener("click", () => {
+            let nextIdx = selectedDayIdx - 1;
+            const days = getVisibleDays();
+            while (nextIdx >= 0 && days[nextIdx].getDay() === 0) nextIdx -= 1;
+            if (nextIdx >= 0) {
+              selectedDayIdx = nextIdx;
+              renderDays();
+              updateSummaryBar(true);
+            } else if (weekOffset > 0) {
+              weekOffset -= 1;
+              selectedDayIdx = 5; /* Saturday */
+              renderDays();
+              updateSummaryBar(true);
+            }
+          });
+          dayNext.addEventListener("click", () => {
+            let nextIdx = selectedDayIdx + 1;
+            const days = getVisibleDays();
+            while (nextIdx <= 6 && days[nextIdx].getDay() === 0) nextIdx += 1;
+            if (nextIdx <= 6) {
+              selectedDayIdx = nextIdx;
+              renderDays();
+              updateSummaryBar(true);
+            } else if (weekOffset < 8) {
+              weekOffset += 1;
+              selectedDayIdx = 0;
+              renderDays();
+              updateSummaryBar(true);
+            }
+          });
+
+          moreBtn.addEventListener("click", () => {
+            const open = eveningSec.hidden;
+            eveningSec.hidden = !open;
+            moreBtn.setAttribute("aria-expanded", String(open));
+            moreBtn.querySelector("span").textContent = open
+              ? "Hide evening slots"
+              : "Show more slots";
+          });
+
+          function buildEnquiry() {
+            const name = form.elements.name.value.trim();
+            const phone = form.elements.phone.value.trim();
+            const note = form.elements.note.value.trim();
+            if (!name || !phone) {
+              goToStep(4, -1);
+              formError.textContent =
+                "Please enter both your name and mobile number to prepare your enquiry.";
+              formError.hidden = false;
+              return null;
+            }
+            formError.hidden = true;
+            const shiftType = Number(selectedSlot.split(":")[0]) < 15 ? "Morning" : "Evening";
+            const lines = [
+              "Hello Vinayak Homeopathic Clinic,",
+              `Name: ${name}`,
+              `Phone: ${phone}`,
+              `Service: ${selectedService}`,
+              `Preferred Slot: ${getDateTimeLabel()} (${shiftType} Shift)`,
+            ];
+            if (note) lines.push(`Notes: ${note}`);
+            return lines.join("\n");
+          }
+
+          form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const msg = buildEnquiry();
+            if (!msg) return;
+            window.open(
+              `https://wa.me/919907936696?text=${encodeURIComponent(msg)}`,
+              "_blank",
+              "noopener,noreferrer"
+            );
+            showNotice("WhatsApp enquiry prepared for +91 99079 36696.");
+          });
+          copyBtn?.addEventListener("click", async () => {
+            const msg = buildEnquiry();
+            if (!msg) return;
+            try {
+              await navigator.clipboard.writeText(msg);
+              showNotice("Enquiry summary copied to clipboard.");
+            } catch {
+              showNotice("Could not copy automatically — use Send via WhatsApp.");
+            }
+          });
+
+          /* Pointer-driven multi-plane 3D tilt on desktop */
+          if (
+            !reducedMotion.matches &&
+            matchMedia("(hover: hover) and (pointer: fine)").matches &&
+            stage
+          ) {
+            let raf = 0;
+            let tx = 0, ty = 0;
+            stage.addEventListener("pointermove", (e) => {
+              const r = stage.getBoundingClientRect();
+              tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+              ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+              if (raf) return;
+              raf = requestAnimationFrame(() => {
+                raf = 0;
+                card.classList.add("is-tilting");
+                const rx = -ty * 3.2;
+                const ry = tx * 3.6;
+                card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+              });
+            });
+            stage.addEventListener("pointerleave", () => {
+              card.classList.remove("is-tilting");
+              card.style.transform = "";
+            });
+          }
+
+          renderServices();
+          renderSlotGroup(morningWrap, morningSlots);
+          renderSlotGroup(eveningWrap, eveningSlots);
+          renderDays();
+          goToStep(3, 1);
+        })();
 
         /* 8. Smooth hero navigation state */
         const heroEl = document.querySelector(".lab-hero");
@@ -6550,6 +8746,7 @@
           const tiltTargets = [
             [".clinic-benefit", 5.5],
             [".clinic-profile-cell", 4.5],
+            [".doc-donut-item", 6.5],
             [".doc-spec-tile", 5.0],
             [".doc-insight-card", 4.5],
             [".doc-exp-card", 4.0],
@@ -7259,6 +9456,7 @@
           tagReveal(".doc-portrait-frame", "pop", 120, 120);
           tagReveal(".doc-booking-bar", "up", 90, 90);
           tagReveal(".doc-profile-split > div:first-child", "left", 0, 0);
+          tagReveal(".doc-donut-item", "pop", 90, 270);
           tagReveal(".doc-exp-column", "right", 90, 90);
           tagReveal(".doc-gallery-header", "up", 0, 0);
           tagReveal(".doc-spec-tile", "pop", 65, 420);
@@ -7284,8 +9482,9 @@
           tagReveal(".review-card", "pop", 70, 350);
 
           /* Last page (#visit, #faq, footer) */
+          tagReveal(".appt3d-header", "up", 0, 0);
+          tagReveal(".appt3d-stage", "pop", 80, 80);
           tagReveal(".visit-info", "left", 0, 0);
-          tagReveal(".visit-form-wrap", "right", 100, 100);
           document.querySelectorAll(".visit-detail-list > div").forEach((row, idx) => {
             row.style.setProperty("--li-delay", `${140 + idx * 75}ms`);
           });
