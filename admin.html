@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0f6b4f" />
+    <title>Doctor Portal — Vinayak Homeopathic Clinic</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg width=%2240%22 height=%2240%22 viewBox=%220 0 40 40%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cpath d=%22M20 3C24.8 7.5 26 14 20 20C14 14 15.2 7.5 20 3Z%22 fill=%22%230f6b4f%22/%3E%3Cpath d=%22M20 37C15.2 32.5 14 26 20 20C26 26 24.8 32.5 20 37Z%22 fill=%22%230f6b4f%22/%3E%3Cpath d=%22M3 20C7.5 15.2 14 14 20 20C14 26 7.5 24.8 3 20Z%22 fill=%22%23198f6b%22/%3E%3Cpath d=%22M37 20C32.5 24.8 26 26 20 20C26 14 32.5 15.2 37 20Z%22 fill=%22%23198f6b%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%222.8%22 fill=%22white%22/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #eef4f2;
+        --surface: #ffffff;
+        --primary: #0f6b4f;
+        --primary-bright: #168b67;
+        --primary-soft: #e6f4ef;
+        --ink: #13201b;
+        --muted: #5a6b65;
+        --line: #dbe6e2;
+        --danger: #b42318;
+        --warn-bg: #fff4df;
+        --warn-ink: #8a5300;
+        --info-bg: #e7f3ff;
+        --info-ink: #124d8c;
+        --ok-bg: #e4f7ee;
+        --ok-ink: #0f6b4f;
+        --cancel-bg: #f4eaea;
+        --cancel-ink: #8c2d2d;
+        color-scheme: light;
+        font-family: "Manrope", "Noto Sans Devanagari", "Segoe UI", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 12% 10%, rgba(46, 224, 190, 0.16), transparent 36%),
+          radial-gradient(circle at 90% 90%, rgba(201, 151, 87, 0.14), transparent 38%),
+          var(--bg);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button, input, select, textarea { font: inherit; touch-action: manipulation; }
+
+      .btn {
+        min-height: 40px;
+        padding: 0 16px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        cursor: pointer;
+        transition: background 0.16s, border-color 0.16s, transform 0.16s;
+      }
+      .btn:hover:not(:disabled) { background: #f3f8f6; border-color: #bfd3cc; transform: translateY(-1px); }
+      .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--primary-bright), var(--primary));
+        border-color: var(--primary);
+        color: #fff;
+        box-shadow: 0 8px 18px -8px rgba(15, 107, 79, 0.55);
+      }
+      .btn-primary:hover:not(:disabled) { background: #0c5d44; }
+      .btn-danger { color: var(--danger); border-color: #f0d0cd; background: #fff; }
+      .btn-danger:hover:not(:disabled) { background: #fef3f2; border-color: #e4b0ab; }
+
+      /* Login Gate */
+      .auth-wrap {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      .auth-card {
+        width: min(100%, 420px);
+        padding: 36px 32px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 28px 68px -22px rgba(8, 42, 32, 0.24), inset 0 1px 0 #fff;
+      }
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .brand-row img { width: 34px; height: 34px; }
+      .brand-row strong { display: block; font-size: 16px; color: var(--primary); }
+      .brand-row span { display: block; font-size: 12px; color: var(--muted); }
+      .auth-card h1 {
+        margin: 0 0 6px;
+        font: 400 34px/1.05 "Instrument Serif", Georgia, serif;
+      }
+      .auth-card p.lead { margin: 0 0 22px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+      .field { display: grid; gap: 6px; margin-bottom: 14px; }
+      .field label { font-size: 12px; font-weight: 700; color: #364943; }
+      .field input, .field select, .field textarea {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        font-size: 14px;
+      }
+      .field textarea { min-height: 82px; resize: vertical; }
+      .field input:focus, .field select:focus, .field textarea:focus {
+        outline: 2px solid rgba(22, 139, 103, 0.28);
+        border-color: var(--primary-bright);
+      }
+      .msg-err {
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #fef3f2;
+        border: 1px solid #f0c7c3;
+        color: var(--danger);
+        font-size: 13px;
+        margin-bottom: 14px;
+      }
+      .auth-foot {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .auth-foot a { color: var(--primary); font-weight: 700; text-decoration: none; }
+
+      /* Dashboard */
+      .portal-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.9);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+      .portal-header-in {
+        width: min(96vw, 1320px);
+        margin-inline: auto;
+        padding: 14px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .portal-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+      .portal-main {
+        width: min(96vw, 1320px);
+        margin: 26px auto 64px;
+        display: grid;
+        gap: 20px;
+      }
+
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .kpi-card {
+        padding: 18px 20px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        box-shadow: 0 12px 28px -18px rgba(10, 42, 34, 0.22);
+      }
+      .kpi-card span { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+      .kpi-card strong { display: block; margin-top: 6px; font-size: 30px; font-weight: 800; color: var(--primary); font-variant-numeric: tabular-nums; }
+
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 14px 16px;
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid var(--line);
+      }
+      .search-box {
+        flex: 1;
+        min-width: 220px;
+        min-height: 42px;
+        padding: 0 14px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+      .pill {
+        min-height: 36px;
+        padding: 0 13px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .pill[aria-pressed="true"] {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #fff;
+      }
+
+      .table-shell {
+        border-radius: 18px;
+        background: #fff;
+        border: 1px solid var(--line);
+        overflow-x: auto;
+        box-shadow: 0 16px 36px -22px rgba(10, 42, 34, 0.2);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 960px;
+      }
+      th, td {
+        padding: 14px 14px;
+        text-align: left;
+        border-bottom: 1px solid #edf2f0;
+        vertical-align: top;
+        font-size: 13px;
+      }
+      th {
+        background: #f5f9f7;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #465a53;
+        white-space: nowrap;
+      }
+      tr:last-child td { border-bottom: 0; }
+      .p-name { font-weight: 800; color: var(--ink); font-size: 14px; }
+      .p-meta { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+      .p-meta a { color: var(--primary); font-weight: 700; text-decoration: none; }
+      .p-meta a:hover { text-decoration: underline; }
+      .notes-cell { max-width: 240px; white-space: pre-wrap; word-break: break-word; color: #31423c; line-height: 1.45; }
+      .src-tag {
+        display: inline-block;
+        margin-top: 4px;
+        padding: 2px 7px;
+        border-radius: 5px;
+        font-size: 10.5px;
+        font-weight: 700;
+        background: var(--primary-soft);
+        color: var(--primary);
+      }
+      .status-sel {
+        min-height: 34px;
+        padding: 0 10px;
+        border-radius: 999px;
+        border: 0;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .status-pending { background: var(--warn-bg); color: var(--warn-ink); }
+      .status-confirmed { background: var(--info-bg); color: var(--info-ink); }
+      .status-completed { background: var(--ok-bg); color: var(--ok-ink); }
+      .status-cancelled { background: var(--cancel-bg); color: var(--cancel-ink); }
+      .row-actions { display: flex; gap: 6px; white-space: nowrap; }
+      .row-actions .btn { min-height: 34px; padding: 0 11px; font-size: 12px; }
+      .empty-box { padding: 48px 20px; text-align: center; color: var(--muted); font-size: 14px; }
+
+      /* Modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: rgba(8, 28, 22, 0.45);
+        backdrop-filter: blur(4px);
+        display: grid;
+        place-items: center;
+        padding: 16px;
+      }
+      .modal-backdrop[hidden] { display: none; }
+      .modal-card {
+        width: min(100%, 560px);
+        max-height: 92vh;
+        overflow-y: auto;
+        padding: 26px;
+        border-radius: 20px;
+        background: #fff;
+        box-shadow: 0 32px 72px -18px rgba(4, 24, 18, 0.42);
+      }
+      .modal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+      }
+      .modal-head h2 { margin: 0; font-size: 20px; font-weight: 800; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .modal-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 60;
+        padding: 11px 18px;
+        border-radius: 10px;
+        background: #0d261f;
+        color: #effaf5;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+      }
+      .toast[hidden] { display: none; }
+
+      @media (width <= 767px) {
+        .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-2 { grid-template-columns: 1fr; }
+        .field input, .field select, .field textarea, .search-box { font-size: 16px; }
+        .auth-card { padding: 28px 20px; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sign-in View -->
+    <main class="auth-wrap" id="auth-view">
+      <section class="auth-card" aria-labelledby="login-title">
+        <div class="brand-row">
+          <img
+            src="data:image/svg+xml,%3Csvg width=%2240%22 height=%2240%22 viewBox=%220 0 40 40%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cpath d=%22M20 3C24.8 7.5 26 14 20 20C14 14 15.2 7.5 20 3Z%22 fill=%22%230f6b4f%22/%3E%3Cpath d=%22M20 37C15.2 32.5 14 26 20 20C26 26 24.8 32.5 20 37Z%22 fill=%22%230f6b4f%22/%3E%3Cpath d=%22M3 20C7.5 15.2 14 14 20 20C14 26 7.5 24.8 3 20Z%22 fill=%22%23198f6b%22/%3E%3Cpath d=%22M37 20C32.5 24.8 26 26 20 20C26 14 32.5 15.2 37 20Z%22 fill=%22%23198f6b%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%222.8%22 fill=%22white%22/%3E%3C/svg%3E"
+            alt=""
+          />
+          <div>
+            <strong>Vinayak Homeopathic Clinic</strong>
+            <span>Private Patient Database · Korba</span>
+          </div>
+        </div>
+        <h1 id="login-title">Doctor Portal</h1>
+        <p class="lead">
+          Sign in with your authorized clinic administrator account to view,
+          update, and export patient appointment records.
+        </p>
+        <div class="msg-err" id="auth-error" hidden></div>
+        <form id="login-form">
+          <div class="field">
+            <label for="login-email">Email Address</label>
+            <input id="login-email" type="email" autocomplete="username" placeholder="doctor@example.com" required />
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+          </div>
+          <button class="btn btn-primary" type="submit" id="login-btn" style="width: 100%; min-height: 46px">
+            Sign in to Clinic Register
+          </button>
+        </form>
+        <div class="auth-foot">
+          <span>Session locks when tab closes</span>
+          <a href="index.html">← Back to Website</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Authenticated Dashboard View -->
+    <div id="portal-view" hidden>
+      <header class="portal-header">
+        <div class="portal-header-in">
+          <div class="brand-row" style="margin: 0">
+            <img
+              src="data:image/svg+xml,%3Csvg width=%2240%22 height=%2240%22 viewBox=%220 0 40 40%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cpath d=%22M20 3C24.8 7.5 26 14 20 20C14 14 15.2 7.5 20 3Z%22 fill=%22%230f6b4f%22/%3E%3Cpath d=%22M20 37C15.2 32.5 14 26 20 20C26 26 24.8 32.5 20 37Z%22 fill=%22%230f6b4f%22/%3E%3Cpath d=%22M3 20C7.5 15.2 14 14 20 20C14 26 7.5 24.8 3 20Z%22 fill=%22%23198f6b%22/%3E%3Cpath d=%22M37 20C32.5 24.8 26 26 20 20C26 14 32.5 15.2 37 20Z%22 fill=%22%23198f6b%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%222.8%22 fill=%22white%22/%3E%3C/svg%3E"
+              alt=""
+            />
+            <div>
+              <strong>Vinayak Patient Register</strong>
+              <span id="signed-user">Dr. Shashikant Dwivedi</span>
+            </div>
+          </div>
+          <div class="portal-actions">
+            <button type="button" class="btn btn-primary" id="add-btn">+ Add Patient</button>
+            <button type="button" class="btn" id="refresh-btn">Refresh</button>
+            <button type="button" class="btn" id="export-btn">Export CSV</button>
+            <a class="btn" href="index.html">Website</a>
+            <button type="button" class="btn btn-danger" id="logout-btn">Sign Out</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="portal-main">
+        <section class="kpi-grid" aria-label="Patient statistics">
+          <div class="kpi-card"><span>Total Entries</span><strong id="kpi-total">0</strong></div>
+          <div class="kpi-card"><span>Pending</span><strong id="kpi-pending" style="color: #8a5300">0</strong></div>
+          <div class="kpi-card"><span>Confirmed</span><strong id="kpi-confirmed" style="color: #124d8c">0</strong></div>
+          <div class="kpi-card"><span>Completed</span><strong id="kpi-completed">0</strong></div>
+        </section>
+
+        <section class="toolbar" aria-label="Search and filter entries">
+          <input type="search" class="search-box" id="search-input" placeholder="Search by patient name, phone, service, or notes…" aria-label="Search patients" />
+          <div class="filter-pills" role="group" aria-label="Filter by status">
+            <button type="button" class="pill" data-status="all" aria-pressed="true">All</button>
+            <button type="button" class="pill" data-status="pending" aria-pressed="false">Pending</button>
+            <button type="button" class="pill" data-status="confirmed" aria-pressed="false">Confirmed</button>
+            <button type="button" class="pill" data-status="completed" aria-pressed="false">Completed</button>
+            <button type="button" class="pill" data-status="cancelled" aria-pressed="false">Cancelled</button>
+          </div>
+        </section>
+
+        <section class="table-shell" aria-label="Patient entries table">
+          <table>
+            <thead>
+              <tr>
+                <th>Submitted</th>
+                <th>Patient &amp; Phone</th>
+                <th>Service &amp; Slot</th>
+                <th>Patient Notes</th>
+                <th>Doctor Notes / Fee</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="rows-body">
+              <tr><td colspan="7" class="empty-box">Loading patient entries…</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+
+    <!-- Add / Edit Modal -->
+    <div class="modal-backdrop" id="entry-modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-head">
+          <h2 id="modal-title">Add Patient Entry</h2>
+          <button type="button" class="btn" id="modal-close" aria-label="Close">✕</button>
+        </div>
+        <div class="msg-err" id="modal-error" hidden></div>
+        <form id="entry-form">
+          <input type="hidden" id="m-id" />
+          <div class="grid-2">
+            <div class="field">
+              <label for="m-name">Patient Name *</label>
+              <input id="m-name" required maxlength="120" />
+            </div>
+            <div class="field">
+              <label for="m-phone">Mobile Number *</label>
+              <input id="m-phone" required maxlength="32" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="m-service">Service / Concern *</label>
+              <input id="m-service" required maxlength="160" placeholder="e.g. General Homeopathic Consultation" />
+            </div>
+            <div class="field">
+              <label for="m-status">Status</label>
+              <select id="m-status">
+                <option value="pending">Pending</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="m-date">Preferred Date</label>
+              <input id="m-date" type="date" />
+            </div>
+            <div class="field">
+              <label for="m-slot">Preferred Slot</label>
+              <input id="m-slot" maxlength="40" placeholder="e.g. 10:15 - 10:30" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="m-shift">Preferred Shift</label>
+              <select id="m-shift">
+                <option>Morning (10 AM – 1 PM)</option>
+                <option>Evening (5 PM – 8 PM)</option>
+                <option>Either shift</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="m-fee">Fee Paid (₹)</label>
+              <input id="m-fee" type="number" min="0" step="0.01" placeholder="Optional" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="m-followup">Next Follow-Up Date</label>
+            <input id="m-followup" type="date" />
+          </div>
+          <div class="field">
+            <label for="m-notes">Patient Symptoms / Notes</label>
+            <textarea id="m-notes" maxlength="1500"></textarea>
+          </div>
+          <div class="field">
+            <label for="m-docnotes">Private Doctor Notes / Remedy</label>
+            <textarea id="m-docnotes" maxlength="2000" placeholder="Prescription notes, potency, diet advice…"></textarea>
+          </div>
+          <div class="modal-foot">
+            <button type="button" class="btn" id="modal-cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="modal-save">Save Entry</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script>
+      (function () {
+        const SUPABASE_URL = "https://psrzwhqkieyjqckjhvje.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_BPPWfHYhaRjJF9dNv8_28A_oeiHTM8_";
+        const SESSION_KEY = "vhc_admin_session";
+        const TABLE_URL = `${SUPABASE_URL}/rest/v1/patient_appointments`;
+
+        const authView = document.querySelector("#auth-view");
+        const portalView = document.querySelector("#portal-view");
+        const authErr = document.querySelector("#auth-error");
+        const loginForm = document.querySelector("#login-form");
+        const loginBtn = document.querySelector("#login-btn");
+        const signedUserEl = document.querySelector("#signed-user");
+        const rowsBody = document.querySelector("#rows-body");
+        const searchInput = document.querySelector("#search-input");
+        const statusPills = [...document.querySelectorAll(".pill")];
+        const toastEl = document.querySelector("#toast");
+
+        const modal = document.querySelector("#entry-modal");
+        const modalErr = document.querySelector("#modal-error");
+        const entryForm = document.querySelector("#entry-form");
+        const modalTitle = document.querySelector("#modal-title");
+        const modalSave = document.querySelector("#modal-save");
+
+        let session = null;
+        let allRows = [];
+        let statusFilter = "all";
+        let toastTimer = 0;
+
+        function esc(s) {
+          return String(s ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+        }
+
+        function showToast(msg) {
+          toastEl.textContent = msg;
+          toastEl.hidden = false;
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => (toastEl.hidden = true), 3200);
+        }
+
+        function decodeJwtPayload(token) {
+          try {
+            const b64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+            const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+            return JSON.parse(atob(padded));
+          } catch {
+            return null;
+          }
+        }
+
+        function getStoredSession() {
+          try {
+            const raw = sessionStorage.getItem(SESSION_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            if (!parsed?.access_token) return null;
+            return parsed;
+          } catch {
+            return null;
+          }
+        }
+
+        function saveSession(s) {
+          session = s;
+          try {
+            if (s) sessionStorage.setItem(SESSION_KEY, JSON.stringify(s));
+            else sessionStorage.removeItem(SESSION_KEY);
+          } catch {}
+        }
+
+        function showAuth(msg = "") {
+          portalView.hidden = true;
+          authView.hidden = false;
+          if (msg) {
+            authErr.textContent = msg;
+            authErr.hidden = false;
+          } else {
+            authErr.hidden = true;
+          }
+        }
+
+        function isClinicAdmin(sess) {
+          const payload = decodeJwtPayload(sess?.access_token || "");
+          return payload?.app_metadata?.role === "clinic_admin";
+        }
+
+        function showPortal() {
+          authView.hidden = true;
+          portalView.hidden = false;
+          const payload = decodeJwtPayload(session?.access_token || "");
+          signedUserEl.textContent = payload?.email || session?.user?.email || "Clinic Admin";
+        }
+
+        async function apiFetch(url, opts = {}) {
+          const headers = {
+            apikey: SUPABASE_KEY,
+            "Content-Type": "application/json",
+            ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
+            ...(opts.headers || {}),
+          };
+          const res = await fetch(url, {
+            ...opts,
+            headers,
+            signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined,
+          });
+          if (res.status === 401) {
+            saveSession(null);
+            showAuth("Your session expired. Please sign in again.");
+            throw new Error("Session expired");
+          }
+          if (!res.ok) {
+            let detail = `Request failed (${res.status})`;
+            try {
+              const errJson = await res.json();
+              detail = errJson.msg || errJson.error_description || errJson.message || detail;
+            } catch {}
+            throw new Error(detail);
+          }
+          if (res.status === 204) return null;
+          const txt = await res.text();
+          return txt ? JSON.parse(txt) : null;
+        }
+
+        loginForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          authErr.hidden = true;
+          loginBtn.disabled = true;
+          loginBtn.textContent = "Signing in…";
+          try {
+            const email = document.querySelector("#login-email").value.trim();
+            const password = document.querySelector("#login-password").value;
+            const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+              method: "POST",
+              headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+              body: JSON.stringify({ email, password }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.access_token) {
+              throw new Error(data.msg || data.error_description || "Invalid email or password.");
+            }
+            if (!isClinicAdmin(data)) {
+              await fetch(`${SUPABASE_URL}/auth/v1/logout`, {
+                method: "POST",
+                headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${data.access_token}` },
+              }).catch(() => {});
+              throw new Error("This account does not have clinic_admin permission yet.");
+            }
+            saveSession(data);
+            showPortal();
+            await loadRows();
+          } catch (err) {
+            authErr.textContent = err.message || "Could not sign in.";
+            authErr.hidden = false;
+          } finally {
+            loginBtn.disabled = false;
+            loginBtn.textContent = "Sign in to Clinic Register";
+          }
+        });
+
+        document.querySelector("#logout-btn").addEventListener("click", async () => {
+          try {
+            if (session?.access_token) {
+              await fetch(`${SUPABASE_URL}/auth/v1/logout`, {
+                method: "POST",
+                headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${session.access_token}` },
+              });
+            }
+          } catch {}
+          saveSession(null);
+          allRows = [];
+          rowsBody.innerHTML = "";
+          showAuth();
+        });
+
+        function fmtTimestamp(iso) {
+          try {
+            return new Date(iso).toLocaleString("en-IN", {
+              timeZone: "Asia/Kolkata",
+              day: "2-digit",
+              month: "short",
+              year: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+            });
+          } catch {
+            return iso || "—";
+          }
+        }
+
+        function srcLabel(src) {
+          if (src === "admin_manual") return "Desk Entry";
+          if (src === "doctor_quick_bar") return "Doctor Bar";
+          return "Website Booking";
+        }
+
+        function waLink(row) {
+          const digits = String(row.phone || "").replace(/\D/g, "");
+          if (!digits) return "";
+          const num = digits.length === 10 ? `91${digits}` : digits;
+          const msg = `Hello ${row.patient_name}, regarding your appointment at Vinayak Homeopathic Clinic (${row.service}${row.preferred_date ? `, ${row.preferred_date}` : ""}${row.preferred_slot ? ` ${row.preferred_slot}` : ""}).`;
+          return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+        }
+
+        function renderKpis() {
+          document.querySelector("#kpi-total").textContent = allRows.length;
+          document.querySelector("#kpi-pending").textContent = allRows.filter((r) => r.status === "pending").length;
+          document.querySelector("#kpi-confirmed").textContent = allRows.filter((r) => r.status === "confirmed").length;
+          document.querySelector("#kpi-completed").textContent = allRows.filter((r) => r.status === "completed").length;
+        }
+
+        function getFilteredRows() {
+          const q = searchInput.value.trim().toLowerCase();
+          return allRows.filter((r) => {
+            if (statusFilter !== "all" && r.status !== statusFilter) return false;
+            if (!q) return true;
+            return [r.patient_name, r.phone, r.service, r.notes, r.doctor_notes, r.preferred_date, r.preferred_slot]
+              .some((v) => String(v || "").toLowerCase().includes(q));
+          });
+        }
+
+        function renderTable() {
+          renderKpis();
+          const list = getFilteredRows();
+          if (!list.length) {
+            rowsBody.innerHTML = `<tr><td colspan="7" class="empty-box">${allRows.length ? "No patient entries match your filter." : "No patient entries recorded yet."}</td></tr>`;
+            return;
+          }
+          rowsBody.innerHTML = list
+            .map((r) => {
+              const wa = waLink(r);
+              return `
+                <tr>
+                  <td style="white-space: nowrap">
+                    <div>${esc(fmtTimestamp(r.created_at))}</div>
+                    <span class="src-tag">${esc(srcLabel(r.source))}</span>
+                  </td>
+                  <td>
+                    <div class="p-name">${esc(r.patient_name)}</div>
+                    <div class="p-meta">
+                      <a href="tel:${esc(r.phone)}">${esc(r.phone)}</a>
+                      ${wa ? ` · <a href="${esc(wa)}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>` : ""}
+                    </div>
+                  </td>
+                  <td>
+                    <div style="font-weight:700">${esc(r.service)}</div>
+                    <div class="p-meta">
+                      ${r.preferred_date ? esc(r.preferred_date) : "No date"}
+                      ${r.preferred_slot ? ` · ${esc(r.preferred_slot)}` : ""}<br/>
+                      ${esc(r.preferred_shift || "Either shift")}
+                    </div>
+                  </td>
+                  <td class="notes-cell">${r.notes ? esc(r.notes) : '<span style="color:#8b9b95">—</span>'}</td>
+                  <td class="notes-cell">
+                    ${r.doctor_notes ? `<div>${esc(r.doctor_notes)}</div>` : '<span style="color:#8b9b95">—</span>'}
+                    ${r.fee_paid !== null && r.fee_paid !== undefined && r.fee_paid !== "" ? `<div class="p-meta"><strong>Fee: ₹${esc(r.fee_paid)}</strong></div>` : ""}
+                    ${r.follow_up_date ? `<div class="p-meta">Follow-up: ${esc(r.follow_up_date)}</div>` : ""}
+                  </td>
+                  <td>
+                    <select class="status-sel status-${esc(r.status)}" data-quick-status="${esc(r.id)}" aria-label="Status for ${esc(r.patient_name)}">
+                      <option value="pending" ${r.status === "pending" ? "selected" : ""}>Pending</option>
+                      <option value="confirmed" ${r.status === "confirmed" ? "selected" : ""}>Confirmed</option>
+                      <option value="completed" ${r.status === "completed" ? "selected" : ""}>Completed</option>
+                      <option value="cancelled" ${r.status === "cancelled" ? "selected" : ""}>Cancelled</option>
+                    </select>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn" data-edit="${esc(r.id)}">Edit</button>
+                      <button type="button" class="btn btn-danger" data-del="${esc(r.id)}">Delete</button>
+                    </div>
+                  </td>
+                </tr>`;
+            })
+            .join("");
+        }
+
+        async function loadRows() {
+          rowsBody.innerHTML = '<tr><td colspan="7" class="empty-box">Loading patient entries…</td></tr>';
+          try {
+            const data = await apiFetch(`${TABLE_URL}?select=*&order=created_at.desc&limit=1000`);
+            allRows = Array.isArray(data) ? data : [];
+            renderTable();
+          } catch (err) {
+            rowsBody.innerHTML = `<tr><td colspan="7" class="empty-box" style="color:#b42318">${esc(err.message)}</td></tr>`;
+          }
+        }
+
+        rowsBody.addEventListener("change", async (e) => {
+          const sel = e.target.closest("[data-quick-status]");
+          if (!sel) return;
+          const id = sel.dataset.quickStatus;
+          const next = sel.value;
+          try {
+            await apiFetch(`${TABLE_URL}?id=eq.${encodeURIComponent(id)}`, {
+              method: "PATCH",
+              body: JSON.stringify({ status: next }),
+            });
+            const row = allRows.find((r) => r.id === id);
+            if (row) row.status = next;
+            renderTable();
+            showToast(`Status updated to ${next}.`);
+          } catch (err) {
+            showToast(err.message || "Update failed.");
+            loadRows();
+          }
+        });
+
+        rowsBody.addEventListener("click", async (e) => {
+          const editBtn = e.target.closest("[data-edit]");
+          if (editBtn) {
+            const row = allRows.find((r) => r.id === editBtn.dataset.edit);
+            if (row) openModal(row);
+            return;
+          }
+          const delBtn = e.target.closest("[data-del]");
+          if (delBtn) {
+            const row = allRows.find((r) => r.id === delBtn.dataset.del);
+            if (!row) return;
+            if (!confirm(`Delete entry for "${row.patient_name}"? This cannot be undone.`)) return;
+            try {
+              await apiFetch(`${TABLE_URL}?id=eq.${encodeURIComponent(row.id)}`, { method: "DELETE" });
+              allRows = allRows.filter((r) => r.id !== row.id);
+              renderTable();
+              showToast("Patient entry deleted.");
+            } catch (err) {
+              showToast(err.message || "Delete failed.");
+            }
+          }
+        });
+
+        function openModal(row = null) {
+          modalErr.hidden = true;
+          modalTitle.textContent = row ? "Edit Patient Entry" : "Add Walk-in Patient";
+          document.querySelector("#m-id").value = row?.id || "";
+          document.querySelector("#m-name").value = row?.patient_name || "";
+          document.querySelector("#m-phone").value = row?.phone || "";
+          document.querySelector("#m-service").value = row?.service || "General Homeopathic Consultation";
+          document.querySelector("#m-status").value = row?.status || "pending";
+          document.querySelector("#m-date").value = row?.preferred_date || "";
+          document.querySelector("#m-slot").value = row?.preferred_slot || "";
+          document.querySelector("#m-shift").value = row?.preferred_shift || "Morning (10 AM – 1 PM)";
+          document.querySelector("#m-fee").value = row?.fee_paid ?? "";
+          document.querySelector("#m-followup").value = row?.follow_up_date || "";
+          document.querySelector("#m-notes").value = row?.notes || "";
+          document.querySelector("#m-docnotes").value = row?.doctor_notes || "";
+          modal.hidden = false;
+          document.querySelector("#m-name").focus();
+        }
+
+        const closeModal = () => (modal.hidden = true);
+        document.querySelector("#add-btn").addEventListener("click", () => openModal(null));
+        document.querySelector("#modal-close").addEventListener("click", closeModal);
+        document.querySelector("#modal-cancel").addEventListener("click", closeModal);
+        modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+        entryForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          modalErr.hidden = true;
+          const id = document.querySelector("#m-id").value;
+          const feeRaw = document.querySelector("#m-fee").value.trim();
+          const payload = {
+            patient_name: document.querySelector("#m-name").value.trim(),
+            phone: document.querySelector("#m-phone").value.trim(),
+            service: document.querySelector("#m-service").value.trim(),
+            status: document.querySelector("#m-status").value,
+            preferred_date: document.querySelector("#m-date").value || null,
+            preferred_slot: document.querySelector("#m-slot").value.trim() || null,
+            preferred_shift: document.querySelector("#m-shift").value,
+            fee_paid: feeRaw === "" ? null : Number(feeRaw),
+            follow_up_date: document.querySelector("#m-followup").value || null,
+            notes: document.querySelector("#m-notes").value.trim(),
+            doctor_notes: document.querySelector("#m-docnotes").value.trim(),
+          };
+          if (!payload.patient_name || !payload.phone || !payload.service) {
+            modalErr.textContent = "Name, mobile number, and service are required.";
+            modalErr.hidden = false;
+            return;
+          }
+          modalSave.disabled = true;
+          modalSave.textContent = "Saving…";
+          try {
+            if (id) {
+              await apiFetch(`${TABLE_URL}?id=eq.${encodeURIComponent(id)}`, {
+                method: "PATCH",
+                body: JSON.stringify(payload),
+              });
+              showToast("Patient entry updated.");
+            } else {
+              payload.source = "admin_manual";
+              await apiFetch(TABLE_URL, {
+                method: "POST",
+                body: JSON.stringify(payload),
+              });
+              showToast("Walk-in patient added.");
+            }
+            closeModal();
+            await loadRows();
+          } catch (err) {
+            modalErr.textContent = err.message || "Could not save entry.";
+            modalErr.hidden = false;
+          } finally {
+            modalSave.disabled = false;
+            modalSave.textContent = "Save Entry";
+          }
+        });
+
+        searchInput.addEventListener("input", renderTable);
+        statusPills.forEach((p) => {
+          p.addEventListener("click", () => {
+            statusFilter = p.dataset.status || "all";
+            statusPills.forEach((b) => b.setAttribute("aria-pressed", String(b === p)));
+            renderTable();
+          });
+        });
+        document.querySelector("#refresh-btn").addEventListener("click", loadRows);
+
+        document.querySelector("#export-btn").addEventListener("click", () => {
+          const list = getFilteredRows();
+          if (!list.length) { showToast("No entries to export."); return; }
+          const cols = ["created_at", "patient_name", "phone", "service", "preferred_date", "preferred_slot", "preferred_shift", "status", "fee_paid", "follow_up_date", "notes", "doctor_notes", "source", "id"];
+          const csvCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+          const lines = [cols.join(","), ...list.map((r) => cols.map((c) => csvCell(r[c])).join(","))];
+          const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `vinayak-patients-${new Date().toISOString().slice(0, 10)}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast(`Exported ${list.length} entries to CSV.`);
+        });
+
+        /* Boot */
+        const existing = getStoredSession();
+        if (existing && isClinicAdmin(existing)) {
+          session = existing;
+          showPortal();
+          loadRows();
+        } else {
+          if (existing) saveSession(null);
+          showAuth();
+        }
+      })();
+    </script>
+  </body>
+</html>
